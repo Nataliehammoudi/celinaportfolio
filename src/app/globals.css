@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #d6ff3b;
+  color: #141414;
+}
+
+.theme-theatre ::selection {
+  background: #c9a45c;
+  color: #170a0b;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Texture ---------- */
+
+.grain {
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+.grain-light::after {
+  mix-blend-mode: screen;
+  opacity: 0.07;
+}
+
+/* Velvet curtain folds */
+.velvet-folds {
+  background-color: #7a1422;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #5c0f1a 0px,
+      #8f1828 18px,
+      #b4243a 30px,
+      #8f1828 44px,
+      #5c0f1a 62px,
+      #3d0911 74px
+    );
+}
+
+/* Scalloped curtain valance */
+.valance {
+  height: 64px;
+  background:
+    radial-gradient(circle at 50% 0, #a51c2e 0 36px, transparent 37px) 0 0 / 72px 64px repeat-x,
+    linear-gradient(#5c0f1a, #5c0f1a) 0 0 / 100% 18px no-repeat;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+}
+.valance-trim {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #c9a45c 0 6px, #8a6c33 6px 12px);
+}
+
+/* Wooden stage boards */
+.stage-boards {
+  background-color: #3b2416;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 45%),
+    repeating-linear-gradient(90deg, #4a2d1b 0 120px, #3a2213 120px 122px, #52331f 122px 240px, #3a2213 240px 242px);
+}
+
+/* Film strip sprockets */
+.sprockets {
+  background-image: radial-gradient(circle, #170a0b 0 3.5px, transparent 4px);
+  background-size: 22px 14px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Paper + print */
+.paper-lines {
+  background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(20, 20, 20, 0.07) 31px 32px);
+}
+.halftone {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.16) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+.halftone-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+/* Highlighter swipe behind a word */
+.marker {
+  background-image: linear-gradient(100deg, transparent 2%, #d6ff3b 4%, #d6ff3b 94%, transparent 97%);
+  background-size: 100% 0.42em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding: 0 0.06em;
+}
+
+/* Tape strip */
+.tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  background: rgba(241, 228, 203, 0.82);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  z-index: 5;
+}
+
+/* Dotted leader for programme credits */
+.leader {
+  flex: 1;
+  border-bottom: 1px dotted currentColor;
+  opacity: 0.45;
+  transform: translateY(-0.3em);
+  margin: 0 0.5rem;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
