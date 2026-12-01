@@ -1,27 +1,29 @@
 import Link from "next/link";
 import { home, site, socials, about } from "@/content/site";
-import { projects } from "@/content/marketing";
+import { projects, reels } from "@/content/marketing";
 import { productions } from "@/content/theatre";
 import { MediaFrame } from "../media/MediaFrame";
 import { Pill, ArrowIcon } from "../ui/Pill";
 import { Reveal, WipeReveal } from "../ui/Reveal";
 import { SectionLabel } from "../ui/SectionLabel";
-import { Marquee } from "../ui/Marquee";
 import { ScribbleArrow, ScribbleCircle, Asterisk, ScribbleUnderline } from "../ui/Scribble";
 import { Sticker } from "../ui/Sticker";
-import { Stamp } from "../ui/Stamp";
+import { ReelStack } from "../media/ReelStack";
 
 /* ---------------- Ticker ---------------- */
 
+/** A static band of words. Edit them in src/content/site.ts (home.ticker). */
 export function HomeTicker() {
-  const items = ["Briefs", "Blocking", "Campaigns", "Curtain calls", "Content", "Cold reads", "Strategy", "Stage fright", "Launches", "Opening nights"];
   return (
-    <div className="border-y-2 border-ink bg-ink py-4 text-chalk">
-      <Marquee
-        items={items}
-        className="text-[clamp(1.6rem,3.4vw,2.8rem)] leading-none"
-        itemClassName={(i) => (i % 2 === 0 ? "font-display uppercase text-lime" : "font-serif italic text-[#f0b9bf]")}
-      />
+    <div className="bg-ink px-5 py-6 text-chalk md:px-10 md:py-7">
+      <ul className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[clamp(1.4rem,3vw,2.5rem)] leading-tight md:gap-x-6">
+        {home.ticker.map((item, i) => (
+          <li key={item} className="flex items-center gap-x-4 md:gap-x-6">
+            <span className={i % 2 === 0 ? "font-display uppercase tracking-wide text-sun" : "font-serif italic text-[#f0b9bf]"}>{item}</span>
+            {i < home.ticker.length - 1 && <Asterisk className="h-3.5 w-3.5 text-chalk/40 md:h-4 md:w-4" />}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -54,19 +56,17 @@ export function HomeIntro() {
 
           <div className="mt-16 grid gap-px border-2 border-ink bg-ink sm:grid-cols-3">
             {[
-              { k: "Act I", t: "Marketing", d: "Strategy, campaigns, content and copy for brands that want to be noticed for the right reasons.", href: "/marketing", cls: "bg-chalk hover:bg-lime" },
+              { k: "Act I", t: "Marketing", d: "Strategy, campaigns, content and copy for brands that want to be noticed for the right reasons.", href: "/marketing", cls: "bg-chalk hover:bg-sun" },
               { k: "Act II", t: "Theatre", d: "Performance, devising and the rehearsal rooms in between. Kept here like a programme archive.", href: "/theatre", cls: "bg-chalk hover:bg-[#f0d9b8]" },
               { k: "Interval", t: "The person", d: "Who is behind both, and why the two keep borrowing from each other.", href: "/about", cls: "bg-chalk hover:bg-blush" },
             ].map((c) => (
-              <Link key={c.t} href={c.href} className={`group flex flex-col justify-between gap-8 p-6 transition-colors duration-300 md:p-8 ${c.cls}`}>
-                <span className="font-serif text-lg italic">{c.k}</span>
-                <span>
-                  <span className="flex items-center justify-between font-display text-4xl uppercase">
-                    {c.t}
-                    <ArrowIcon className="h-7 w-7 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                  <span className="mt-2 block font-sans text-sm leading-relaxed opacity-80">{c.d}</span>
+              <Link key={c.t} href={c.href} className={`group flex flex-col p-6 transition-colors duration-300 md:p-8 ${c.cls}`}>
+                <span className="font-serif text-lg italic leading-none">{c.k}</span>
+                <span className="mt-8 flex items-center justify-between gap-4 font-display text-[2.2rem] uppercase leading-none md:mt-12">
+                  {c.t}
+                  <ArrowIcon className="h-7 w-7 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
+                <span className="mt-3 block font-sans text-sm leading-relaxed opacity-80">{c.d}</span>
               </Link>
             ))}
           </div>
@@ -80,7 +80,6 @@ export function HomeIntro() {
 
 export function HomeMarketingPreview() {
   const [feature, ...rest] = projects;
-  const reel = projects.find((p) => p.cover.ratio === "9/16") ?? rest[0];
   return (
     <section className="relative overflow-hidden bg-chalk px-5 py-24 md:px-10 md:py-32" aria-labelledby="home-mkt">
       <div className="mx-auto max-w-[1600px]">
@@ -94,9 +93,6 @@ export function HomeMarketingPreview() {
                 desk
                 <ScribbleCircle className="absolute -inset-x-6 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+3rem)] text-volt" />
               </span>
-              <Sticker className="ml-4 -translate-y-6 bg-lime align-middle text-[0.65rem]" rotate={8}>
-                Fresh off the deck
-              </Sticker>
             </h2>
           </div>
           <div className="max-w-sm">
@@ -111,7 +107,7 @@ export function HomeMarketingPreview() {
 
         <div className="mt-16 grid gap-6 md:grid-cols-12 md:gap-8">
           {/* Feature */}
-          <Link href={`/marketing/${feature.slug}`} className="group relative md:col-span-8">
+          <Link href={`/marketing/${feature.slug}`} className="group relative min-w-0 md:col-span-8">
             <WipeReveal color="bg-volt">
               <MediaFrame static item={{ ...feature.cover, ratio: "16/9" }} sizes="(min-width: 768px) 66vw, 100vw" />
             </WipeReveal>
@@ -123,7 +119,7 @@ export function HomeMarketingPreview() {
                 <h3 className="mt-1 font-display text-3xl uppercase md:text-5xl">{feature.title}</h3>
                 <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-ink/75">{feature.summary}</p>
               </div>
-              <span className="mt-2 grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink transition-colors duration-300 group-hover:bg-lime">
+              <span className="mt-2 grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink transition-colors duration-300 group-hover:bg-sun">
                 <ArrowIcon dir="out" className="h-5 w-5" />
               </span>
             </div>
@@ -134,7 +130,7 @@ export function HomeMarketingPreview() {
           </Link>
 
           {/* Index + reel */}
-          <div className="flex flex-col gap-8 md:col-span-4">
+          <div className="flex min-w-0 flex-col gap-8 md:col-span-4">
             <ol className="border-t-2 border-ink">
               {projects.map((p, i) => (
                 <li key={p.slug} className="border-b border-ink/25">
@@ -147,13 +143,8 @@ export function HomeMarketingPreview() {
                 </li>
               ))}
             </ol>
-            <Link href={`/marketing/${reel.slug}`} className="group relative ml-auto w-[58%] rotate-2 md:w-[52%]">
-              <div className="border-[5px] border-ink shadow-brut">
-                <MediaFrame static item={reel.cover} sizes="25vw" />
-              </div>
-              <Sticker className="absolute -left-10 top-6 bg-blush" rotate={-10}>
-                Reel
-              </Sticker>
+            <Link href="/marketing#reels" className="group block bg-sun/40 py-6" aria-label="Watch the short-form reels">
+              <ReelStack items={reels} label="Reels" className="max-w-[340px]" />
             </Link>
           </div>
         </div>
@@ -177,7 +168,7 @@ export function HomeTheatrePreview() {
       <div className="relative z-[2] mx-auto max-w-[1600px] px-5 pb-24 pt-16 md:px-10 md:pb-32 md:pt-20">
         <div className="grid gap-12 md:grid-cols-12">
           {/* Poster */}
-          <div className="md:col-span-5 lg:col-span-4">
+          <div className="min-w-0 md:col-span-5 lg:col-span-4">
             <SectionLabel index="03" className="mb-8 text-gold">From the archive</SectionLabel>
             <Link href={`/theatre/${lead.slug}`} className="group mx-auto block max-w-[340px] md:max-w-none">
               <div className="relative border border-gold/50 bg-pit p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:-rotate-1">
@@ -193,7 +184,7 @@ export function HomeTheatrePreview() {
             </Link>
           </div>
 
-          <div className="flex flex-col md:col-span-7 lg:col-span-8">
+          <div className="flex min-w-0 flex-col md:col-span-7 lg:col-span-8">
             <h2 id="home-thr" className="font-serif text-giant italic">
               Tonight,
               <br />
@@ -248,12 +239,9 @@ export function HomeAboutPreview() {
             <span className="tape -top-4 left-1/2 -translate-x-1/2 rotate-2" aria-hidden="true" />
             <MediaFrame item={about.portrait} sizes="(min-width: 768px) 40vw, 80vw" />
           </div>
-          <Stamp
-            text="half strategist ✱ half stage animal ✱ "
-            className="absolute -bottom-12 -right-6 z-10 h-28 w-28 bg-lime text-ink md:-right-10 md:h-32 md:w-32"
-            textClassName="text-[13px]"
-            center={<Asterisk className="h-7 w-7 text-volt" />}
-          />
+          <Sticker className="absolute -bottom-5 -right-3 z-10 bg-sun md:-right-6" rotate={-5}>
+            Both, actually
+          </Sticker>
         </div>
 
         <div className="md:col-span-7 md:pl-8">
@@ -271,7 +259,7 @@ export function HomeAboutPreview() {
               <li
                 key={it}
                 className="border border-ink px-3 py-1.5 font-sans text-xs uppercase tracking-[0.12em]"
-                style={{ transform: `rotate(${[-2, 1.5, -1, 2, -1.5, 1][i]}deg)`, background: ["#D6FF3B", "#FBF8F1", "#FF8FC4", "#FBF8F1", "#F1E4CB", "#FBF8F1"][i] }}
+                style={{ transform: `rotate(${[-2, 1.5, -1, 2, -1.5, 1][i]}deg)`, background: ["#FFD34E", "#FBF8F1", "#FF8FC4", "#FBF8F1", "#F1E4CB", "#FBF8F1"][i] }}
               >
                 {it}
               </li>
@@ -290,13 +278,13 @@ export function HomeAboutPreview() {
 
 export function HomeContact() {
   return (
-    <section className="relative overflow-hidden bg-lime px-5 py-24 md:px-10 md:py-32" aria-labelledby="home-contact">
+    <section className="relative overflow-hidden bg-sun px-5 py-24 md:px-10 md:py-32" aria-labelledby="home-contact">
       <div className="mx-auto max-w-[1600px]">
         <SectionLabel index="05" className="mb-8">Curtain call</SectionLabel>
         <h2 id="home-contact" className="font-display text-mega uppercase">
           Got a brief?
         </h2>
-        <p className="-mt-2 font-serif text-[clamp(2.4rem,7vw,6.5rem)] italic leading-none text-crimson md:-mt-4">
+        <p className="mt-2 font-serif text-[clamp(2.4rem,7vw,6.5rem)] italic leading-none text-crimson">
           Or a script?
         </p>
         <div className="mt-12 grid gap-10 border-t-2 border-ink pt-8 md:grid-cols-12">
@@ -304,7 +292,7 @@ export function HomeContact() {
             <p className="font-sans text-xs uppercase tracking-[0.2em] text-ink/70">Write to me</p>
             <a
               href={`mailto:${site.email}`}
-              className="mt-2 inline-block break-all font-sans text-[clamp(1.5rem,3.2vw,2.8rem)] font-bold underline decoration-[3px] underline-offset-8 hover:text-volt"
+              className="mt-2 inline-block break-words font-sans text-[clamp(1.5rem,3.2vw,2.8rem)] font-bold underline decoration-[3px] underline-offset-8 hover:text-volt"
             >
               {site.email}
             </a>

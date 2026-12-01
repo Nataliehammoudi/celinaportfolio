@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 
 export type PillTone =
   | "ink"
-  | "lime"
+  | "sun"
   | "volt"
   | "chalk"
   | "blush"
@@ -19,9 +19,9 @@ export type PillTone =
 type Arrow = "right" | "left" | "down" | "out" | "none";
 
 const tones: Record<PillTone, { base: string; fill: string; hoverText: string }> = {
-  ink: { base: "bg-ink text-chalk border-ink", fill: "bg-lime", hoverText: "group-hover:text-ink" },
-  lime: { base: "bg-lime text-ink border-ink", fill: "bg-ink", hoverText: "group-hover:text-lime" },
-  volt: { base: "bg-volt text-chalk border-volt", fill: "bg-lime", hoverText: "group-hover:text-ink" },
+  ink: { base: "bg-ink text-chalk border-ink", fill: "bg-sun", hoverText: "group-hover:text-ink" },
+  sun: { base: "bg-sun text-ink border-ink", fill: "bg-ink", hoverText: "group-hover:text-sun" },
+  volt: { base: "bg-volt text-chalk border-volt", fill: "bg-sun", hoverText: "group-hover:text-ink" },
   chalk: { base: "bg-chalk text-ink border-ink", fill: "bg-volt", hoverText: "group-hover:text-chalk" },
   blush: { base: "bg-blush text-ink border-ink", fill: "bg-ink", hoverText: "group-hover:text-blush" },
   gold: { base: "bg-gold text-pit border-gold", fill: "bg-cream", hoverText: "group-hover:text-pit" },

@@ -57,7 +57,7 @@ export function TheatreHero() {
       <Valance />
 
       {/* Content */}
-      <div className="relative z-[5] mx-auto max-w-5xl px-10 pb-[12svh] pt-32 text-center">
+      <div className="relative z-[5] mx-auto max-w-5xl px-10 pb-[22svh] pt-32 text-center">
         <motion.p
           className="font-sans text-[0.72rem] font-medium uppercase tracking-[0.3em] text-gold"
           initial={{ opacity: 0 }}
@@ -66,7 +66,7 @@ export function TheatreHero() {
         >
           The theatre work of {site.name}
         </motion.p>
-        <h1 id="theatre-title" className="mt-5 font-serif italic leading-[0.86] text-[clamp(4.2rem,13vw,13rem)]">
+        <h1 id="theatre-title" className="mt-5 font-serif italic leading-[0.96] text-[clamp(4.2rem,13vw,13rem)]">
           Places,
           <br />
           <span className="text-gold">please.</span>

@@ -16,12 +16,12 @@ export function Footer() {
       <div className="relative z-[2] mx-auto max-w-[1600px] px-5 pb-8 pt-16 md:px-10 md:pt-24">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <p className={cn("font-serif text-2xl italic md:text-3xl", theatre ? "text-gold" : "text-lime")}>
+            <p className={cn("font-serif text-2xl italic md:text-3xl", theatre ? "text-gold" : "text-sun")}>
               Thanks for staying to the end.
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="mt-4 inline-block break-all font-display text-[clamp(1.9rem,5vw,4.5rem)] uppercase leading-none underline decoration-2 underline-offset-[10px] transition-opacity hover:opacity-70"
+              className="mt-4 inline-block break-words font-display text-[clamp(1.35rem,3.4vw,3rem)] uppercase leading-none underline decoration-2 underline-offset-[10px] transition-opacity hover:opacity-70"
             >
               {site.email}
             </a>

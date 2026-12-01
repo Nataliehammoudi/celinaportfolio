@@ -1,7 +1,7 @@
 # Two Stages: a Marketing & Theatre portfolio
 
 A multipage portfolio built with **Next.js (App Router), React, TypeScript, Tailwind CSS and Framer Motion**.
-Marketing and theatre each have their own world: electric blue, lime and Anton capitals on one side, and velvet, gold and Instrument Serif italics on the other. Space Grotesk connects the two.
+Marketing and theatre each have their own world: electric blue, sun yellow and Anton capitals on one side, and velvet, gold and Instrument Serif italics on the other. Space Grotesk connects the two.
 
 Every page is statically generated, so it is fast and deploys to Vercel with zero configuration.
 
@@ -54,7 +54,7 @@ src/
   components/
     layout/               Nav, Footer, Providers
     media/                MediaFrame, MediaGallery, Lightbox (the media system)
-    ui/                   Pill buttons, Reveal animations, stamps, stickers, scribbles
+    ui/                   Pill buttons, Reveal animations, stickers, scribbles
     home/ marketing/ theatre/ contact/
   content/                ALL YOUR TEXT AND MEDIA PATHS LIVE HERE
     site.ts               Name, email, socials, nav, home, about and contact copy
@@ -128,7 +128,7 @@ Open `src/content/marketing.ts`.
 - **Remove** a project by deleting its object.
 - **Reorder** by moving objects. The first project is shown as the big featured case study.
 - `layout` changes how the card looks on `/marketing`: `"feature"`, `"reel"`, `"tall"`, `"wide"` or `"split"`.
-- `accent` sets the card colour: `"volt"`, `"lime"`, `"blush"` or `"ink"`.
+- `accent` sets the card colour: `"volt"`, `"sun"`, `"blush"` or `"ink"`.
 - Detail page sections are all optional and disappear when empty: `intro`, `overview`, `challenge`, `strategy`, `execution`, `gallery`, `videos`, `campaignAssets`, `social`, `additional`, `results`, `credits`.
 - **Results:** only add numbers you can verify. Leave `results` out and the section is hidden.
 - Set `isPlaceholder: false` once a project contains real content. This removes the "Placeholder" badges.
@@ -144,6 +144,14 @@ Open `src/content/theatre.ts`.
 - Optional sections: `synopsis`, `roleDescription`, `involvement`, `performance`, `rehearsal`, `backstage`, `videos`, `cast`, `credits`, `notes`.
 - `experience` is the programme list ("In order of appearance"). Rows with a `slug` link to that production; rows without one are plain credits, good for readings and workshops.
 - `theatreVideos` feeds "Scenes & monologues" and `theatreGallery` feeds the scrapbook.
+
+## The homepage word band
+
+The band of words under the homepage hero is static. Edit the list in `src/content/site.ts` under `home.ticker`. Items alternate between bold capitals and italic serif.
+
+## Reel stacks
+
+The fanned stack of vertical videos on the homepage uses the first three items in `reels` in `src/content/marketing.ts`. On a project whose `layout` is `"reel"`, the stack uses the project cover plus any 9:16 items in its `social` list.
 
 ## 6. Change personal information
 
@@ -204,7 +212,7 @@ Every push to `main` redeploys automatically. All routes, including `/marketing/
 ## Design system at a glance
 
 - **Type:** Anton (display, marketing), Instrument Serif (theatre, accents), Space Grotesk (everything else). Self-hosted through `@fontsource`, so no external font requests.
-- **Marketing colours:** volt `#2B3DFF`, lime `#D6FF3B`, chalk `#FBF8F1`, ink `#141414`, blush `#FF8FC4` (used sparingly)
+- **Marketing colours:** volt `#2B3DFF`, sun `#FFD34E`, chalk `#FBF8F1`, ink `#141414`, blush `#FF8FC4` (used sparingly)
 - **Theatre colours:** velvet `#4A0E17`, crimson `#7A1422`, curtain `#A51C2E`, cream `#F1E4CB`, gold `#C9A45C`, pit `#170A0B`, sage `#8C9478`
 - Colours, fonts and sizes are defined in `tailwind.config.ts`. Textures (grain, velvet folds, stage boards, film sprockets) are in `src/app/globals.css`.
 - **Motion:** entrance reveals, image wipes, the theatre curtain, page fades. All animation respects the visitor's "reduce motion" setting.

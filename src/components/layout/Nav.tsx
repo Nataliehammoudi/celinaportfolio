@@ -21,15 +21,15 @@ const themes: Record<World, { bar: string; link: string; active: string; logo: s
     bar: "bg-chalk/90 border-ink text-ink",
     link: "hover:bg-ink hover:text-chalk",
     active: "bg-ink text-chalk",
-    logo: "bg-ink text-lime",
-    status: "bg-lime",
+    logo: "bg-ink text-sun",
+    status: "bg-sun",
   },
   marketing: {
     bar: "bg-chalk/90 border-ink text-ink",
-    link: "hover:bg-lime",
+    link: "hover:bg-sun",
     active: "bg-volt text-chalk",
-    logo: "bg-volt text-lime",
-    status: "bg-lime",
+    logo: "bg-volt text-sun",
+    status: "bg-sun",
   },
   theatre: {
     bar: "bg-pit/75 border-gold/50 text-cream",
@@ -40,12 +40,22 @@ const themes: Record<World, { bar: string; link: string; active: string; logo: s
   },
   neutral: {
     bar: "bg-paper/90 border-ink text-ink",
-    link: "hover:bg-lime",
+    link: "hover:bg-sun",
     active: "bg-ink text-paper",
     logo: "bg-ink text-paper",
-    status: "bg-lime",
+    status: "bg-sun",
   },
 };
+
+/** Two half-circles: blue for marketing, curtain red for theatre. */
+function Monogram() {
+  return (
+    <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 transition-transform duration-500 group-hover:rotate-[-8deg]" aria-hidden="true">
+      <span className="grid w-1/2 place-items-center bg-volt pl-1 font-display text-[1.05rem] leading-none text-sun">{site.initials[0]}</span>
+      <span className="grid w-1/2 place-items-center bg-curtain pr-1 font-serif text-[1.25rem] italic leading-none text-cream">{site.initials[1]}</span>
+    </span>
+  );
+}
 
 export function Nav() {
   const path = usePathname() ?? "/";
@@ -75,27 +85,29 @@ export function Nav() {
         Skip to content
       </a>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
-        <div className="flex items-start justify-between gap-3">
-          {/* Logo */}
+        <div
+          className={cn(
+            "pointer-events-auto flex items-center justify-between gap-3 rounded-full border p-1.5 backdrop-blur-md transition-colors duration-500 md:pointer-events-none md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none",
+            t.bar,
+          )}
+        >
+          {/* Logo: a split monogram, one half per world, then the name */}
           <Link
             href="/"
             aria-label={`${site.name}, home`}
             className={cn(
-              "pointer-events-auto group flex items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 backdrop-blur-md transition-colors duration-500",
+              "pointer-events-auto group flex items-center gap-3 rounded-full py-1 pl-1 pr-4 transition-colors duration-500 md:border md:py-1.5 md:pl-1.5 md:pr-5 md:backdrop-blur-md",
               t.bar,
+              "max-md:border-0 max-md:bg-transparent",
             )}
           >
-            <span
-              className={cn(
-                "grid h-9 w-9 place-items-center rounded-full font-display text-[0.95rem] tracking-wide transition-transform duration-500 group-hover:rotate-[-12deg]",
-                t.logo,
-              )}
-            >
-              {site.initials}
-            </span>
-            <span className="leading-none">
-              <span className="block font-sans text-[0.8rem] font-bold uppercase tracking-[0.12em]">{site.name}</span>
-              <span className="block font-serif text-[0.85rem] italic opacity-75">{site.tagline}</span>
+            <Monogram />
+            <span className="flex flex-col leading-none">
+              <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+                <span className="font-display text-[1.15rem] uppercase tracking-[0.06em]">{site.name.split(" ")[0]}</span>
+                <span className="font-serif text-[1.25rem] italic">{site.name.split(" ").slice(1).join(" ")}</span>
+              </span>
+              <span className="mt-1 hidden font-sans text-[0.6rem] font-medium uppercase tracking-[0.24em] opacity-60 sm:block">{site.tagline}</span>
             </span>
           </Link>
 
@@ -130,8 +142,8 @@ export function Nav() {
           <button
             onClick={() => setMenuOpen(true)}
             className={cn(
-              "pointer-events-auto flex h-12 items-center gap-2 rounded-full border px-5 font-sans text-xs font-bold uppercase tracking-[0.16em] backdrop-blur-md md:hidden",
-              t.bar,
+              "pointer-events-auto flex h-10 items-center gap-2 rounded-full px-4 font-sans text-[0.7rem] font-bold uppercase tracking-[0.16em] md:hidden",
+              t.active,
             )}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -176,7 +188,7 @@ export function Nav() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/marketing" className="block font-display text-[17vw] uppercase leading-[0.95] text-lime">
+                  <Link href="/marketing" className="block font-display text-[17vw] uppercase leading-[0.95] text-sun">
                     Marketing
                   </Link>
                 </li>

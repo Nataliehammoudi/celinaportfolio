@@ -4,8 +4,6 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyEmail } from "@/components/contact/CopyEmail";
 import { Pill } from "@/components/ui/Pill";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Stamp } from "@/components/ui/Stamp";
-import { Sparkle } from "@/components/ui/Scribble";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -18,10 +16,10 @@ export default function ContactPage() {
       <div className="relative z-[2] mx-auto grid max-w-[1600px] gap-14 lg:grid-cols-12">
         <div className="relative lg:col-span-6">
           <SectionLabel className="mb-8">Contact · {site.availability}</SectionLabel>
-          <h1 className="font-display uppercase leading-[0.84] text-[clamp(4rem,10vw,10rem)]">
+          <h1 className="font-display uppercase leading-[0.96] text-[clamp(4rem,10vw,10rem)]">
             Say the
             <br />
-            <span className="relative inline-block bg-lime px-2">word.</span>
+            <span className="relative inline-block bg-sun px-2">word.</span>
           </h1>
           <p className="mt-4 font-serif text-[clamp(1.8rem,3.4vw,3rem)] italic leading-tight text-crimson">
             or the line, or the brief.
@@ -32,7 +30,7 @@ export default function ContactPage() {
             <p className="font-sans text-xs uppercase tracking-[0.2em] text-ink/60">Email</p>
             <a
               href={`mailto:${site.email}`}
-              className="mt-1 inline-block break-all font-sans text-[clamp(1.4rem,2.6vw,2.2rem)] font-bold underline decoration-[3px] underline-offset-8 hover:text-volt"
+              className="mt-1 inline-block break-words font-sans text-[clamp(1.4rem,2.6vw,2.2rem)] font-bold underline decoration-[3px] underline-offset-8 hover:text-volt"
             >
               {site.email}
             </a>
@@ -53,13 +51,6 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-
-          <Stamp
-            text="the stage door ✱ is always open ✱ "
-            className="absolute -right-2 top-4 hidden h-32 w-32 bg-curtain text-cream lg:grid"
-            textClassName="text-[13px]"
-            center={<Sparkle className="h-7 w-7 text-gold" />}
-          />
         </div>
 
         <div className="lg:col-span-6 lg:pt-10">

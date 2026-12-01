@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 const stickerStyles = [
-  "bg-lime",
+  "bg-sun",
   "bg-chalk",
   "bg-blush",
   "bg-cream",
   "bg-volt text-chalk",
   "bg-chalk",
   "bg-gold",
-  "bg-lime",
+  "bg-sun",
   "bg-chalk",
   "bg-velvet text-cream",
 ];
@@ -51,7 +51,7 @@ export default function AboutPage() {
               <span className="tape -top-4 right-8 rotate-6" aria-hidden="true" />
               <MediaFrame item={about.portrait} priority sizes="(min-width: 768px) 33vw, 80vw" />
             </div>
-            <Sticker className="absolute -left-2 bottom-16 bg-lime md:-left-10" rotate={-8}>
+            <Sticker className="absolute -left-2 bottom-16 bg-sun md:-left-10" rotate={-8}>
               Marketing
             </Sticker>
             <Sticker className="absolute -right-1 bottom-6 bg-curtain text-cream md:-right-6" rotate={6}>
@@ -67,10 +67,10 @@ export default function AboutPage() {
       {/* Background split */}
       <section className="grid md:grid-cols-2" aria-label="Background">
         <div className="bg-volt px-5 py-20 text-chalk md:px-10 md:py-28">
-          <p className="font-serif text-xl italic text-lime">Act I</p>
+          <p className="font-serif text-xl italic text-sun">Act I</p>
           <h2 className="mt-2 font-display text-huge uppercase">The marketing side</h2>
           <p className="mt-8 max-w-lg font-sans text-lg leading-relaxed text-chalk/90">{about.background.marketing}</p>
-          <Link href="/marketing" className="group mt-10 inline-flex items-center gap-2 border-b-2 border-lime pb-1 font-sans text-sm font-bold uppercase tracking-[0.14em] text-lime">
+          <Link href="/marketing" className="group mt-10 inline-flex items-center gap-2 border-b-2 border-sun pb-1 font-sans text-sm font-bold uppercase tracking-[0.14em] text-sun">
             See the work <ArrowIcon className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
@@ -165,7 +165,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
-              <SectionLabel index="04" className="mb-6 text-lime">Off the record</SectionLabel>
+              <SectionLabel index="04" className="mb-6 text-sun">Off the record</SectionLabel>
               <h2 id="moments-title" className="font-display text-huge uppercase">
                 Small <span className="font-serif font-normal normal-case italic text-[#f0b9bf]">moments</span>
               </h2>
@@ -178,10 +178,10 @@ export default function AboutPage() {
 
       {/* Split CTA */}
       <section className="grid md:grid-cols-2" aria-label="Get in touch">
-        <Link href="/contact" className="group flex min-h-[46svh] flex-col justify-between bg-lime px-5 py-14 transition-colors duration-500 hover:bg-volt hover:text-chalk md:px-10 md:py-20">
+        <Link href="/contact" className="group flex min-h-[46svh] flex-col justify-between bg-sun px-5 py-14 transition-colors duration-500 hover:bg-volt hover:text-chalk md:px-10 md:py-20">
           <span className="font-sans text-xs uppercase tracking-[0.2em]">For brands & teams</span>
           <span className="flex items-end justify-between gap-6">
-            <span className="font-display uppercase leading-[0.86] text-[clamp(3.2rem,7vw,7rem)]">Work
+            <span className="font-display uppercase leading-[0.96] text-[clamp(3.2rem,7vw,7rem)]">Work
               <br />with me</span>
             <ArrowIcon className="h-14 w-14 shrink-0 transition-transform duration-500 group-hover:translate-x-2" />
           </span>
@@ -189,7 +189,7 @@ export default function AboutPage() {
         <Link href="/contact" className="group flex min-h-[46svh] flex-col justify-between bg-curtain px-5 py-14 text-cream transition-colors duration-500 hover:bg-velvet md:px-10 md:py-20">
           <span className="font-sans text-xs uppercase tracking-[0.2em] text-gold">For directors & companies</span>
           <span className="flex items-end justify-between gap-6">
-            <span className="font-serif italic leading-[0.9] text-[clamp(3.2rem,7vw,7rem)]">Cast
+            <span className="font-serif italic leading-[0.96] text-[clamp(3.2rem,7vw,7rem)]">Cast
               <br />me</span>
             <ArrowIcon className="h-14 w-14 shrink-0 text-gold transition-transform duration-500 group-hover:translate-x-2" />
           </span>

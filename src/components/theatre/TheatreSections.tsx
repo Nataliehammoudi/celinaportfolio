@@ -156,7 +156,7 @@ function ProductionFeature({ production: p, index }: { production: Production; i
             </div>
             <div className="mt-8 md:col-span-4 md:mt-0 md:pl-14">
               <ProductionMeta p={p} />
-              <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.9] transition-colors group-hover:text-gold">{p.title}</h3>
+              <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
               <p className="mt-3 font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
               <p className="mt-4 font-serif text-xl leading-snug text-cream/85">{p.logline}</p>
               <span className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold">
@@ -177,7 +177,7 @@ function ProductionFeature({ production: p, index }: { production: Production; i
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <ProductionMeta p={p} />
-              <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.9] transition-colors group-hover:text-gold">{p.title}</h3>
+              <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
             </div>
             <div className="max-w-sm">
               <p className="font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
@@ -213,7 +213,7 @@ function ProductionFeature({ production: p, index }: { production: Production; i
       <Link href={href} className="group block" aria-label={`${p.title}: open production`}>
         <div className="grid items-center gap-10 md:grid-cols-12">
           <div className={`md:col-span-5 ${flip ? "md:order-2 md:col-start-8" : "md:col-start-2"}`}>
-            <div className="mx-auto max-w-[420px] bg-cream p-4 text-velvet shadow-[0_40px_60px_-30px_rgba(0,0,0,0.95)] transition-transform duration-500 group-hover:-rotate-1 md:p-5">
+            <div className="mx-auto max-w-[320px] bg-cream p-4 md:max-w-[420px] text-velvet shadow-[0_40px_60px_-30px_rgba(0,0,0,0.95)] transition-transform duration-500 group-hover:-rotate-1 md:p-5">
               <div className="border-4 border-double border-velvet/70 p-3 text-center">
                 <p className="font-sans text-[0.6rem] uppercase tracking-[0.3em]">{p.company} presents</p>
                 <p className="my-2 font-serif text-4xl italic leading-none">{p.title}</p>
@@ -228,7 +228,7 @@ function ProductionFeature({ production: p, index }: { production: Production; i
           </div>
           <div className={`md:col-span-5 ${flip ? "md:order-1 md:col-start-2" : "md:col-start-8"}`}>
             <ProductionMeta p={p} />
-            <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.9] transition-colors group-hover:text-gold">{p.title}</h3>
+            <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
             <p className="mt-3 font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
             <p className="mt-4 font-serif text-xl leading-snug text-cream/85">{p.logline}</p>
             <span className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold">

@@ -9,6 +9,13 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Matches the footer so no light strip shows when the page bounces at the bottom */
+  background: #141414;
+}
+
+/* Grid children may shrink, so long content (film strips, rows) never pushes the page wider */
+[class*="grid-cols"] > * {
+  min-width: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -26,11 +33,12 @@ html {
 
 body {
   @apply bg-paper font-sans text-ink antialiased;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #d6ff3b;
+  background: #FFD34E;
   color: #141414;
 }
 
@@ -124,7 +132,7 @@ body {
 
 /* Highlighter swipe behind a word */
 .marker {
-  background-image: linear-gradient(100deg, transparent 2%, #d6ff3b 4%, #d6ff3b 94%, transparent 97%);
+  background-image: linear-gradient(100deg, transparent 2%, #FFD34E 4%, #FFD34E 94%, transparent 97%);
   background-size: 100% 0.42em;
   background-position: 0 88%;
   background-repeat: no-repeat;

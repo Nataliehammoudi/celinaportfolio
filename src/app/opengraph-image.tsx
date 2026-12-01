@@ -9,7 +9,7 @@ export default function OgImage() {
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%" }}>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "50%", padding: 56, background: "#2B3DFF", color: "#D6FF3B" }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "50%", padding: 56, background: "#2B3DFF", color: "#FFD34E" }}>
           <div style={{ fontSize: 26, letterSpacing: 4, textTransform: "uppercase" }}>Marketing</div>
           <div style={{ fontSize: 92, fontWeight: 900, lineHeight: 0.9, textTransform: "uppercase" }}>Some stories get pitched.</div>
         </div>

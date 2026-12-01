@@ -43,9 +43,9 @@ const mdAspect: Record<Ratio, string> = {
 
 const accentBand = {
   volt: "bg-volt text-chalk",
-  lime: "bg-lime text-ink",
+  sun: "bg-sun text-ink",
   blush: "bg-blush text-ink",
-  ink: "bg-ink text-lime",
+  ink: "bg-ink text-sun",
 } as const;
 
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </p>
           )}
 
-          <h1 className="mt-8 font-display uppercase leading-[0.84] text-[clamp(3.6rem,11vw,11.5rem)]">{p.title}</h1>
+          <h1 className="mt-8 font-display uppercase leading-[0.96] text-[clamp(3.6rem,11vw,11.5rem)]">{p.title}</h1>
 
           <div className="mt-10 grid gap-10 md:grid-cols-12">
             <p className="font-sans text-xl leading-relaxed md:col-span-6 md:text-2xl">{p.intro ?? p.summary}</p>
@@ -148,7 +148,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       <MediaBlock title="Image gallery" note="Click any image to enlarge" items={p.gallery} variant="masonry" />
       <MediaBlock title="Video" note="Plays in the viewer with controls" items={p.videos} variant="pair" band="bg-ink text-chalk" />
-      <MediaBlock title="Campaign assets" items={p.campaignAssets} variant="masonry" band="bg-lime text-ink" />
+      <MediaBlock title="Campaign assets" items={p.campaignAssets} variant="masonry" band="bg-sun text-ink" />
       <MediaBlock title="On the feed" note="Social content" items={p.social} variant="row" band="bg-volt text-chalk" />
       <MediaBlock title="Additional visuals" items={p.additional} variant="pair" />
 
@@ -200,12 +200,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       {/* Next */}
       <Link
         href={`/marketing/${next.slug}`}
-        className="group grain grain-light relative block overflow-hidden bg-volt px-5 py-16 text-chalk transition-colors duration-500 hover:bg-lime hover:text-ink md:px-10 md:py-24"
+        className="group grain grain-light relative block overflow-hidden bg-volt px-5 py-16 text-chalk transition-colors duration-500 hover:bg-sun hover:text-ink md:px-10 md:py-24"
       >
         <div className="relative z-[2] mx-auto flex max-w-[1600px] flex-wrap items-end justify-between gap-6">
           <div>
             <span className="font-sans text-xs uppercase tracking-[0.2em] opacity-80">Next case study</span>
-            <p className="mt-2 font-display uppercase leading-[0.86] text-[clamp(3rem,9vw,9rem)]">{next.title}</p>
+            <p className="mt-2 font-display uppercase leading-[0.96] text-[clamp(3rem,9vw,9rem)]">{next.title}</p>
           </div>
           <ArrowIcon className="h-16 w-16 transition-transform duration-500 group-hover:translate-x-3 md:h-24 md:w-24" />
         </div>

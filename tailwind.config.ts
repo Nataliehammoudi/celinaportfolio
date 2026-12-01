@@ -10,7 +10,7 @@ const config: Config = {
         paper: "#F4EFE4",
         // Marketing world
         volt: "#2B3DFF", // electric blue
-        lime: "#D6FF3B", // chartreuse
+        sun: "#FFD34E", // warm sun yellow
         blush: "#FF8FC4", // restrained accent, use sparingly
         chalk: "#FBF8F1",
         // Theatre world
@@ -28,9 +28,9 @@ const config: Config = {
         serif: ['"Instrument Serif"', "Georgia", "serif"],
       },
       fontSize: {
-        mega: ["clamp(4.5rem, 15vw, 15rem)", { lineHeight: "0.82", letterSpacing: "-0.01em" }],
-        giant: ["clamp(3.25rem, 9vw, 9rem)", { lineHeight: "0.86" }],
-        huge: ["clamp(2.5rem, 6vw, 5.75rem)", { lineHeight: "0.9" }],
+        mega: ["clamp(3.4rem, 13vw, 13rem)", { lineHeight: "0.92" }],
+        giant: ["clamp(2.7rem, 8vw, 8rem)", { lineHeight: "0.95" }],
+        huge: ["clamp(2.3rem, 5.6vw, 5.5rem)", { lineHeight: "0.98" }],
       },
       boxShadow: {
         brut: "5px 5px 0 0 #141414",

@@ -6,16 +6,16 @@ import type { NavItem, SocialLink, MediaItem } from "./types";
  * These values feed the navigation, footer, metadata and contact links.
  */
 export const site = {
-  name: "Your Name", // PLACEHOLDER
-  firstName: "Your Name", // PLACEHOLDER, used in "Hi, I'm ..."
-  initials: "YN", // PLACEHOLDER, used in the logo
+  name: "Celina Antwan",
+  firstName: "Celina", // used in "Hi, I'm ..."
+  initials: "CA", // used in the logo
   tagline: "Marketing & Theatre", // shown next to the logo
-  email: "hello@yourname.com", // PLACEHOLDER
+  email: "hello@celinaantwan.com", // PLACEHOLDER
   location: "Your City", // PLACEHOLDER
   availability: "Open to projects", // short status line
   url: "https://your-site.vercel.app", // PLACEHOLDER, your live domain
   description:
-    "Portfolio of Your Name: marketing strategy, campaigns and content on one side, theatre on the other. Two ways of telling a story to a room.",
+    "Portfolio of Celina Antwan: marketing strategy, campaigns and content on one side, theatre on the other. Two ways of telling a story to a room.",
 };
 
 export const nav: NavItem[] = [
@@ -40,7 +40,11 @@ export const home = {
     left: "Some stories get pitched.",
     right: "Others get performed.",
   },
-  stamp: "same story ✱ different stage ✱ ",
+  /**
+   * The words in the band under the homepage hero. Edit, add or remove freely.
+   * Items alternate between the marketing style (bold capitals) and the theatre style (italic serif).
+   */
+  ticker: ["Briefs", "Blocking", "Campaigns", "Curtain calls", "Content", "Cold reads", "Strategy", "Opening nights"],
   intro:
     "I write briefs and I learn lines. It took me a while to notice they are the same job. Both start with a room full of people who did not ask to be moved, and both end when they are. One happens on a feed, the other under a light. This site holds a bit of each.",
   aboutTeaser:
@@ -53,7 +57,7 @@ export const about = {
   portrait: {
     type: "image",
     src: "",
-    alt: "Portrait of Your Name",
+    alt: "Portrait of Celina Antwan",
     ratio: "4/5",
     label: "Your portrait",
     tone: "volt",
@@ -110,7 +114,7 @@ export const about = {
   ],
 
   moments: [
-    { type: "image", src: "", alt: "A personal creative moment", ratio: "4/5", label: "Studio desk", tone: "lime" },
+    { type: "image", src: "", alt: "A personal creative moment", ratio: "4/5", label: "Studio desk", tone: "sun" },
     { type: "image", src: "", alt: "Backstage moment", ratio: "1/1", label: "Dressing room", tone: "crimson" },
     { type: "image", src: "", alt: "Moodboard on a wall", ratio: "3/4", label: "Moodboard wall", tone: "chalk" },
     { type: "image", src: "", alt: "Notebook with handwritten notes", ratio: "4/3", label: "Notebook", tone: "gold" },

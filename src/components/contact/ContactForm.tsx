@@ -67,7 +67,7 @@ export function ContactForm() {
               <span
                 className={cn(
                   "inline-block rounded-full border-2 border-ink px-4 py-2 font-sans text-sm font-medium transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-volt peer-focus-visible:ring-offset-2",
-                  topic === t ? (t.startsWith("Theatre") ? "bg-curtain text-cream" : "bg-volt text-chalk") : "hover:bg-lime",
+                  topic === t ? (t.startsWith("Theatre") ? "bg-curtain text-cream" : "bg-volt text-chalk") : "hover:bg-sun",
                 )}
               >
                 {t}
@@ -102,7 +102,7 @@ export function ContactForm() {
           disabled={status === "sending"}
           className="group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full border-2 border-ink bg-ink px-8 font-sans text-sm font-bold uppercase tracking-[0.12em] text-chalk transition-transform active:scale-[0.97] disabled:opacity-60"
         >
-          <span aria-hidden="true" className="absolute inset-0 translate-y-full rounded-full bg-lime transition-transform duration-300 group-hover:translate-y-0" />
+          <span aria-hidden="true" className="absolute inset-0 translate-y-full rounded-full bg-sun transition-transform duration-300 group-hover:translate-y-0" />
           <span className="relative transition-colors group-hover:text-ink">{status === "sending" ? "Sending…" : usesService ? "Send message" : "Open in email app"}</span>
           <ArrowIcon className="relative transition-all group-hover:translate-x-1 group-hover:text-ink" />
         </button>
@@ -114,7 +114,7 @@ export function ContactForm() {
       </div>
 
       <div aria-live="polite" className="mt-6 min-h-[1.5rem] font-sans text-sm">
-        {status === "sent" && <p className="bg-lime px-4 py-3 text-ink">Thank you. Your message arrived and I will reply soon.</p>}
+        {status === "sent" && <p className="bg-sun px-4 py-3 text-ink">Thank you. Your message arrived and I will reply soon.</p>}
         {status === "mailto" && (
           <p className="bg-paper px-4 py-3 text-ink">
             Your email app should now be open with the message ready. If nothing happened, write to{" "}

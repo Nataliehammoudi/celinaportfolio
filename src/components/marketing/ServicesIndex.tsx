@@ -17,7 +17,7 @@ export function ServicesIndex() {
       <div className="relative z-[2] mx-auto max-w-[1600px]">
         <div className="mb-14 grid gap-8 md:grid-cols-12">
           <div className="md:col-span-6">
-            <SectionLabel index="01" className="mb-6 text-lime">What I do</SectionLabel>
+            <SectionLabel index="01" className="mb-6 text-sun">What I do</SectionLabel>
             <h2 id="services-title" className="font-display text-huge uppercase">
               Seven ways in.
             </h2>
@@ -37,13 +37,13 @@ export function ServicesIndex() {
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 className={cn(
-                  "group relative border-b border-chalk/25 outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-lime",
-                  open && "md:bg-lime md:text-ink",
+                  "group relative border-b border-chalk/25 outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-sun",
+                  open && "md:bg-sun md:text-ink",
                 )}
               >
                 <div className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 px-1 py-5 md:grid-cols-12 md:px-4 md:py-6">
                   <span className="font-sans text-xs tabular-nums opacity-60 md:col-span-1">{s.number}</span>
-                  <h3 className="font-display text-[clamp(2.4rem,6vw,5.6rem)] uppercase leading-[0.9] md:col-span-6">
+                  <h3 className="font-display text-[clamp(2.4rem,6vw,5.6rem)] uppercase leading-[0.96] md:col-span-6">
                     {s.title}
                   </h3>
                   <p className="col-span-2 mt-1 font-serif text-xl italic opacity-80 md:col-span-4 md:mt-0 md:text-2xl">{s.short}</p>

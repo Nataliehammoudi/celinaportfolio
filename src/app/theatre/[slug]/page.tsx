@@ -71,7 +71,7 @@ export default async function ProductionPage({ params }: { params: Promise<Param
               </p>
             )}
             <p className="mt-8 font-sans text-[0.72rem] uppercase tracking-[0.35em] text-gold">{p.company} presents</p>
-            <h1 className="mt-3 font-serif italic leading-[0.86] text-[clamp(3.8rem,9vw,8.5rem)]">{p.title}</h1>
+            <h1 className="mt-3 font-serif italic leading-[0.96] text-[clamp(3.8rem,9vw,8.5rem)]">{p.title}</h1>
             <p className="mt-4 font-serif text-2xl leading-snug text-cream/85">{p.logline}</p>
 
             <dl className="mt-10 space-y-3 border-t border-gold/40 pt-6">
@@ -171,7 +171,7 @@ export default async function ProductionPage({ params }: { params: Promise<Param
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-6">
           <div>
             <span className="font-sans text-xs uppercase tracking-[0.3em] text-gold">Next in the archive</span>
-            <p className="mt-2 font-serif italic leading-[0.9] text-[clamp(3rem,8vw,7.5rem)]">{next.title}</p>
+            <p className="mt-2 font-serif italic leading-[0.96] text-[clamp(3rem,8vw,7.5rem)]">{next.title}</p>
           </div>
           <ArrowIcon className="h-14 w-14 text-gold transition-transform duration-500 group-hover:translate-x-3 md:h-20 md:w-20" />
         </div>

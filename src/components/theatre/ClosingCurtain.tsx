@@ -36,7 +36,7 @@ export function ClosingCurtain() {
 
       <div className="relative z-20 px-6 py-28 text-center">
         <p className="font-sans text-[0.7rem] uppercase tracking-[0.35em] text-gold">End of the programme</p>
-        <h2 id="closing-title" className="mt-4 font-serif italic leading-[0.85] text-[clamp(4.5rem,14vw,12rem)]">
+        <h2 id="closing-title" className="mt-4 font-serif italic leading-[0.96] text-[clamp(4.5rem,14vw,12rem)]">
           Curtain.
         </h2>
         <p className="mx-auto mt-6 max-w-sm font-sans leading-relaxed text-cream/80">

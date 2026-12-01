@@ -49,7 +49,7 @@ export const projects: MarketingProject[] = [
     execution: ph.execution,
     resultsNote: "Add verified results here once you have them. Until then this note stays visible only on placeholder projects.",
     gallery: [
-      { type: "image", src: "", alt: "Out of home poster", ratio: "4/5", label: "OOH poster", tone: "lime" },
+      { type: "image", src: "", alt: "Out of home poster", ratio: "4/5", label: "OOH poster", tone: "sun" },
       { type: "image", src: "", alt: "Campaign photography", ratio: "3/2", label: "Campaign photography", tone: "chalk" },
       { type: "image", src: "", alt: "Packaging detail", ratio: "1/1", label: "Packaging detail", tone: "blush" },
       { type: "image", src: "", alt: "Print advertisement", ratio: "3/4", label: "Print ad", tone: "ink" },
@@ -60,7 +60,7 @@ export const projects: MarketingProject[] = [
       { type: "video", src: "", poster: "", alt: "Cutdown for social", ratio: "9/16", label: "Social cutdown", tone: "volt", duration: "0:15" },
     ],
     social: [
-      { type: "image", src: "", alt: "Instagram post", ratio: "4/5", label: "IG post", tone: "lime" },
+      { type: "image", src: "", alt: "Instagram post", ratio: "4/5", label: "IG post", tone: "sun" },
       { type: "video", src: "", alt: "Reel", ratio: "9/16", label: "Reel", tone: "blush", duration: "0:12" },
       { type: "image", src: "", alt: "Story frame", ratio: "9/16", label: "Story", tone: "volt" },
       { type: "image", src: "", alt: "Carousel slide", ratio: "4/5", label: "Carousel", tone: "chalk" },
@@ -81,7 +81,7 @@ export const projects: MarketingProject[] = [
     summary:
       "Placeholder project. A year of social built around one repeatable format the audience started asking for by name.",
     tags: ["Social", "Content", "Short form"],
-    accent: "lime",
+    accent: "sun",
     layout: "reel",
     isPlaceholder: true,
     cover: {
@@ -91,7 +91,7 @@ export const projects: MarketingProject[] = [
       alt: "Vertical reel from the social series",
       ratio: "9/16",
       label: "Series reel",
-      tone: "lime",
+      tone: "sun",
       duration: "0:21",
     },
     intro: "Placeholder intro. What the account looked like before you arrived, in one line.",
@@ -99,7 +99,7 @@ export const projects: MarketingProject[] = [
     strategy: ph.strategy,
     execution: ph.execution,
     social: [
-      { type: "video", src: "", alt: "Reel one", ratio: "9/16", label: "Reel 01", tone: "lime", duration: "0:18" },
+      { type: "video", src: "", alt: "Reel one", ratio: "9/16", label: "Reel 01", tone: "sun", duration: "0:18" },
       { type: "video", src: "", alt: "Reel two", ratio: "9/16", label: "Reel 02", tone: "ink", duration: "0:24" },
       { type: "video", src: "", alt: "Reel three", ratio: "9/16", label: "Reel 03", tone: "volt", duration: "0:09" },
       { type: "image", src: "", alt: "Post grid", ratio: "1/1", label: "Grid view", tone: "chalk" },
@@ -135,7 +135,7 @@ export const projects: MarketingProject[] = [
     execution: ph.execution,
     campaignAssets: [
       { type: "image", src: "", alt: "Launch poster", ratio: "2/3", label: "Poster", tone: "volt" },
-      { type: "image", src: "", alt: "Digital banner set", ratio: "16/9", label: "Banner set", tone: "lime" },
+      { type: "image", src: "", alt: "Digital banner set", ratio: "16/9", label: "Banner set", tone: "sun" },
       { type: "image", src: "", alt: "Email header", ratio: "3/2", label: "Email", tone: "chalk" },
     ],
     videos: [{ type: "video", src: "", alt: "Launch teaser", ratio: "16/9", label: "Teaser", tone: "ink", duration: "0:30" }],
@@ -159,14 +159,14 @@ export const projects: MarketingProject[] = [
       alt: "Brand identity system overview",
       ratio: "16/9",
       label: "Identity system",
-      tone: "lime",
+      tone: "sun",
     },
     challenge: ph.challenge,
     strategy: ph.strategy,
     execution: ph.execution,
     gallery: [
       { type: "image", src: "", alt: "Logo construction", ratio: "1/1", label: "Logo", tone: "chalk" },
-      { type: "image", src: "", alt: "Colour palette", ratio: "4/3", label: "Palette", tone: "lime" },
+      { type: "image", src: "", alt: "Colour palette", ratio: "4/3", label: "Palette", tone: "sun" },
       { type: "image", src: "", alt: "Brand applications", ratio: "3/4", label: "Applications", tone: "volt" },
       { type: "image", src: "", alt: "Before and after comparison", ratio: "16/9", label: "Before / after", tone: "blush" },
     ],
@@ -199,7 +199,7 @@ export const projects: MarketingProject[] = [
     videos: [
       { type: "video", src: "", alt: "Episode one", ratio: "16/9", label: "Episode 01", tone: "volt", duration: "2:10" },
       { type: "video", src: "", alt: "Episode two", ratio: "16/9", label: "Episode 02", tone: "ink", duration: "1:48" },
-      { type: "video", src: "", alt: "Behind the scenes", ratio: "9/16", label: "BTS", tone: "lime", duration: "0:30" },
+      { type: "video", src: "", alt: "Behind the scenes", ratio: "9/16", label: "BTS", tone: "sun", duration: "0:30" },
     ],
   },
 ];
@@ -207,7 +207,7 @@ export const projects: MarketingProject[] = [
 /** Short-form videos shown in the reel strip on /marketing */
 export const reels: MediaItem[] = [
   { type: "video", src: "", alt: "Short form video", ratio: "9/16", label: "Reel / Brand", tone: "volt", duration: "0:14" },
-  { type: "video", src: "", alt: "Short form video", ratio: "9/16", label: "Reel / Launch", tone: "lime", duration: "0:21" },
+  { type: "video", src: "", alt: "Short form video", ratio: "9/16", label: "Reel / Launch", tone: "sun", duration: "0:21" },
   { type: "video", src: "", alt: "Short form video", ratio: "9/16", label: "TikTok / Trend", tone: "ink", duration: "0:09" },
   { type: "video", src: "", alt: "Short form video", ratio: "9/16", label: "Reel / UGC", tone: "blush", duration: "0:18" },
   { type: "video", src: "", alt: "Short form video", ratio: "9/16", label: "Reel / Event", tone: "chalk", duration: "0:26" },
@@ -218,7 +218,7 @@ export const reels: MediaItem[] = [
 export const desk: MediaItem[] = [
   { type: "image", src: "", alt: "Moodboard", ratio: "4/5", label: "Moodboard", tone: "blush" },
   { type: "image", src: "", alt: "Strategy presentation slide", ratio: "16/9", label: "Strategy deck", tone: "chalk" },
-  { type: "image", src: "", alt: "Visual concept sketch", ratio: "1/1", label: "Concept sketch", tone: "lime" },
+  { type: "image", src: "", alt: "Visual concept sketch", ratio: "1/1", label: "Concept sketch", tone: "sun" },
   { type: "image", src: "", alt: "Campaign planning wall", ratio: "3/4", label: "Planning wall", tone: "ink" },
   { type: "image", src: "", alt: "Copy draft", ratio: "4/3", label: "Copy draft", tone: "volt" },
 ];

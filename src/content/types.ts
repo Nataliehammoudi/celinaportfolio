@@ -9,7 +9,7 @@ export type Ratio = "16/9" | "21/9" | "3/2" | "4/3" | "1/1" | "4/5" | "3/4" | "2
 /** Colour used to paint a placeholder until real media is added. */
 export type Tone =
   | "volt"
-  | "lime"
+  | "sun"
   | "blush"
   | "ink"
   | "chalk"
@@ -59,7 +59,7 @@ export interface SocialLink {
 /* ---------------- Marketing ---------------- */
 
 export type ProjectLayout = "feature" | "tall" | "wide" | "reel" | "split";
-export type MarketingAccent = "volt" | "lime" | "blush" | "ink";
+export type MarketingAccent = "volt" | "sun" | "blush" | "ink";
 
 export interface ProjectResult {
   label: string;

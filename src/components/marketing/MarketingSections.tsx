@@ -7,8 +7,8 @@ import { MediaGallery } from "../media/MediaGallery";
 import { Pill, ArrowIcon } from "../ui/Pill";
 import { Reveal, WipeReveal } from "../ui/Reveal";
 import { SectionLabel } from "../ui/SectionLabel";
-import { Marquee } from "../ui/Marquee";
-import { ScribbleArrow, ScribbleCircle, Sparkle } from "../ui/Scribble";
+import { ReelStack } from "../media/ReelStack";
+import { ScribbleArrow, Sparkle } from "../ui/Scribble";
 import { Sticker } from "../ui/Sticker";
 import { cn } from "@/lib/cn";
 
@@ -20,14 +20,13 @@ export function MarketingHero() {
       <div className="mx-auto grid max-w-[1600px] gap-12 px-5 pb-16 md:grid-cols-12 md:px-10 md:pb-24">
         <div className="relative z-[2] md:col-span-7">
           <SectionLabel className="mb-8">Marketing · Strategy · Campaigns · Content</SectionLabel>
-          <h1 className="font-display uppercase leading-[0.9] text-[clamp(4rem,10vw,10.5rem)]">
+          <h1 className="font-display uppercase leading-[0.96] text-[clamp(4rem,10vw,10.5rem)]">
             Make them
             <br />
             look{" "}
             <span className="relative inline-block">
               <span className="relative z-[1]">twice.</span>
-              <span className="absolute inset-x-[-0.05em] bottom-[0.06em] top-[0.42em] -z-0 -rotate-1 bg-lime" aria-hidden="true" />
-              <ScribbleCircle className="absolute -inset-x-[8%] -inset-y-[12%] h-[124%] w-[116%] text-volt" />
+              <span className="absolute inset-x-[-0.05em] bottom-[0.06em] top-[0.42em] -z-0 -rotate-1 bg-sun" aria-hidden="true" />
             </span>
           </h1>
           <div className="mt-10 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
@@ -52,7 +51,7 @@ export function MarketingHero() {
               <div className="halftone-light absolute inset-0 opacity-50" aria-hidden="true" />
             </div>
             <div className="absolute left-0 top-[8%] w-[62%] rotate-[-3deg] border-[6px] border-chalk shadow-[10px_12px_0_#141414]">
-              <MediaFrame item={{ type: "image", src: "", alt: "Featured campaign photograph", ratio: "4/5", tone: "lime", label: "Hero campaign image" }} priority sizes="(min-width: 768px) 25vw, 60vw" />
+              <MediaFrame item={{ type: "image", src: "", alt: "Featured campaign photograph", ratio: "4/5", tone: "sun", label: "Hero campaign image" }} priority sizes="(min-width: 768px) 25vw, 60vw" />
             </div>
             <div className="absolute bottom-[6%] right-[8%] w-[34%] rotate-[5deg] border-[5px] border-ink shadow-[8px_10px_0_rgba(20,20,20,0.5)]">
               <MediaFrame item={{ type: "video", src: "", alt: "Featured short-form video", ratio: "9/16", tone: "ink", label: "Reel", duration: "0:15" }} sizes="20vw" />
@@ -60,7 +59,7 @@ export function MarketingHero() {
             <Sticker className="absolute right-[6%] top-[10%] bg-blush" rotate={7}>
               <Sparkle className="h-3 w-3" /> Scroll-stopper
             </Sticker>
-            <span className="absolute -bottom-2 left-[2%] rotate-[-4deg] font-serif text-2xl italic leading-tight text-ink md:-bottom-6 md:text-3xl" aria-hidden="true">
+            <span className="absolute -bottom-6 left-[2%] hidden rotate-[-4deg] font-serif text-3xl italic leading-tight text-ink md:block" aria-hidden="true">
               made for the feed,
               <br />
               not adapted to it
@@ -69,11 +68,15 @@ export function MarketingHero() {
         </div>
       </div>
 
-      <div className="border-y-2 border-ink bg-volt py-3 text-lime">
-        <Marquee
-          items={["Strategy", "Social", "Campaigns", "Creative direction", "Brand identity", "Content", "Copywriting", "Audience research"]}
-          className="font-display text-[clamp(1.4rem,2.6vw,2.2rem)] uppercase leading-none"
-        />
+      <div className="border-y-2 border-ink bg-volt py-3 text-sun">
+        <ul className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-5 font-display text-[clamp(1.2rem,2.4vw,2rem)] uppercase leading-tight tracking-wide md:px-10">
+          {["Strategy", "Social", "Campaigns", "Creative direction", "Brand identity", "Content", "Copywriting", "Research"].map((w, i, a) => (
+            <li key={w} className="flex items-center gap-x-5">
+              {w}
+              {i < a.length - 1 && <span className="text-chalk/50" aria-hidden="true">✱</span>}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -122,9 +125,9 @@ export function MarketingProjects() {
 
 const accentBg: Record<MarketingProject["accent"], string> = {
   volt: "bg-volt text-chalk",
-  lime: "bg-lime text-ink",
+  sun: "bg-sun text-ink",
   blush: "bg-blush text-ink",
-  ink: "bg-ink text-lime",
+  ink: "bg-ink text-sun",
 };
 
 function Meta({ project, index }: { project: MarketingProject; index: number }) {
@@ -145,10 +148,10 @@ function CardFooter({ project }: { project: MarketingProject }) {
   return (
     <div className="mt-4 flex items-end justify-between gap-6">
       <div>
-        <h3 className="font-display text-[clamp(2rem,3.4vw,3.4rem)] uppercase leading-[0.9]">{project.title}</h3>
+        <h3 className="font-display text-[clamp(2rem,3.4vw,3.4rem)] uppercase leading-[0.96]">{project.title}</h3>
         <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-ink/75">{project.summary}</p>
       </div>
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink transition-all duration-300 group-hover:rotate-45 group-hover:bg-lime">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink transition-all duration-300 group-hover:rotate-45 group-hover:bg-sun">
         <ArrowIcon dir="right" className="h-5 w-5 -rotate-45" />
       </span>
     </div>
@@ -167,9 +170,9 @@ export function ProjectCard({ project, index }: { project: MarketingProject; ind
             <MediaFrame static fill item={project.cover} sizes="100vw" />
             <div className="absolute bottom-0 left-0 z-[2] max-w-[90%] bg-chalk p-5 pr-8 md:p-8 md:pr-14">
               <Meta project={project} index={index} />
-              <h3 className="mt-2 font-display text-[clamp(2.6rem,6vw,6rem)] uppercase leading-[0.86]">{project.title}</h3>
+              <h3 className="mt-2 font-display text-[clamp(2.6rem,6vw,6rem)] uppercase leading-[0.96]">{project.title}</h3>
             </div>
-            <span className="absolute right-5 top-5 z-[2] flex items-center gap-2 rounded-full bg-lime px-4 py-2 font-sans text-xs font-bold uppercase tracking-[0.14em] text-ink transition-transform duration-300 group-hover:-translate-y-1">
+            <span className="absolute right-5 top-5 z-[2] flex items-center gap-2 rounded-full bg-sun px-4 py-2 font-sans text-xs font-bold uppercase tracking-[0.14em] text-ink transition-transform duration-300 group-hover:-translate-y-1">
               Featured case study <ArrowIcon dir="out" />
             </span>
           </WipeReveal>
@@ -190,13 +193,8 @@ export function ProjectCard({ project, index }: { project: MarketingProject; ind
       return (
         <Link href={href} aria-label={label} className="group block">
           <Reveal className="relative">
-            <div className={cn("relative px-[14%] py-10", accentBg[project.accent])}>
-              <div className="relative mx-auto max-w-[300px] rounded-[2.2rem] border-[9px] border-ink bg-ink shadow-[0_30px_50px_-20px_rgba(0,0,0,0.6)]">
-                <span className="absolute left-1/2 top-2 z-[3] h-4 w-20 -translate-x-1/2 rounded-full bg-ink" aria-hidden="true" />
-                <div className="overflow-hidden rounded-[1.6rem]">
-                  <MediaFrame static item={project.cover} sizes="(min-width: 768px) 25vw, 70vw" />
-                </div>
-              </div>
+            <div className={cn("relative py-8", accentBg[project.accent])}>
+              <ReelStack items={[project.cover, ...(project.social ?? []).filter((m) => m.ratio === "9/16")]} label="Series" className="max-w-[360px]" />
               <span className="absolute left-4 top-4 font-serif text-lg italic">vertical first</span>
             </div>
             <div className="mt-4">
@@ -240,7 +238,7 @@ export function ProjectCard({ project, index }: { project: MarketingProject; ind
                 {project.isPlaceholder && <span>/ Placeholder</span>}
               </div>
               <div className="mt-2 flex items-end justify-between gap-4">
-                <h3 className="font-display text-[clamp(2rem,3.4vw,3.4rem)] uppercase leading-[0.9]">{project.title}</h3>
+                <h3 className="font-display text-[clamp(2rem,3.4vw,3.4rem)] uppercase leading-[0.96]">{project.title}</h3>
                 <ArrowIcon className="mb-2 h-7 w-7 transition-transform duration-300 group-hover:translate-x-2" />
               </div>
               <p className="mt-3 max-w-md font-sans text-sm leading-relaxed opacity-85">{project.summary}</p>
@@ -262,7 +260,7 @@ export function ProjectCard({ project, index }: { project: MarketingProject; ind
                 {String(index + 1).padStart(2, "0")} / {project.category}
               </span>
               <div>
-                <h3 className="font-display text-[clamp(1.9rem,3vw,3rem)] uppercase leading-[0.9]">{project.title}</h3>
+                <h3 className="font-display text-[clamp(1.9rem,3vw,3rem)] uppercase leading-[0.96]">{project.title}</h3>
                 <p className="mt-2 font-sans text-sm leading-relaxed opacity-85">{project.summary}</p>
                 <span className="mt-4 inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.14em]">
                   Read case study <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -279,18 +277,18 @@ export function ProjectCard({ project, index }: { project: MarketingProject; ind
 
 export function MarketingReels() {
   return (
-    <section className="grain grain-light relative overflow-hidden bg-ink py-24 text-chalk md:py-32" aria-labelledby="reels-title">
+    <section id="reels" className="grain grain-light relative scroll-mt-24 overflow-hidden bg-ink py-24 text-chalk md:py-32" aria-labelledby="reels-title">
       <div className="relative z-[2] mx-auto max-w-[1600px] px-5 md:px-10">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionLabel index="03" className="mb-6 text-lime">Short form</SectionLabel>
+            <SectionLabel index="03" className="mb-6 text-sun">Short form</SectionLabel>
             <h2 id="reels-title" className="font-display text-giant uppercase">
               Fifteen seconds,
               <br />
-              <span className="text-lime">no wasted frames.</span>
+              <span className="text-sun">no wasted frames.</span>
             </h2>
           </div>
-          <div className="flex items-end gap-2 text-lime">
+          <div className="flex items-end gap-2 text-sun">
             <span className="max-w-[14rem] text-right font-serif text-xl italic">tap any one to play, with sound only if you want it</span>
             <ScribbleArrow className="h-10 w-16 rotate-90" />
           </div>
@@ -306,8 +304,8 @@ export function MarketingReels() {
 /* ---------------- Process ---------------- */
 
 export function MarketingProcess() {
-  const fills = ["bg-chalk text-ink", "bg-lime text-ink", "bg-blush text-ink", "bg-volt text-chalk", "bg-ink text-lime"];
-  const heights = ["md:h-[46%]", "md:h-[60%]", "md:h-[74%]", "md:h-[87%]", "md:h-full"];
+  const fills = ["bg-chalk text-ink", "bg-sun text-ink", "bg-blush text-ink", "bg-volt text-chalk", "bg-ink text-sun"];
+  const heights = ["lg:h-[46%]", "lg:h-[60%]", "lg:h-[74%]", "lg:h-[87%]", "lg:h-full"];
   return (
     <section className="bg-paper px-5 py-24 md:px-10 md:py-32" aria-labelledby="process-title">
       <div className="mx-auto max-w-[1600px]">
@@ -325,14 +323,14 @@ export function MarketingProcess() {
           </p>
         </div>
 
-        <ol className="mt-16 flex flex-col gap-3 md:h-[560px] md:flex-row md:items-end md:gap-0">
+        <ol className="mt-16 flex flex-col gap-3 lg:h-[560px] lg:flex-row lg:items-end lg:gap-0">
           {process.map((step, i) => (
             <li
               key={step.number}
               className={cn(
-                "relative border-2 border-ink md:flex-1",
+                "relative border-2 border-ink lg:flex-1",
                 ["ml-0", "ml-[5%]", "ml-[10%]", "ml-[15%]", "ml-[20%]"][i],
-                i === 0 ? "md:ml-0" : "md:-ml-[2px]",
+                i === 0 ? "lg:ml-0" : "lg:-ml-[2px]",
                 heights[i],
                 fills[i],
               )}
@@ -401,18 +399,18 @@ export function MarketingCTA() {
   return (
     <section className="grain grain-light relative overflow-hidden bg-volt px-5 py-28 text-chalk md:px-10 md:py-40" aria-labelledby="mkt-cta">
       <div className="relative z-[2] mx-auto max-w-[1600px]">
-        <p className="font-serif text-2xl italic text-lime md:text-3xl">Your turn.</p>
-        <h2 id="mkt-cta" className="mt-2 font-display uppercase leading-[0.84] text-[clamp(3.6rem,11vw,12rem)]">
+        <p className="font-serif text-2xl italic text-sun md:text-3xl">Your turn.</p>
+        <h2 id="mkt-cta" className="mt-2 font-display uppercase leading-[0.96] text-[clamp(3.6rem,11vw,12rem)]">
           Got something
           <br />
-          <span className="text-lime">worth saying?</span>
+          <span className="text-sun">worth saying?</span>
         </h2>
         <div className="mt-12 grid gap-10 md:grid-cols-12">
           <p className="max-w-md font-sans text-lg leading-relaxed text-chalk/80 md:col-span-6">
             Tell me what you are launching, who needs to hear it, and when. I will come back with honest questions and, usually, a first idea.
           </p>
           <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end md:self-end">
-            <Pill href={`mailto:${site.email}?subject=${encodeURIComponent("New project")}`} tone="lime" size="lg">
+            <Pill href={`mailto:${site.email}?subject=${encodeURIComponent("New project")}`} tone="sun" size="lg">
               Email me
             </Pill>
             <Pill href="/contact" tone="line-chalk" size="lg">

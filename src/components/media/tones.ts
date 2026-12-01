@@ -18,9 +18,9 @@ interface ToneStyle {
 
 export const toneStyles: Record<Tone, ToneStyle> = {
   volt: { bg: "bg-volt", text: "text-chalk", texture: "halftone-light", stage: false },
-  lime: { bg: "bg-lime", text: "text-ink", texture: "halftone", stage: false },
+  sun: { bg: "bg-sun", text: "text-ink", texture: "halftone", stage: false },
   blush: { bg: "bg-blush", text: "text-ink", texture: "halftone", stage: false },
-  ink: { bg: "bg-ink", text: "text-lime", texture: "halftone-light", stage: false },
+  ink: { bg: "bg-ink", text: "text-sun", texture: "halftone-light", stage: false },
   chalk: { bg: "bg-chalk", text: "text-ink", texture: "halftone", stage: false },
   velvet: { bg: "bg-velvet", text: "text-cream", texture: "", stage: true },
   crimson: { bg: "bg-crimson", text: "text-cream", texture: "", stage: true },
