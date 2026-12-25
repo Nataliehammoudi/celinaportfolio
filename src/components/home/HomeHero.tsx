@@ -21,7 +21,7 @@ export function HomeHero() {
   const grow = (s: Exclude<Side, null>) => (side === null ? 1 : side === s ? 1.14 : 0.86);
 
   return (
-    <section aria-label="Introduction" className="relative flex h-[100svh] min-h-[620px] flex-col lg:h-auto lg:min-h-[max(100svh,720px)] lg:flex-row">
+    <section aria-label="Introduction" className="relative flex h-[100svh] min-h-[620px] flex-col lg:min-h-[600px] lg:flex-row">
       <h1 className="sr-only">
         {home.headline.left} {home.headline.right}
       </h1>
@@ -38,12 +38,12 @@ export function HomeHero() {
         {/* Collage */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-[5.4rem] z-[2] w-[230px] origin-top-right sm:right-8 lg:relative lg:right-auto lg:top-auto lg:mr-[12%] lg:mt-28 lg:w-[min(17vw,250px)] lg:self-end"
+          className="pointer-events-none absolute right-4 top-[5.4rem] z-[2] w-[230px] origin-top-right sm:right-8 lg:right-[9%] lg:top-[6.5rem] lg:w-[min(17vw,250px)]"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0, rotate: side === "m" ? 5 : 3 }}
           transition={{ duration: 0.9, delay: 0.25, ease }}
         >
-          <div className="relative origin-top-right scale-[0.58] sm:scale-75 lg:scale-100">
+          <div className="relative origin-top-right scale-[0.58] sm:scale-75 lg:scale-100 [@media(min-width:1024px)_and_(max-height:860px)]:scale-[0.82] [@media(min-width:1024px)_and_(max-height:760px)]:scale-[0.68]">
           <span className="tape -top-3 left-6 rotate-[-8deg]" />
           {/* A brief card: typographic, no photo needed */}
           <div className="paper-lines bg-chalk p-4 text-ink shadow-[8px_10px_0_rgba(20,20,20,0.85)] md:p-5">
@@ -70,7 +70,7 @@ export function HomeHero() {
           </div>
         </motion.div>
 
-        <div className="relative z-[3] mt-auto px-5 pb-6 sm:px-8 sm:pb-10 lg:px-10 lg:pb-12 lg:pt-10">
+        <div className="relative z-[3] mt-auto px-5 pb-6 sm:px-8 sm:pb-10 lg:px-10 lg:pb-12">
           <p className="mb-3 flex items-center gap-3 font-sans text-[0.68rem] font-medium uppercase tracking-[0.22em] text-sun lg:mb-4 lg:text-[0.72rem]">
             <span className="font-serif text-base normal-case italic tracking-normal">Act I</span>
             Marketing
@@ -78,7 +78,7 @@ export function HomeHero() {
           </p>
           <motion.p
             aria-hidden="true"
-            className="font-display uppercase leading-[0.95] tracking-[0.01em] text-[clamp(2.5rem,11vw,4.6rem)] lg:text-[clamp(3.6rem,5.8vw,7rem)]"
+            className="font-display uppercase leading-[0.95] tracking-[0.01em] text-[clamp(2.5rem,11vw,4.6rem)] lg:text-[clamp(3.2rem,min(5.8vw,10vh),7rem)]"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease }}
@@ -123,7 +123,7 @@ export function HomeHero() {
         {/* poster + ticket */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[calc(7%+1.25rem)] top-[3.6rem] z-[2] w-[38%] max-w-[190px] sm:max-w-[240px] lg:relative lg:right-auto lg:top-auto lg:mr-[16%] lg:mt-28 lg:w-[min(17vw,260px)] lg:max-w-none lg:self-end"
+          className="pointer-events-none absolute right-[calc(7%+1.25rem)] top-[3.6rem] z-[2] w-[38%] max-w-[190px] sm:max-w-[240px] lg:right-[14%] lg:top-[6.5rem] lg:w-[min(17vw,32vh,260px)] lg:max-w-none"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.35, ease }}
@@ -138,7 +138,7 @@ export function HomeHero() {
           </div>
         </motion.div>
 
-        <div className="relative z-[5] mt-auto px-5 pb-14 sm:px-8 sm:pb-24 lg:pb-[calc(15vh+1.5rem)] lg:pl-12 lg:pr-[10%] lg:pt-14">
+        <div className="relative z-[5] mt-auto px-5 pb-14 sm:px-8 sm:pb-24 lg:pb-[calc(15vh+1.5rem)] lg:pl-12 lg:pr-[10%]">
           <p className="mb-3 flex items-center gap-3 font-sans text-[0.68rem] font-medium uppercase tracking-[0.22em] text-gold lg:mb-4 lg:text-[0.72rem]">
             <span className="font-serif text-base normal-case italic tracking-normal">Act II</span>
             Theatre
@@ -146,7 +146,7 @@ export function HomeHero() {
           </p>
           <motion.p
             aria-hidden="true"
-            className="font-serif italic leading-[0.98] text-[clamp(2.7rem,12vw,4.9rem)] lg:text-[clamp(3.8rem,6vw,7.2rem)]"
+            className="font-serif italic leading-[0.98] text-[clamp(2.7rem,12vw,4.9rem)] lg:text-[clamp(3.4rem,min(6vw,10.5vh),7.2rem)]"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.12, ease }}
@@ -168,7 +168,7 @@ export function HomeHero() {
 
       {/* hint */}
       <div
-        className={cn("pointer-events-none absolute left-1/2 top-[13%] z-20 hidden -translate-x-1/2 items-center gap-1 text-chalk xl:flex", side && "opacity-0")}
+        className={cn("pointer-events-none absolute left-1/2 top-[13%] z-20 hidden -translate-x-1/2 items-center gap-1 text-chalk", side && "opacity-0")}
         style={{ transition: "opacity .4s" }}
         aria-hidden="true"
       >
