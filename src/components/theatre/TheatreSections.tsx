@@ -1,3 +1,4 @@
+import { FilmPlayer } from "../media/FilmPlayer";
 import Link from "next/link";
 import { productions, experience, theatreVideos, theatreGallery } from "@/content/theatre";
 import { site } from "@/content/site";
@@ -263,27 +264,20 @@ export function TheatreVideos() {
             </h2>
           </div>
           <p className="max-w-sm font-sans leading-relaxed text-cream/70 md:col-span-4 md:col-start-9 md:self-end">
-            Moon (Mond), Kurdwin Ayub&apos;s feature, in which I play Fatima. Press play, or open it full screen.
+            Moon (Mond), Kurdwin Ayub&apos;s feature, in which I play Fatima. Press play to watch. On a phone, the film opens in Google Drive with full playback controls.
           </p>
         </div>
         <div className="space-y-12">
           {films.map((f) => (
             <figure key={f.embed ?? f.src}>
               <div className="border border-gold/40 bg-black p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] md:p-3">
-                <div className="relative w-full overflow-hidden bg-black" style={{ aspectRatio: (f.ratio ?? "16/9").replace("/", " / ") }}>
-                  {f.embed ? (
-                    <iframe
-                      src={f.embed}
-                      title={f.alt}
-                      className="absolute inset-0 h-full w-full"
-                      allow="autoplay; fullscreen; picture-in-picture"
-                      allowFullScreen
-                      loading="lazy"
-                    />
-                  ) : (
+                {f.embed ? (
+                  <FilmPlayer embed={f.embed} poster={f.poster} title={f.label ?? "Watch"} ratio={f.ratio} />
+                ) : (
+                  <div className="relative w-full overflow-hidden bg-black" style={{ aspectRatio: (f.ratio ?? "16/9").replace("/", " / ") }}>
                     <video src={f.src} poster={f.poster} controls preload="metadata" className="absolute inset-0 h-full w-full bg-black object-contain" />
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
               {f.caption && <figcaption className="mt-4 font-serif text-lg italic text-cream/75">{f.caption}</figcaption>}
             </figure>

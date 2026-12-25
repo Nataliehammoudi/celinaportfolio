@@ -271,6 +271,7 @@ export const theatreVideos: MediaItem[] = [
   {
     type: "video",
     embed: "https://drive.google.com/file/d/1ZeJOZWXiyKItbCg0KXCeKBj1zSMxNqIZ/preview",
+    poster: "/images/theatre/mond-trailer-poster.jpg",
     alt: "Moon (Mond), feature film by Kurdwin Ayub, with Celina Antwan as Fatima",
     ratio: "16/9",
     label: "Moon (Mond)",
