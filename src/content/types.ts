@@ -163,7 +163,7 @@ export interface Production {
   /** One line for cards and the programme list */
   logline: string;
   layout: ProductionLayout;
-  cover: MediaItem;
+  cover?: MediaItem;
   poster?: MediaItem;
   isPlaceholder: boolean;
 

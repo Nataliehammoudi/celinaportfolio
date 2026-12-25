@@ -13,7 +13,7 @@ export function ServicesIndex() {
   const [active, setActive] = useState<number | null>(0);
 
   return (
-    <section className="grain grain-light relative bg-ink px-5 py-24 text-chalk md:px-10 md:py-32" aria-labelledby="services-title">
+    <section id="services" className="grain grain-light relative scroll-mt-24 bg-ink px-5 py-24 text-chalk md:px-10 md:py-32" aria-labelledby="services-title">
       <div className="relative z-[2] mx-auto max-w-[1600px]">
         <div className="mb-14 grid gap-8 md:grid-cols-12">
           <div className="md:col-span-6">

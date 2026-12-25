@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { about, site } from "@/content/site";
-import { MediaFrame } from "@/components/media/MediaFrame";
-import { MediaGallery } from "@/components/media/MediaGallery";
 import { ArrowIcon } from "@/components/ui/Pill";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -14,19 +12,6 @@ export const metadata: Metadata = {
   title: "About",
   description: `About ${site.name}: a marketer who never quite left the rehearsal room.`,
 };
-
-const stickerStyles = [
-  "bg-sun",
-  "bg-chalk",
-  "bg-blush",
-  "bg-cream",
-  "bg-volt text-chalk",
-  "bg-chalk",
-  "bg-gold",
-  "bg-sun",
-  "bg-chalk",
-  "bg-velvet text-cream",
-];
 
 export default function AboutPage() {
   return (
@@ -47,10 +32,24 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <div className="relative md:col-span-4 md:col-start-9">
-            <div className="relative mx-auto w-[80%] rotate-[2.5deg] border-[10px] border-chalk bg-chalk shadow-[14px_16px_0_#141414] md:w-full">
+            {/* At a glance: a programme-style card built from the real credits */}
+            <div className="relative mx-auto w-[88%] rotate-[2deg] border-2 border-ink bg-chalk p-6 shadow-[14px_16px_0_#141414] md:w-full md:p-7">
               <span className="tape -top-4 left-8 -rotate-6" aria-hidden="true" />
-              <span className="tape -top-4 right-8 rotate-6" aria-hidden="true" />
-              <MediaFrame item={about.portrait} priority sizes="(min-width: 768px) 33vw, 80vw" />
+              <p className="border-b-2 border-ink pb-2 font-display text-2xl uppercase">At a glance</p>
+              <dl className="mt-4 space-y-3 font-sans text-sm">
+                {[
+                  ["On screen", "Fatima in Moon (Mond), 2024"],
+                  ["On stage", "Kristin, Martha, the Train Conductor, the Manager"],
+                  ["Behind it", "Assistant director, stage manager"],
+                  ["Trained at", "Institute of Fine Arts, 2021 to 2022"],
+                  ["Marketing", "Strategy, podcast production"],
+                ].map(([k, v]) => (
+                  <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-ink/15 pb-3 last:border-0">
+                    <dt className="text-[0.68rem] uppercase tracking-[0.16em] text-ink/60">{k}</dt>
+                    <dd className="font-serif text-lg italic leading-snug">{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
             <Sticker className="absolute -left-2 bottom-16 bg-sun md:-left-10" rotate={-8}>
               Marketing
@@ -124,60 +123,38 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Interests + Influences */}
-      <section className="grain relative bg-paper px-5 py-24 md:px-10 md:py-32">
-        <div className="relative z-[2] mx-auto grid max-w-[1600px] gap-16 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <SectionLabel index="02" className="mb-6">Interests</SectionLabel>
-            <h2 className="font-display text-5xl uppercase leading-none md:text-6xl">Things I keep coming back to</h2>
-            <ul className="mt-10 flex flex-wrap gap-3">
-              {about.interests.map((it, i) => (
-                <li
-                  key={it}
-                  className={`border border-ink px-4 py-2 font-sans text-sm font-medium uppercase tracking-[0.1em] shadow-brut-sm ${stickerStyles[i % stickerStyles.length]}`}
-                  style={{ transform: `rotate(${((i * 37) % 7) - 3}deg)` }}
-                >
-                  {it}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-6 md:col-start-7">
-            <SectionLabel index="03" className="mb-6">Influences</SectionLabel>
-            <h2 className="font-serif text-5xl italic leading-none md:text-6xl">What shapes the work</h2>
-            <ol className="mt-10 border-t-2 border-ink">
-              {about.influences.map((inf, i) => (
-                <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-b border-ink/25 py-5">
-                  <span className="font-display text-2xl text-volt">{i + 1}</span>
-                  <div>
-                    <p className="font-sans text-lg font-medium">{inf.name}</p>
-                    <p className="mt-1 font-serif text-lg italic text-ink/70">{inf.why}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+      {/* Roles */}
+      <section className="grain relative bg-paper px-5 py-24 md:px-10 md:py-32" aria-labelledby="roles-title">
+        <div className="relative z-[2] mx-auto max-w-[1600px]">
+          <SectionLabel index="02" className="mb-6">What I do</SectionLabel>
+          <h2 id="roles-title" className="font-display text-huge uppercase">
+            Many hats, <span className="font-serif font-normal normal-case italic text-crimson">one head.</span>
+          </h2>
+          <div className="mt-12 grid gap-10 md:grid-cols-2">
+            {([
+              ["Theatre & screen", about.roles.theatre, "bg-velvet text-cream"],
+              ["Marketing", about.roles.marketing, "bg-volt text-chalk"],
+            ] as const).map(([label, list, cls]) => (
+              <div key={label}>
+                <p className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-ink/60">{label}</p>
+                <ul className="flex flex-wrap gap-3">
+                  {list.map((it, i) => (
+                    <li
+                      key={it}
+                      className={`border border-ink px-4 py-2 font-sans text-sm font-medium uppercase tracking-[0.1em] shadow-brut-sm ${i % 2 === 0 ? cls : "bg-chalk text-ink"}`}
+                      style={{ transform: `rotate(${((i * 37) % 5) - 2}deg)` }}
+                    >
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <Credentials tone="light" index="04" />
-
-      {/* Moments */}
-      <section className="bg-ink px-5 py-24 text-chalk md:px-10 md:py-32" aria-labelledby="moments-title">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <SectionLabel index="05" className="mb-6 text-sun">Off the record</SectionLabel>
-              <h2 id="moments-title" className="font-display text-huge uppercase">
-                Small <span className="font-serif font-normal normal-case italic text-[#f0b9bf]">moments</span>
-              </h2>
-            </div>
-            <p className="max-w-xs font-sans text-sm leading-relaxed text-chalk/70">Desks, dressing rooms, notebooks. The places where both kinds of work begin.</p>
-          </div>
-          <MediaGallery items={about.moments} variant="masonry" captions captionClass="text-chalk/60" />
-        </div>
-      </section>
+      <Credentials tone="light" index="03" />
 
       {/* Split CTA */}
       <section className="grid md:grid-cols-2" aria-label="Get in touch">

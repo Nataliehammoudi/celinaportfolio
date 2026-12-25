@@ -4,12 +4,13 @@ import type { MediaItem } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { MediaFrame } from "./MediaFrame";
 import { ratioValue } from "./tones";
+import { realMedia } from "@/lib/media";
 import { Reveal } from "../ui/Reveal";
 
 type Variant = "masonry" | "row" | "filmstrip" | "scrapbook" | "pair";
 
 interface MediaGalleryProps {
-  items: MediaItem[];
+  items?: MediaItem[];
   variant?: Variant;
   className?: string;
   /** Show captions under each item */
@@ -22,8 +23,10 @@ interface MediaGalleryProps {
  * Lays out any list of photos and videos. Portrait, landscape and square
  * items can be mixed freely; each keeps its own shape.
  */
-export function MediaGallery({ items, variant = "masonry", className, captions, captionClass = "opacity-70" }: MediaGalleryProps) {
-  if (!items?.length) return null;
+export function MediaGallery({ items: allItems, variant = "masonry", className, captions, captionClass = "opacity-70" }: MediaGalleryProps) {
+  // Only real files are shown; empty slots are skipped.
+  const items = realMedia(allItems);
+  if (!items.length) return null;
 
   if (variant === "row") {
     return (

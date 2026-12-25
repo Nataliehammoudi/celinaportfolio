@@ -38,25 +38,34 @@ export function HomeHero() {
         {/* Collage */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none relative z-[2] mx-auto mt-28 w-[46%] max-w-[230px] lg:absolute lg:right-[9%] lg:top-[14%] lg:m-0 lg:w-[min(14vw,220px)]"
+          className="pointer-events-none relative z-[2] mx-auto mt-28 w-[58%] max-w-[250px] lg:absolute lg:right-[9%] lg:top-[15%] lg:m-0 lg:w-[min(17vw,250px)]"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0, rotate: side === "m" ? 5 : 3 }}
           transition={{ duration: 0.9, delay: 0.25, ease }}
         >
           <span className="tape -top-3 left-6 rotate-[-8deg]" />
-          <div className="border-[6px] border-chalk shadow-[8px_10px_0_rgba(20,20,20,0.85)]">
-            <MediaFrame static minimal item={{ type: "image", alt: "", ratio: "4/5", tone: "sun", label: "Campaign poster" }} />
+          {/* A brief card: typographic, no photo needed */}
+          <div className="paper-lines bg-chalk p-4 text-ink shadow-[8px_10px_0_rgba(20,20,20,0.85)] md:p-5">
+            <p className="flex items-baseline justify-between border-b-2 border-ink pb-2 font-display text-lg uppercase leading-none md:text-xl">
+              Brief <span className="font-sans text-[0.6rem] tracking-[0.2em]">No. 01</span>
+            </p>
+            <ol className="mt-3 space-y-2 font-sans text-[0.72rem] leading-snug md:text-xs">
+              {[
+                ["Audience", "who is in the room"],
+                ["Insight", "what they need to feel"],
+                ["Idea", "one, not five"],
+                ["Proof", "they move"],
+              ].map(([k, v], i) => (
+                <li key={k} className="grid grid-cols-[1.2rem_1fr] gap-1">
+                  <span className="tabular-nums text-ink/50">0{i + 1}</span>
+                  <span>
+                    <span className="font-bold uppercase tracking-[0.08em]">{k}</span>
+                    <span className="block font-serif text-sm italic text-ink/70 md:text-base">{v}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <motion.div
-            className="absolute -left-[42%] top-[38%] w-[50%] border-[4px] border-ink shadow-[6px_8px_0_rgba(20,20,20,0.6)]"
-            animate={{ rotate: side === "m" ? -10 : -7 }}
-            transition={{ duration: 0.7, ease }}
-          >
-            <MediaFrame static minimal item={{ type: "video", alt: "", ratio: "9/16", tone: "ink", label: "Reel" }} />
-          </motion.div>
-          <span className="absolute -bottom-7 -right-3 rotate-[-3deg] whitespace-nowrap bg-blush px-3 py-1 font-serif text-sm italic text-ink shadow-brut-sm lg:text-base">
-            brief → insight → idea
-          </span>
         </motion.div>
 
         <div className="relative z-[3] px-5 pb-14 pt-14 sm:px-8 lg:mt-auto lg:px-10 lg:pb-12 lg:pt-0">
@@ -112,17 +121,18 @@ export function HomeHero() {
         {/* poster + ticket */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none relative z-[2] mx-auto mt-24 w-[38%] max-w-[180px] lg:absolute lg:right-[17%] lg:top-[15%] lg:m-0 lg:w-[min(10.5vw,170px)]"
+          className="pointer-events-none relative z-[2] mx-auto mt-24 w-[62%] max-w-[300px] lg:absolute lg:right-[14%] lg:top-[15%] lg:m-0 lg:w-[min(17vw,260px)]"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0, rotate: side === "t" ? -1 : -4 }}
           transition={{ duration: 0.9, delay: 0.35, ease }}
         >
-          <div className="border-[5px] border-cream shadow-[0_24px_40px_-10px_rgba(0,0,0,0.8)]">
-            <MediaFrame static minimal item={{ type: "image", alt: "", ratio: "2/3", tone: "gold", label: "Tonight's poster" }} />
+          <div className="border-[5px] border-cream bg-cream shadow-[0_24px_40px_-10px_rgba(0,0,0,0.8)]">
+            <MediaFrame static minimal item={{ type: "image", src: "/images/theatre/mond-trailer-poster.jpg", alt: "", ratio: "4/3" }} sizes="300px" />
+            <p className="px-1 pt-1.5 font-serif text-sm italic leading-none text-velvet">Moon (Mond), 2024</p>
           </div>
-          <div className="absolute -bottom-5 -left-10 flex rotate-[-7deg] items-center whitespace-nowrap bg-cream font-sans text-[0.6rem] uppercase tracking-[0.18em] text-velvet shadow-lg">
+          <div className="absolute -bottom-10 -left-8 flex rotate-[-7deg] items-center whitespace-nowrap bg-cream font-sans text-[0.6rem] uppercase tracking-[0.18em] text-velvet shadow-lg">
             <span className="border-r border-dashed border-velvet/50 px-2.5 py-1.5 font-serif text-sm normal-case italic tracking-normal">Admit one</span>
-            <span className="px-2.5 py-1.5">Row C · 12</span>
+            <span className="px-2.5 py-1.5">as Fatima</span>
           </div>
         </motion.div>
 

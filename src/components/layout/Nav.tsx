@@ -47,16 +47,6 @@ const themes: Record<World, { bar: string; link: string; active: string; logo: s
   },
 };
 
-/** Two half-circles: blue for marketing, curtain red for theatre. */
-function Monogram() {
-  return (
-    <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 transition-transform duration-500 group-hover:rotate-[-8deg]" aria-hidden="true">
-      <span className="grid w-1/2 place-items-center bg-volt pl-1 font-display text-[1.05rem] leading-none text-sun">{site.initials[0]}</span>
-      <span className="grid w-1/2 place-items-center bg-curtain pr-1 font-serif text-[1.25rem] italic leading-none text-cream">{site.initials[1]}</span>
-    </span>
-  );
-}
-
 export function Nav() {
   const path = usePathname() ?? "/";
   const world = worldFor(path);
@@ -91,23 +81,21 @@ export function Nav() {
             t.bar,
           )}
         >
-          {/* Logo: a split monogram, one half per world, then the name */}
+          {/* Logo: the name, set in both worlds' type */}
           <Link
             href="/"
             aria-label={`${site.name}, home`}
             className={cn(
-              "pointer-events-auto group flex items-center gap-3 rounded-full py-1 pl-1 pr-4 transition-colors duration-500 md:border md:py-1.5 md:pl-1.5 md:pr-5 md:backdrop-blur-md",
+              "pointer-events-auto group flex items-center rounded-full py-1.5 pl-3 pr-4 transition-colors duration-500 md:border md:py-2.5 md:pl-6 md:pr-6 md:backdrop-blur-md",
               t.bar,
               "max-md:border-0 max-md:bg-transparent",
             )}
           >
-            <Monogram />
             <span className="flex flex-col leading-none">
               <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <span className="font-display text-[1.15rem] uppercase tracking-[0.06em]">{site.name.split(" ")[0]}</span>
-                <span className="font-serif text-[1.25rem] italic">{site.name.split(" ").slice(1).join(" ")}</span>
+                <span className="font-display text-[1.2rem] uppercase tracking-[0.06em] md:text-[1.3rem]">{site.name.split(" ")[0]}</span>
+                <span className="font-serif text-[1.3rem] italic md:text-[1.45rem]">{site.name.split(" ").slice(1).join(" ")}</span>
               </span>
-              <span className="mt-1 hidden font-sans text-[0.6rem] font-medium uppercase tracking-[0.24em] opacity-60 sm:block">{site.tagline}</span>
             </span>
           </Link>
 
@@ -209,7 +197,7 @@ export function Nav() {
                 </li>
               </ul>
             </nav>
-            <div className="flex flex-wrap gap-2 px-5 pb-8">
+            <div className={cn("flex flex-wrap gap-2 px-5 pb-8", socials.length === 0 && "hidden")}>
               {socials.map((s) => (
                 <a
                   key={s.label}

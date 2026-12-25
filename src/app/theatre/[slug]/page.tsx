@@ -9,6 +9,7 @@ import { Pill, ArrowIcon } from "@/components/ui/Pill";
 import { Reveal } from "@/components/ui/Reveal";
 import { Valance } from "@/components/theatre/Curtain";
 import { cn } from "@/lib/cn";
+import { hasMedia, realMedia } from "@/lib/media";
 import { FestivalList } from "@/components/theatre/TheatreExtras";
 
 type Params = { slug: string };
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: `${p.title} | Theatre`,
     description: p.logline,
-    openGraph: { title: p.title, description: p.logline, images: p.cover.src ? [p.cover.src] : undefined },
+    openGraph: { title: p.title, description: p.logline, images: p.cover?.src ? [p.cover.src] : undefined },
   };
 }
 
@@ -36,6 +37,8 @@ export default async function ProductionPage({ params }: { params: Promise<Param
   if (i === -1) notFound();
   const p = productions[i];
   const next = productions[(i + 1) % productions.length];
+
+  const posterImg = hasMedia(p.poster) ? p.poster : hasMedia(p.cover) ? { ...p.cover, ratio: "2/3" as const } : undefined;
 
   const billing = [
     ["Role", p.role],
@@ -56,21 +59,18 @@ export default async function ProductionPage({ params }: { params: Promise<Param
           style={{ background: "radial-gradient(ellipse 40% 60% at 30% 40%, rgba(255,226,170,0.18), transparent 70%)" }}
           aria-hidden="true"
         />
-        <div className="relative z-[2] mx-auto grid max-w-[1400px] items-center gap-12 md:grid-cols-12">
-          <div className="mx-auto w-[72%] md:col-span-5 md:w-full">
-            <div className="rotate-[-1.5deg] bg-cream p-3 shadow-[0_40px_60px_-24px_rgba(0,0,0,0.95)] md:p-4">
-              <MediaFrame item={p.poster ?? { ...p.cover, ratio: "2/3" }} priority sizes="(min-width: 768px) 40vw, 72vw" />
+        <div className={cn("relative z-[2] mx-auto grid max-w-[1400px] items-center gap-12", posterImg ? "md:grid-cols-12" : "")}>
+          {posterImg && (
+            <div className="mx-auto w-[72%] md:col-span-5 md:w-full">
+              <div className="rotate-[-1.5deg] bg-cream p-3 shadow-[0_40px_60px_-24px_rgba(0,0,0,0.95)] md:p-4">
+                <MediaFrame item={posterImg} priority sizes="(min-width: 768px) 40vw, 72vw" />
+              </div>
             </div>
-          </div>
-          <div className="md:col-span-6 md:col-start-7">
+          )}
+          <div className={posterImg ? "md:col-span-6 md:col-start-7" : "mx-auto w-full max-w-4xl"}>
             <Pill href="/theatre#programme" tone="line-gold" arrow="left" size="sm">
               The programme
             </Pill>
-            {p.isPlaceholder && (
-              <p className="mt-5 inline-block border border-dashed border-gold/50 px-3 py-1.5 font-sans text-xs text-cream/70">
-                Placeholder production. Edit it in <code className="font-bold">src/content/theatre.ts</code>.
-              </p>
-            )}
             <p className="mt-8 font-sans text-[0.72rem] uppercase tracking-[0.35em] text-gold">{p.company ? `${p.company} presents` : p.genre}</p>
             <h1 className="mt-3 font-serif italic leading-[0.96] text-[clamp(3.2rem,8vw,7.5rem)]">{p.title}</h1>
             {p.titleAr && (
@@ -94,11 +94,13 @@ export default async function ProductionPage({ params }: { params: Promise<Param
       </header>
 
       {/* Lead photograph */}
-      <div className="px-5 pt-16 md:px-10 md:pt-24">
-        <div className="relative mx-auto aspect-[4/3] max-w-[1400px] md:aspect-[16/9]">
-          <MediaFrame item={p.cover} fill sizes="100vw" />
+      {hasMedia(p.cover) && (
+        <div className="px-5 pt-16 md:px-10 md:pt-24">
+          <div className="relative mx-auto aspect-[4/3] max-w-[1400px] md:aspect-[16/9]">
+            <MediaFrame item={p.cover} fill sizes="100vw" />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Synopsis & involvement */}
       {(p.synopsis || p.involvement || p.roleDescription) && (
@@ -211,7 +213,7 @@ function Block({
   variant: "masonry" | "filmstrip" | "scrapbook" | "pair";
   band?: string;
 }) {
-  if (!items?.length) return null;
+  if (!realMedia(items).length) return null;
   return (
     <section className={cn("px-5 py-20 md:px-10 md:py-24", band)}>
       <div className="mx-auto max-w-[1400px]">

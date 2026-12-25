@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import {
   MarketingHero,
   MarketingProjects,
-  MarketingReels,
   MarketingProcess,
-  MarketingDesk,
   MarketingCTA,
 } from "@/components/marketing/MarketingSections";
 import { ServicesIndex } from "@/components/marketing/ServicesIndex";
+import { Credentials } from "@/components/theatre/TheatreExtras";
 
 export const metadata: Metadata = {
   title: "Marketing",
-  description: "Marketing strategy, campaigns, social, branding and content. Selected case studies and short-form work.",
-  openGraph: { title: "Marketing", description: "Strategy, campaigns, social, branding and content." },
+  description: "Celina Antwan's marketing work: strategy, content, podcast production and copy, with her training and certificates.",
+  openGraph: { title: "Marketing", description: "Strategy, content, podcast production and copy." },
 };
 
 export default function MarketingPage() {
@@ -21,9 +20,8 @@ export default function MarketingPage() {
       <MarketingHero />
       <ServicesIndex />
       <MarketingProjects />
-      <MarketingReels />
       <MarketingProcess />
-      <MarketingDesk />
+      <Credentials areas={["marketing", "screen"]} tone="light" index="03" title="Training" />
       <MarketingCTA />
     </>
   );

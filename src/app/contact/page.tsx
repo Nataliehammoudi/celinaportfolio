@@ -39,6 +39,7 @@ export default function ContactPage() {
             </div>
           </div>
 
+          {socials.length > 0 && (
           <div className="mt-10">
             <p className="mb-3 font-sans text-xs uppercase tracking-[0.2em] text-ink/60">Elsewhere</p>
             <ul className="flex flex-wrap gap-2">
@@ -51,6 +52,7 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
+          )}
         </div>
 
         <div className="lg:col-span-6 lg:pt-10">

@@ -27,7 +27,7 @@ interface MediaFrameProps {
 /**
  * One component for every photo and video on the site.
  * - With `src`: shows the real image or video thumbnail.
- * - Without `src`: shows a designed placeholder that says what belongs there.
+ * - Without a file it draws a plain coloured panel, but galleries skip empty items entirely.
  * Click opens the lightbox (images enlarge, videos play with controls).
  */
 export function MediaFrame({
@@ -157,7 +157,6 @@ function Placeholder({
   ratio: string;
   minimal?: boolean;
 }) {
-  const kind = item.type === "video" ? "Video" : "Photo";
   return (
     <div className={cn("relative h-full w-full", tone.text)} aria-hidden="true">
       {/* texture */}
@@ -181,12 +180,6 @@ function Placeholder({
         </>
       )}
 
-      {/* chips */}
-      {!minimal && (
-        <span className="absolute left-6 top-5 font-sans text-[0.62rem] font-medium uppercase tracking-[0.18em] opacity-80">
-          {kind} · {ratio.replace("/", ":")}
-        </span>
-      )}
 
       {/* label */}
       {item.label && (
@@ -203,11 +196,6 @@ function Placeholder({
         </span>
       )}
 
-      {!minimal && item.type === "image" && (
-        <span className="absolute bottom-5 left-6 font-sans text-[0.6rem] uppercase tracking-[0.18em] opacity-60">
-          Placeholder · add your file
-        </span>
-      )}
     </div>
   );
 }

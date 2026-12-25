@@ -3,9 +3,8 @@ import type { Production, ExperienceEntry, MediaItem, ScreenCredit, Credential }
 /**
  * THEATRE, SCREEN AND TRAINING CONTENT
  * - Productions appear on /theatre and each gets a page at /theatre/[slug].
- * - Photos and videos are still placeholders. Put files in /public/images/theatre or
- *   /public/videos/theatre and write the path in `src`, for example src: "/images/theatre/miss-julie-1.jpg".
- * - Text marked PLACEHOLDER is for you to write in your own words.
+ * - To add photos or videos to a production, add `cover`, `poster`, `performance`, `rehearsal`,
+ *   `backstage`, `videos` or `cast` (see types.ts). Sections only appear when they have media.
  */
 
 /* ---------------- Productions ---------------- */
@@ -46,22 +45,8 @@ export const productions: Production[] = [
       },
       { name: "Al-Rahhala Festival", nameAr: "مهرجان الرحالة", year: "2026", awards: [] },
     ],
-    cover: { type: "image", src: "", alt: "Performance photograph from Me, Torment and Your Love", ratio: "16/9", label: "Performance still", tone: "curtain" },
-    poster: { type: "image", src: "", alt: "Poster for Me, Torment and Your Love", ratio: "2/3", label: "Production poster", tone: "gold" },
     roleDescription:
       "Assistant director to Rakan Al-Shawabkeh. On stage I played the Train Conductor, and in the Al-Rahhala Festival run (2026) I played the Manager.",
-    involvement:
-      "PLACEHOLDER. Write a few lines on assisting the director and on stepping into two different roles: what the rehearsal room was like, and what each character asked of you.",
-    performance: [
-      { type: "image", src: "", alt: "Performance photograph", ratio: "3/2", label: "On stage", tone: "curtain" },
-      { type: "image", src: "", alt: "Performance photograph", ratio: "4/5", label: "The Train Conductor", tone: "velvet" },
-      { type: "image", src: "", alt: "Performance photograph", ratio: "4/5", label: "The Manager", tone: "crimson" },
-    ],
-    rehearsal: [
-      { type: "image", src: "", alt: "Rehearsal photograph", ratio: "4/3", label: "Rehearsal", tone: "sage" },
-      { type: "image", src: "", alt: "Rehearsal photograph", ratio: "4/3", label: "Notes session", tone: "cream" },
-      { type: "image", src: "", alt: "Rehearsal photograph", ratio: "4/3", label: "Tech", tone: "gold" },
-    ],
     credits: [
       { role: "Director", name: "Rakan Al-Shawabkeh" },
       { role: "Playwright", name: "Awatef Naeem" },
@@ -92,15 +77,7 @@ export const productions: Production[] = [
       },
       { name: "University Theatre Forum", nameAr: "ملتقى المسرح الجامعي", place: "Cairo, Egypt" },
     ],
-    cover: { type: "image", src: "", alt: "Performance photograph from Miss Julie", ratio: "4/5", label: "Kristin", tone: "crimson" },
-    poster: { type: "image", src: "", alt: "Poster for Miss Julie", ratio: "2/3", label: "Poster", tone: "velvet" },
-    roleDescription: "Kristin, the cook. PLACEHOLDER: add a line on how you approached her.",
-    involvement: "PLACEHOLDER. Write about playing Kristin and about taking the production to Cairo.",
-    performance: [
-      { type: "image", src: "", alt: "Performance photograph", ratio: "16/9", label: "The kitchen", tone: "crimson" },
-      { type: "image", src: "", alt: "Performance photograph", ratio: "2/3", label: "Kristin", tone: "pit" },
-      { type: "image", src: "", alt: "Performance photograph", ratio: "3/2", label: "Cairo", tone: "curtain" },
-    ],
+    roleDescription: "Kristin, the cook in Strindberg's play, directed by Farah Al-Nawafleh. The production played the University of Jordan, Ashiyat Tuqoos 2025, where I received a Certificate of Appreciation for Acting, and the University Theatre Forum in Cairo.",
     credits: [
       { role: "Director", name: "Farah Al-Nawafleh" },
       { role: "Playwright", name: "August Strindberg" },
@@ -112,22 +89,15 @@ export const productions: Production[] = [
     title: "Autumn of Women",
     titleAr: "خريف نسائي",
     role: "Stage Manager",
-    year: "", // add the year
+    year: "",
     director: "Dr. Iyad Al-Raimouni",
     writer: "Dr. Iyad Al-Raimouni",
     genre: "Drama",
     logline: "Stage manager on a production written and directed by Dr. Iyad Al-Raimouni, which won Best Text at the Professionals Festival.",
+    roleDescription: "Stage manager for Autumn of Women, written and directed by Dr. Iyad Al-Raimouni. The play won Best Text at the Professionals Festival.",
     layout: "filmstrip",
     isPlaceholder: false,
     festivals: [{ name: "Professionals Festival", nameAr: "مهرجان المحترفين", awards: ["Best Text"] }],
-    cover: { type: "image", src: "", alt: "Backstage during Autumn of Women", ratio: "3/2", label: "Backstage", tone: "sage" },
-    involvement: "PLACEHOLDER. Write about running the show as stage manager: calling cues, the crew, the night it worked.",
-    rehearsal: [
-      { type: "image", src: "", alt: "Backstage photograph", ratio: "4/3", label: "Prompt desk", tone: "sage" },
-      { type: "image", src: "", alt: "Backstage photograph", ratio: "4/3", label: "Set", tone: "cream" },
-      { type: "image", src: "", alt: "Backstage photograph", ratio: "4/3", label: "Crew", tone: "gold" },
-      { type: "image", src: "", alt: "Backstage photograph", ratio: "4/3", label: "Show night", tone: "crimson" },
-    ],
     credits: [
       { role: "Writer & director", name: "Dr. Iyad Al-Raimouni" },
       { role: "Stage manager", name: "Celina Antwan" },
@@ -138,21 +108,14 @@ export const productions: Production[] = [
     title: "The Misunderstanding",
     titleAr: "سوء تفاهم",
     role: "Martha",
-    year: "", // add the year
+    year: "",
     director: "Mona Al-Rafou",
     writer: "Albert Camus",
     genre: "Graduation project",
     logline: "Playing Martha in Camus's play, as part of Mona Al-Rafou's graduation project.",
     layout: "poster",
     isPlaceholder: false,
-    cover: { type: "image", src: "", alt: "Performance photograph from The Misunderstanding", ratio: "4/5", label: "Martha", tone: "gold" },
-    poster: { type: "image", src: "", alt: "Poster for The Misunderstanding", ratio: "2/3", label: "Poster", tone: "gold" },
-    roleDescription: "Martha. PLACEHOLDER: add a line about the character.",
-    involvement: "PLACEHOLDER. Write about the role and the production.",
-    performance: [
-      { type: "image", src: "", alt: "Performance photograph", ratio: "3/2", label: "On stage", tone: "curtain" },
-      { type: "image", src: "", alt: "Performance photograph", ratio: "4/5", label: "Martha", tone: "velvet" },
-    ],
+    roleDescription: "Martha, in Albert Camus's The Misunderstanding, staged as Mona Al-Rafou's graduation project.",
     credits: [
       { role: "Director", name: "Mona Al-Rafou" },
       { role: "Playwright", name: "Albert Camus" },
@@ -174,14 +137,8 @@ export const productions: Production[] = [
     layout: "filmstrip",
     isPlaceholder: false,
     festivals: [{ name: "Royal Cultural Center", place: "Amman", year: "2021", awards: [] }],
-    cover: { type: "image", src: "", alt: "Performance of Psycho at the Royal Cultural Center", ratio: "3/2", label: "Royal Cultural Center", tone: "pit" },
-    involvement:
-      "From 16 February to 16 March 2021 I took part in the Wa'i project's theatre workshop, run by Zaghal & Khadra for Creative Arts, which ended in the play Psycho at the Royal Cultural Center under the patronage of HRH Princess Alia Al-Tabbaa. PLACEHOLDER: add your own memories of it.",
-    rehearsal: [
-      { type: "image", src: "", alt: "Workshop photograph", ratio: "4/3", label: "Workshop", tone: "sage" },
-      { type: "image", src: "", alt: "Workshop photograph", ratio: "4/3", label: "Devising", tone: "cream" },
-      { type: "image", src: "", alt: "Performance photograph", ratio: "4/3", label: "Performance", tone: "crimson" },
-    ],
+    roleDescription:
+      "From 16 February to 16 March 2021 I took part in the Wa'i project's theatre workshop, run by Zaghal & Khadra for Creative Arts, which ended in the play Psycho at the Royal Cultural Center under the patronage of HRH Princess Alia Al-Tabbaa.",
     credits: [
       { role: "Produced by", name: "Zaghal & Khadra for Creative Arts" },
       { role: "Project", name: "Wa'i (Awareness)" },
@@ -309,29 +266,18 @@ export const credentials: Credential[] = [
 
 /* ---------------- Videos & gallery ---------------- */
 
-/** Scenes, monologues and trailers for the video section on /theatre */
+/** Videos for the "On film" section on /theatre. The section hides when this is empty. */
 export const theatreVideos: MediaItem[] = [
   {
     type: "video",
     embed: "https://drive.google.com/file/d/1ZeJOZWXiyKItbCg0KXCeKBj1zSMxNqIZ/preview",
-    alt: "Performance recording",
+    alt: "Recording from Celina Antwan's theatre work",
     ratio: "16/9",
-    label: "Recording",
+    label: "Watch the recording",
     tone: "crimson",
-    caption: "Recording. PLACEHOLDER: add the title and production.",
+    caption: "Recording",
   },
-  { type: "video", src: "", alt: "Monologue recording", ratio: "16/9", label: "Monologue", tone: "pit", caption: "Monologue, title and source" },
-  { type: "video", src: "", alt: "Short rehearsal clip", ratio: "9/16", label: "Rehearsal clip", tone: "gold", caption: "Rehearsal footage" },
 ];
 
-/** The scrapbook gallery on /theatre */
-export const theatreGallery: MediaItem[] = [
-  { type: "image", src: "", alt: "Stage photograph", ratio: "3/2", label: "Stage", tone: "curtain", caption: "Me, Torment and Your Love" },
-  { type: "image", src: "", alt: "Portrait in costume", ratio: "2/3", label: "In costume", tone: "velvet", caption: "Kristin, Miss Julie" },
-  { type: "image", src: "", alt: "Backstage photograph", ratio: "1/1", label: "Backstage", tone: "pit", caption: "Stage managing, Autumn of Women" },
-  { type: "image", src: "", alt: "Festival photograph", ratio: "4/3", label: "Festival", tone: "sage", caption: "Ashiyat Tuqoos, 2025" },
-  { type: "image", src: "", alt: "Cast photograph", ratio: "16/9", label: "Cast", tone: "gold", caption: "Free Theatre International Festival, 2025" },
-  { type: "image", src: "", alt: "Costume detail", ratio: "3/4", label: "Martha", tone: "crimson", caption: "The Misunderstanding" },
-  { type: "image", src: "", alt: "On set", ratio: "2/3", label: "On set", tone: "cream", caption: "Mond, 2024" },
-  { type: "image", src: "", alt: "Cairo", ratio: "3/2", label: "Cairo", tone: "curtain", caption: "University Theatre Forum, Cairo" },
-];
+/** Photos for the scrapbook on /theatre. The section hides when this is empty. */
+export const theatreGallery: MediaItem[] = [];

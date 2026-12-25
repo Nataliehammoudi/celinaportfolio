@@ -9,6 +9,7 @@ import { Reveal } from "../ui/Reveal";
 import { SectionLabel } from "../ui/SectionLabel";
 import { Sparkle } from "../ui/Scribble";
 import { ClosingCurtain } from "./ClosingCurtain";
+import { hasMedia, realMedia } from "@/lib/media";
 
 /* ---------------- Programme note ---------------- */
 
@@ -16,10 +17,28 @@ export function TheatreIntro() {
   return (
     <section className="grain grain-light relative overflow-hidden bg-pit px-5 py-24 text-cream md:px-10 md:py-32" aria-labelledby="note-title">
       <div className="relative z-[2] mx-auto grid max-w-[1400px] items-center gap-12 md:grid-cols-12">
-        <div className="relative mx-auto w-[80%] md:col-span-4 md:w-full">
-          <div className="rotate-[-2deg] border border-gold/40 bg-velvet p-3 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.9)]">
-            <MediaFrame item={{ type: "image", src: "", alt: "Portrait in rehearsal", ratio: "3/4", tone: "crimson", label: "Portrait, in the wings" }} sizes="(min-width: 768px) 30vw, 80vw" />
-            <p className="mt-2 font-serif text-sm italic text-cream/70">Fig. a, somewhere backstage</p>
+        {/* Dramatis personae: the parts she has played and the jobs she has done */}
+        <div className="relative md:col-span-4">
+          <div className="rotate-[-1.5deg] border border-gold/50 bg-velvet p-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.9)] md:p-7">
+            <p className="text-center font-sans text-[0.62rem] uppercase tracking-[0.32em] text-gold">Dramatis personae</p>
+            <p className="mt-1 text-center font-serif text-3xl italic">Parts played</p>
+            <ul className="mt-5 space-y-3 border-t border-gold/30 pt-4 font-sans text-sm">
+              {[
+                ["Fatima", "Moon (Mond), film"],
+                ["Kristin", "Miss Julie"],
+                ["Martha", "The Misunderstanding"],
+                ["The Train Conductor", "Me, Torment and Your Love"],
+                ["The Manager", "Me, Torment and Your Love"],
+                ["Assistant Director", "Me, Torment and Your Love"],
+                ["Stage Manager", "Autumn of Women"],
+              ].map(([role, show]) => (
+                <li key={role + show} className="flex items-baseline">
+                  <span className="font-serif text-lg italic text-cream">{role}</span>
+                  <span className="leader text-gold" aria-hidden="true" />
+                  <span className="text-right text-[0.7rem] uppercase tracking-[0.12em] text-cream/65">{show}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -28,15 +47,15 @@ export function TheatreIntro() {
             <div className="absolute inset-2 border border-velvet/25" aria-hidden="true" />
             <p className="relative font-sans text-[0.7rem] font-bold uppercase tracking-[0.3em] text-crimson">A note in the programme</p>
             <h2 id="note-title" className="relative mt-3 font-serif text-5xl italic leading-none md:text-6xl">
-              Why I keep coming back.
+              Every side of the stage.
             </h2>
             {/* EDIT YOUR THEATRE INTRODUCTION HERE */}
             <div className="relative mt-6 space-y-4 font-serif text-xl leading-snug md:text-[1.4rem]">
               <p className="first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-serif first-letter:text-7xl first-letter:not-italic first-letter:leading-[0.8] first-letter:text-crimson">
-                I came to theatre for the applause and stayed for the rehearsal room. The part nobody sees, where a scene falls apart on Tuesday and somehow works by Thursday, is still my favourite place to be.
+                I trained in theatre at the Institute of Fine Arts, and I have worked from every side of the stage since: playing Kristin in Miss Julie and Martha in The Misunderstanding, assisting the director on Me, Torment and Your Love, and running Autumn of Women as stage manager.
               </p>
               <p>
-                This is a record of the rooms I have stood in. Some roles were large. Some were three lines and a tray of drinks. Every one of them taught me something about listening.
+                Those productions travelled from the University of Jordan to festivals in Amman and Cairo, and in 2024 I played Fatima in Kurdwin Ayub's film Moon. This page keeps it all in one programme.
               </p>
             </div>
             <p className="relative mt-8 font-serif text-2xl italic text-crimson">{site.firstName}, from the wings</p>
@@ -125,11 +144,11 @@ export function TheatreArchive() {
             </h2>
           </div>
           <p className="max-w-sm font-sans leading-relaxed text-cream/70">
-            Open any production for the full programme: photographs, clips, credits and my notes from the room.
+            Open any production for the full programme: the role, the credits, and the festivals and awards it collected.
           </p>
         </div>
 
-        <div className="space-y-28 md:space-y-40">
+        <div className="space-y-16 md:space-y-20">
           {productions.map((p, i) => (
             <ProductionFeature key={p.slug} production={p} index={i} />
           ))}
@@ -139,143 +158,88 @@ export function TheatreArchive() {
   );
 }
 
-/** Arabic title plus a short festival and awards summary */
-function ProductionExtras({ p }: { p: Production }) {
-  const fests = p.festivals ?? [];
-  const awards = fests.flatMap((f) => f.awards ?? []);
-  return (
-    <>
-      {p.titleAr && (
-        <p lang="ar" dir="rtl" className="mt-2 text-left font-arabic text-2xl text-cream/60">
-          {p.titleAr}
-        </p>
-      )}
-      {fests.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="font-sans text-[0.68rem] uppercase tracking-[0.18em] text-cream/70">
-            {fests.length} {fests.length === 1 ? "stage" : "stages & festivals"}
-            {awards.length > 0 && ` · ${awards.length} ${awards.length === 1 ? "award" : "awards"}`}
-          </span>
-          {awards.slice(0, 2).map((a) => (
-            <span key={a} className="rounded-full border border-gold/60 px-2.5 py-1 font-sans text-[0.62rem] uppercase tracking-[0.12em] text-gold">
-              {a}
-            </span>
-          ))}
-        </div>
-      )}
-    </>
-  );
-}
-
 function ProductionMeta({ p }: { p: Production }) {
   return (
     <p className="font-sans text-[0.72rem] uppercase tracking-[0.2em] text-gold">
       {[p.year, p.company, p.genre].filter(Boolean).join(" · ")}
-      {p.isPlaceholder && <span className="ml-2 rounded-full border border-gold/50 px-2 py-0.5 text-[0.6rem]">Placeholder</span>}
     </p>
   );
 }
 
+/**
+ * One production as a programme entry. Text-first; if the production has a real
+ * cover or poster image, it appears on the right.
+ */
 function ProductionFeature({ production: p, index }: { production: Production; index: number }) {
   const href = `/theatre/${p.slug}`;
-  const flip = index % 4 === 1;
-
-  if (p.layout === "spread") {
-    return (
-      <Reveal>
-        <Link href={href} className="group block" aria-label={`${p.title}: open production`}>
-          <div className="grid items-end gap-8 md:grid-cols-12">
-            <div className="relative md:col-span-8">
-              <MediaFrame static item={p.cover} sizes="(min-width: 768px) 66vw, 100vw" />
-              {p.poster && (
-                <div className="absolute -bottom-10 right-4 w-[34%] rotate-[3deg] border-4 border-cream shadow-[0_24px_40px_-12px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:rotate-0 md:-right-16 md:w-[30%]">
-                  <MediaFrame static minimal item={p.poster} sizes="20vw" />
-                </div>
-              )}
-            </div>
-            <div className="mt-8 md:col-span-4 md:mt-0 md:pl-14">
-              <ProductionMeta p={p} />
-              <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
-              <ProductionExtras p={p} />
-              <p className="mt-3 font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
-              <p className="mt-4 font-serif text-xl leading-snug text-cream/85">{p.logline}</p>
-              <span className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold">
-                Open the programme <ArrowIcon className="transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-          </div>
-        </Link>
-      </Reveal>
-    );
-  }
-
-  if (p.layout === "filmstrip") {
-    const frames = [p.cover, ...(p.rehearsal ?? [])].slice(0, 5);
-    return (
-      <Reveal>
-        <Link href={href} className="group block" aria-label={`${p.title}: open production`}>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <ProductionMeta p={p} />
-              <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
-              <ProductionExtras p={p} />
-            </div>
-            <div className="max-w-sm">
-              <p className="font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
-              <p className="mt-2 font-serif text-xl leading-snug text-cream/85">{p.logline}</p>
-            </div>
-          </div>
-          <div className="-mx-5 bg-[#0c0506] py-3 md:mx-0">
-            <div className="h-3" style={{ backgroundImage: "radial-gradient(circle, #F1E4CB 0 3px, transparent 3.5px)", backgroundSize: "22px 12px", backgroundRepeat: "repeat-x" }} aria-hidden="true" />
-            <div className="no-scrollbar flex gap-2 overflow-x-auto px-2 py-2.5">
-              {frames.map((f, k) => (
-                <div key={k} className="w-[60vw] shrink-0 sm:w-[36vw] md:w-[calc(20%-0.4rem)]">
-                  <MediaFrame static item={{ ...f, ratio: "4/3" }} sizes="22vw" />
-                  <p className="mt-1.5 flex justify-between font-sans text-[0.62rem] uppercase tracking-[0.16em] text-cream/55">
-                    <span>{f.label}</span>
-                    <span>{String(k + 1).padStart(2, "0")}A</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="h-3" style={{ backgroundImage: "radial-gradient(circle, #F1E4CB 0 3px, transparent 3.5px)", backgroundSize: "22px 12px", backgroundRepeat: "repeat-x" }} aria-hidden="true" />
-          </div>
-          <span className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold">
-            Open the programme <ArrowIcon className="transition-transform group-hover:translate-x-1" />
-          </span>
-        </Link>
-      </Reveal>
-    );
-  }
-
-  // poster: vintage playbill
+  const image = hasMedia(p.poster) ? p.poster : hasMedia(p.cover) ? p.cover : undefined;
+  const fests = p.festivals ?? [];
   return (
     <Reveal>
-      <Link href={href} className="group block" aria-label={`${p.title}: open production`}>
-        <div className="grid items-center gap-10 md:grid-cols-12">
-          <div className={`md:col-span-5 ${flip ? "md:order-2 md:col-start-8" : "md:col-start-2"}`}>
-            <div className="mx-auto max-w-[320px] bg-cream p-4 md:max-w-[420px] text-velvet shadow-[0_40px_60px_-30px_rgba(0,0,0,0.95)] transition-transform duration-500 group-hover:-rotate-1 md:p-5">
-              <div className="border-4 border-double border-velvet/70 p-3 text-center">
-                <p className="font-sans text-[0.6rem] uppercase tracking-[0.3em]">{p.company ? `${p.company} presents` : p.genre}</p>
-                <p className="my-2 font-serif text-4xl italic leading-none">{p.title}</p>
-                <MediaFrame static minimal item={p.poster ?? p.cover} sizes="30vw" />
-                <div className="mt-3 flex items-center justify-between font-sans text-[0.6rem] uppercase tracking-[0.2em]">
-                  <span>{p.year || p.role}</span>
-                  <Sparkle className="h-3 w-3 text-crimson" />
-                  <span>dir. {p.director}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className={`md:col-span-5 ${flip ? "md:order-1 md:col-start-2" : "md:col-start-8"}`}>
+      <Link href={href} className="group block border-t border-gold/30 pt-10 transition-colors md:pt-14" aria-label={`${p.title}: open production`}>
+        <div className="grid gap-8 md:grid-cols-12 md:gap-10">
+          <span className="font-serif text-[clamp(3.5rem,7vw,6.5rem)] italic leading-none text-gold/40 transition-colors group-hover:text-gold md:col-span-2" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+
+          <div className="md:col-span-6">
             <ProductionMeta p={p} />
-            <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
-              <ProductionExtras p={p} />
-            <p className="mt-3 font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
-            <p className="mt-4 font-serif text-xl leading-snug text-cream/85">{p.logline}</p>
+            <h3 className="mt-3 font-serif text-[clamp(2.8rem,5.4vw,5rem)] italic leading-[0.98] transition-colors group-hover:text-gold">{p.title}</h3>
+            {p.titleAr && (
+              <p lang="ar" dir="rtl" className="mt-2 text-left font-arabic text-2xl text-cream/60">
+                {p.titleAr}
+              </p>
+            )}
+            <p className="mt-5 font-sans text-sm uppercase tracking-[0.16em] text-cream/85">
+              as {p.role} <span className="text-cream/50">· dir. {p.director}</span>
+            </p>
+            <p className="mt-4 max-w-xl font-serif text-xl leading-snug text-cream/85">{p.logline}</p>
             <span className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold">
               Open the programme <ArrowIcon className="transition-transform group-hover:translate-x-1" />
             </span>
+          </div>
+
+          <div className="md:col-span-4">
+            {image ? (
+              <div className="rotate-[1.5deg] bg-cream p-2.5 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.9)] transition-transform duration-500 group-hover:rotate-0">
+                <MediaFrame static item={image} sizes="(min-width: 768px) 30vw, 90vw" />
+              </div>
+            ) : fests.length > 0 ? (
+              <div className="relative bg-cream p-5 text-velvet shadow-[0_30px_50px_-24px_rgba(0,0,0,0.9)] transition-transform duration-500 group-hover:-rotate-1 md:p-6">
+                <div className="absolute inset-1.5 border border-velvet/25" aria-hidden="true" />
+                <p className="relative font-sans text-[0.62rem] font-bold uppercase tracking-[0.28em] text-crimson">Played at</p>
+                <ul className="relative mt-3 space-y-3">
+                  {fests.map((f) => (
+                    <li key={f.name + (f.year ?? "")} className="border-b border-velvet/15 pb-3 last:border-0 last:pb-0">
+                      <p className="font-serif text-xl leading-tight">
+                        {f.name}
+                        {f.year && <span className="ml-1.5 font-sans text-xs text-crimson">{f.year}</span>}
+                      </p>
+                      {f.place && <p className="font-sans text-[0.65rem] uppercase tracking-[0.16em] text-velvet/60">{f.place}</p>}
+                      {f.awards && f.awards.length > 0 && (
+                        <p className="mt-1.5 font-sans text-[0.68rem] font-medium uppercase leading-relaxed tracking-[0.08em] text-crimson">
+                          {f.awards.join(" · ")}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="relative bg-cream p-5 text-velvet md:p-6">
+                <div className="absolute inset-1.5 border border-velvet/25" aria-hidden="true" />
+                <p className="relative font-sans text-[0.62rem] font-bold uppercase tracking-[0.28em] text-crimson">Credits</p>
+                <ul className="relative mt-3 space-y-2">
+                  {(p.credits ?? []).map((c, k) => (
+                    <li key={k} className="flex items-baseline font-sans text-sm">
+                      <span className="uppercase tracking-[0.12em] text-velvet/70">{c.role}</span>
+                      <span className="leader" aria-hidden="true" />
+                      <span className="font-serif text-lg italic">{c.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </Link>
@@ -286,6 +250,7 @@ function ProductionFeature({ production: p, index }: { production: Production; i
 /* ---------------- Video ---------------- */
 
 export function TheatreVideos() {
+  if (!realMedia(theatreVideos).length) return null;
   return (
     <section className="grain grain-light relative bg-velvet px-5 py-24 text-cream md:px-10 md:py-32" aria-labelledby="scenes-title">
       <div className="relative z-[2] mx-auto max-w-[1500px]">
@@ -293,11 +258,11 @@ export function TheatreVideos() {
           <div className="md:col-span-7">
             <SectionLabel index="IV" className="mb-6 text-gold">On film</SectionLabel>
             <h2 id="scenes-title" className="font-serif text-giant italic">
-              Scenes &amp; <span className="text-gold">monologues</span>
+              Watch <span className="text-gold">the work</span>
             </h2>
           </div>
           <p className="max-w-sm font-sans leading-relaxed text-cream/70 md:col-span-4 md:col-start-9 md:self-end">
-            Recorded work, trailers and rehearsal footage. Nothing plays until you press play.
+            Recorded work. Nothing plays until you press play.
           </p>
         </div>
         <MediaGallery items={theatreVideos} variant="pair" captions captionClass="font-serif text-base italic text-cream/70" />
@@ -309,6 +274,7 @@ export function TheatreVideos() {
 /* ---------------- Gallery ---------------- */
 
 export function TheatreGallery() {
+  if (!realMedia(theatreGallery).length) return null;
   return (
     <section className="relative overflow-hidden bg-crimson px-5 py-24 text-cream md:px-10 md:py-32" aria-labelledby="moments-title">
       <div className="absolute inset-0 opacity-[0.12] mix-blend-overlay" style={{ backgroundImage: "var(--grain)" }} aria-hidden="true" />

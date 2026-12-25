@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { projects, reels, desk, process } from "@/content/marketing";
+import { projects, process } from "@/content/marketing";
+import { credentials } from "@/content/theatre";
 import { site } from "@/content/site";
 import type { MarketingProject } from "@/content/types";
 import { MediaFrame } from "../media/MediaFrame";
@@ -15,6 +16,7 @@ import { cn } from "@/lib/cn";
 /* ---------------- Hero ---------------- */
 
 export function MarketingHero() {
+  const marketingCerts = credentials.filter((c) => c.area === "marketing" && c.certificate);
   return (
     <section className="relative overflow-hidden bg-chalk pt-28 md:pt-32">
       <div className="mx-auto grid max-w-[1600px] gap-12 px-5 pb-16 md:grid-cols-12 md:px-10 md:pb-24">
@@ -31,12 +33,12 @@ export function MarketingHero() {
           </h1>
           <div className="mt-10 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
             <p className="max-w-md font-sans text-lg leading-relaxed text-ink/85">
-              I build marketing that earns a second look: clear strategy, ideas with a spine, and content made for the place it will actually be seen. Brands come to me when they are tired of being scrolled past.
+              I build marketing that earns a second look: clear strategy, ideas with a spine, and content made for the place it will actually be seen.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Pill href="#work" tone="ink" arrow="down" size="lg">
-              See the work
+            <Pill href="#services" tone="ink" arrow="down" size="lg">
+              See what I do
             </Pill>
             <Pill href="/contact" tone="line-ink" size="lg">
               Start a project
@@ -50,28 +52,33 @@ export function MarketingHero() {
             <div className="grain grain-light absolute inset-y-0 right-0 w-[82%] bg-volt">
               <div className="halftone-light absolute inset-0 opacity-50" aria-hidden="true" />
             </div>
-            <div className="absolute left-0 top-[8%] w-[62%] rotate-[-3deg] border-[6px] border-chalk shadow-[10px_12px_0_#141414]">
-              <MediaFrame item={{ type: "image", src: "", alt: "Featured campaign photograph", ratio: "4/5", tone: "sun", label: "Hero campaign image" }} priority sizes="(min-width: 768px) 25vw, 60vw" />
-            </div>
-            <div className="absolute bottom-[6%] right-[8%] w-[34%] rotate-[5deg] border-[5px] border-ink shadow-[8px_10px_0_rgba(20,20,20,0.5)]">
-              <MediaFrame item={{ type: "video", src: "", alt: "Featured short-form video", ratio: "9/16", tone: "ink", label: "Reel", duration: "0:15" }} sizes="20vw" />
-            </div>
-            <Sticker className="absolute right-[6%] top-[10%] bg-blush" rotate={7}>
-              <Sparkle className="h-3 w-3" /> Scroll-stopper
+            {/* Real certificates pinned to the board */}
+            {marketingCerts[0]?.certificate && (
+              <div className="absolute left-0 top-[8%] w-[72%] rotate-[-3deg] bg-chalk p-1.5 shadow-[10px_12px_0_#141414]">
+                <MediaFrame item={marketingCerts[0].certificate} set={marketingCerts.map((c) => c.certificate!)} index={0} minimal zoom={false} priority sizes="(min-width: 768px) 30vw, 70vw" />
+              </div>
+            )}
+            {marketingCerts[1]?.certificate && (
+              <div className="absolute bottom-[10%] right-[4%] w-[62%] rotate-[4deg] bg-chalk p-1.5 shadow-[8px_10px_0_rgba(20,20,20,0.6)]">
+                <MediaFrame item={marketingCerts[1].certificate} set={marketingCerts.map((c) => c.certificate!)} index={1} minimal zoom={false} sizes="(min-width: 768px) 26vw, 60vw" />
+              </div>
+            )}
+            <Sticker className="absolute right-[6%] top-[4%] bg-blush" rotate={7}>
+              <Sparkle className="h-3 w-3" /> Certified
             </Sticker>
             <span className="absolute -bottom-6 left-[2%] hidden rotate-[-4deg] font-serif text-3xl italic leading-tight text-ink md:block" aria-hidden="true">
-              made for the feed,
+              strategy first,
               <br />
-              not adapted to it
+              then the story
             </span>
           </div>
         </div>
       </div>
 
       <div className="border-y-2 border-ink bg-volt py-3 text-sun">
-        <ul className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-5 font-display text-[clamp(1.2rem,2.4vw,2rem)] uppercase leading-tight tracking-wide md:px-10">
-          {["Strategy", "Social", "Campaigns", "Creative direction", "Brand identity", "Content", "Copywriting", "Research"].map((w, i, a) => (
-            <li key={w} className="flex items-center gap-x-5">
+        <ul className="no-scrollbar mx-auto flex max-w-[1600px] flex-nowrap items-center justify-start gap-x-[0.7em] overflow-x-auto whitespace-nowrap px-5 font-display text-[1.3rem] uppercase leading-none tracking-wide md:justify-center md:px-10 md:text-[min(2.3vw,2rem)]">
+          {["Strategy", "Campaigns", "Direction", "Podcasts", "Content", "Copywriting", "Research"].map((w, i, a) => (
+            <li key={w} className="flex shrink-0 items-center gap-x-[0.7em]">
               {w}
               {i < a.length - 1 && <span className="text-chalk/50" aria-hidden="true">✱</span>}
             </li>
@@ -93,6 +100,7 @@ const spanFor = (i: number) =>
   ][i % 4];
 
 export function MarketingProjects() {
+  if (!projects.length) return null;
   const [feature, ...rest] = projects;
   return (
     <section id="work" className="scroll-mt-24 bg-chalk px-5 py-24 md:px-10 md:py-32" aria-labelledby="work-title">
@@ -273,34 +281,6 @@ export function ProjectCard({ project, index }: { project: MarketingProject; ind
   }
 }
 
-/* ---------------- Reels ---------------- */
-
-export function MarketingReels() {
-  return (
-    <section id="reels" className="grain grain-light relative scroll-mt-24 overflow-hidden bg-ink py-24 text-chalk md:py-32" aria-labelledby="reels-title">
-      <div className="relative z-[2] mx-auto max-w-[1600px] px-5 md:px-10">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <SectionLabel index="03" className="mb-6 text-sun">Short form</SectionLabel>
-            <h2 id="reels-title" className="font-display text-giant uppercase">
-              Fifteen seconds,
-              <br />
-              <span className="text-sun">no wasted frames.</span>
-            </h2>
-          </div>
-          <div className="flex items-end gap-2 text-sun">
-            <span className="max-w-[14rem] text-right font-serif text-xl italic">tap any one to play, with sound only if you want it</span>
-            <ScribbleArrow className="h-10 w-16 rotate-90" />
-          </div>
-        </div>
-      </div>
-      <div className="relative z-[2] mx-auto max-w-[1600px] px-5 md:px-10">
-        <MediaGallery items={reels} variant="row" captions captionClass="text-chalk/70 uppercase tracking-[0.14em]" />
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Process ---------------- */
 
 export function MarketingProcess() {
@@ -311,7 +291,7 @@ export function MarketingProcess() {
       <div className="mx-auto max-w-[1600px]">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
-            <SectionLabel index="04" className="mb-6">How I work</SectionLabel>
+            <SectionLabel index="02" className="mb-6">How I work</SectionLabel>
             <h2 id="process-title" className="font-display text-huge uppercase">
               From the brief
               <br />
@@ -348,46 +328,6 @@ export function MarketingProcess() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Desk ---------------- */
-
-export function MarketingDesk() {
-  const spots = [
-    "md:left-[2%] md:top-[6%] md:w-[24%] md:-rotate-3",
-    "md:left-[22%] md:top-[30%] md:w-[38%] md:rotate-2 md:z-[2]",
-    "md:left-[56%] md:top-[2%] md:w-[20%] md:rotate-[5deg]",
-    "md:left-[74%] md:top-[22%] md:w-[20%] md:-rotate-2",
-    "md:left-[58%] md:top-[56%] md:w-[28%] md:rotate-1 md:z-[3]",
-  ];
-  return (
-    <section className="paper-lines relative overflow-hidden bg-chalk px-5 py-24 md:px-10 md:py-32" aria-labelledby="desk-title">
-      <div className="mx-auto max-w-[1600px]">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <SectionLabel index="05" className="mb-6">Process, unfiltered</SectionLabel>
-            <h2 id="desk-title" className="font-display text-huge uppercase">On the desk</h2>
-          </div>
-          <p className="max-w-sm font-sans leading-relaxed text-ink/75">
-            Moodboards, decks, sketches and drafts. The messy middle that clients rarely see, kept here because it is where the good decisions happen.
-          </p>
-        </div>
-
-        <div className="relative mt-14 grid grid-cols-2 gap-4 md:block md:h-[680px]">
-          {desk.map((item, i) => (
-            <div key={i} className={cn("md:absolute", spots[i % spots.length], i === 1 && "col-span-2")}>
-              <div className="border-[6px] border-chalk bg-chalk shadow-[0_18px_30px_-14px_rgba(0,0,0,0.45)]">
-                <MediaFrame item={item} set={desk} index={i} sizes="(min-width: 768px) 35vw, 50vw" />
-              </div>
-            </div>
-          ))}
-          <span className="pointer-events-none absolute bottom-[4%] left-[6%] hidden rotate-[-4deg] font-serif text-3xl italic text-volt md:block" aria-hidden="true">
-            version 7. the good one.
-          </span>
-        </div>
       </div>
     </section>
   );

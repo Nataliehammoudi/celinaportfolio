@@ -42,16 +42,27 @@ export function Footer() {
           </nav>
 
           <div className="md:col-span-3">
-            <p className="mb-4 font-sans text-[0.7rem] uppercase tracking-[0.2em] opacity-60">Elsewhere</p>
-            <ul className="flex flex-wrap gap-2">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <Pill href={s.href} external size="sm" arrow="out" tone={theatre ? "line-gold" : "line-chalk"}>
-                    {s.label}
-                  </Pill>
-                </li>
-              ))}
-            </ul>
+            {socials.length > 0 ? (
+              <>
+                <p className="mb-4 font-sans text-[0.7rem] uppercase tracking-[0.2em] opacity-60">Elsewhere</p>
+                <ul className="flex flex-wrap gap-2">
+                  {socials.map((s) => (
+                    <li key={s.label}>
+                      <Pill href={s.href} external size="sm" arrow="out" tone={theatre ? "line-gold" : "line-chalk"}>
+                        {s.label}
+                      </Pill>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <>
+                <p className="mb-4 font-sans text-[0.7rem] uppercase tracking-[0.2em] opacity-60">Say hello</p>
+                <Pill href="/contact" size="sm" tone={theatre ? "line-gold" : "line-chalk"}>
+                  Contact page
+                </Pill>
+              </>
+            )}
           </div>
         </div>
 
@@ -62,12 +73,11 @@ export function Footer() {
             theatre ? "font-serif text-[19vw] italic text-curtain/70" : "font-display text-[17vw] uppercase text-chalk/10",
           )}
         >
-          {theatre ? "Fin." : "Two Stages"}
+          {theatre ? "Fin." : site.name}
         </p>
 
         <div className="mt-6 flex flex-col justify-between gap-3 border-t border-white/15 pt-5 font-sans text-xs uppercase tracking-[0.14em] opacity-70 md:flex-row">
           <span>© {year} {site.name}. All work shown belongs to its owners.</span>
-          <span>{site.location}</span>
           <a href="#main" className="hover:underline">Back to top ↑</a>
         </div>
       </div>

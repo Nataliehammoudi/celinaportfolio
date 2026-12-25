@@ -1,26 +1,25 @@
 import Link from "next/link";
-import { home, site, socials, about } from "@/content/site";
-import { projects, reels } from "@/content/marketing";
-import { productions, screen } from "@/content/theatre";
+import { home, site, socials } from "@/content/site";
+import { services } from "@/content/marketing";
+import { productions, screen, credentials } from "@/content/theatre";
 import { MediaFrame } from "../media/MediaFrame";
 import { Pill, ArrowIcon } from "../ui/Pill";
-import { Reveal, WipeReveal } from "../ui/Reveal";
+import { Reveal } from "../ui/Reveal";
 import { SectionLabel } from "../ui/SectionLabel";
 import { ScribbleArrow, ScribbleCircle, Asterisk, ScribbleUnderline } from "../ui/Scribble";
 import { Sticker } from "../ui/Sticker";
-import { ReelStack } from "../media/ReelStack";
 
 /* ---------------- Ticker ---------------- */
 
-/** A static band of words. Edit them in src/content/site.ts (home.ticker). */
+/** A static band of words on a single line. Edit them in src/content/site.ts (home.ticker). */
 export function HomeTicker() {
   return (
-    <div className="bg-ink px-5 py-6 text-chalk md:px-10 md:py-7">
-      <ul className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[clamp(1.4rem,3vw,2.5rem)] leading-tight md:gap-x-6">
+    <div className="bg-ink py-5 text-chalk md:py-6">
+      <ul className="no-scrollbar mx-auto flex max-w-[1600px] flex-nowrap items-center justify-start gap-x-[0.7em] overflow-x-auto whitespace-nowrap px-5 text-[1.35rem] leading-none md:justify-center md:px-10 md:text-[min(2.4vw,2.2rem)]">
         {home.ticker.map((item, i) => (
-          <li key={item} className="flex items-center gap-x-4 md:gap-x-6">
+          <li key={item} className="flex shrink-0 items-center gap-x-[0.7em]">
             <span className={i % 2 === 0 ? "font-display uppercase tracking-wide text-sun" : "font-serif italic text-[#f0b9bf]"}>{item}</span>
-            {i < home.ticker.length - 1 && <Asterisk className="h-3.5 w-3.5 text-chalk/40 md:h-4 md:w-4" />}
+            {i < home.ticker.length - 1 && <Asterisk className="h-[0.45em] w-[0.45em] text-chalk/40" />}
           </li>
         ))}
       </ul>
@@ -57,7 +56,7 @@ export function HomeIntro() {
           <div className="mt-16 grid gap-px border-2 border-ink bg-ink sm:grid-cols-3">
             {[
               { k: "Act I", t: "Marketing", d: "Strategy, campaigns, content and copy for brands that want to be noticed for the right reasons.", href: "/marketing", cls: "bg-chalk hover:bg-sun" },
-              { k: "Act II", t: "Theatre", d: "Performance, devising and the rehearsal rooms in between. Kept here like a programme archive.", href: "/theatre", cls: "bg-chalk hover:bg-[#f0d9b8]" },
+              { k: "Act II", t: "Theatre", d: "Acting, assistant directing, stage management and film, kept here like a programme archive.", href: "/theatre", cls: "bg-chalk hover:bg-[#f0d9b8]" },
               { k: "Interval", t: "The person", d: "Who is behind both, and why the two keep borrowing from each other.", href: "/about", cls: "bg-chalk hover:bg-blush" },
             ].map((c) => (
               <Link key={c.t} href={c.href} className={`group flex flex-col p-6 transition-colors duration-300 md:p-8 ${c.cls}`}>
@@ -79,14 +78,14 @@ export function HomeIntro() {
 /* ---------------- Marketing preview ---------------- */
 
 export function HomeMarketingPreview() {
-  const [feature, ...rest] = projects;
+  const certs = credentials.filter((c) => c.area === "marketing" && c.certificate);
   return (
     <section className="relative overflow-hidden bg-chalk px-5 py-24 md:px-10 md:py-32" aria-labelledby="home-mkt">
       <div className="mx-auto max-w-[1600px]">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <SectionLabel index="02" className="mb-6">Selected marketing work</SectionLabel>
-            <h2 id="home-mkt" className="relative font-display text-giant uppercase">
+            <SectionLabel index="02" className="mb-6">The marketing side</SectionLabel>
+            <h2 id="home-mkt" className="font-display text-giant uppercase">
               The brief
               <br />
               <span className="relative inline-block">
@@ -97,7 +96,7 @@ export function HomeMarketingPreview() {
           </div>
           <div className="max-w-sm">
             <p className="font-sans text-base leading-relaxed text-ink/80">
-              Campaigns, social and brand work, each with the thinking behind it. Not just what it looked like, but why it worked the way it did.
+              Strategy, content, podcasts and copy, built on the same question a performer asks before every show: who is in the room, and what do they need to feel?
             </p>
             <div className="mt-6">
               <Pill href="/marketing" tone="ink">Explore marketing</Pill>
@@ -105,47 +104,49 @@ export function HomeMarketingPreview() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-12 md:gap-8">
-          {/* Feature */}
-          <Link href={`/marketing/${feature.slug}`} className="group relative min-w-0 md:col-span-8">
-            <WipeReveal color="bg-volt">
-              <MediaFrame static item={{ ...feature.cover, ratio: "16/9" }} sizes="(min-width: 768px) 66vw, 100vw" />
-            </WipeReveal>
-            <div className="mt-4 flex items-start justify-between gap-4">
-              <div>
-                <p className="font-sans text-xs uppercase tracking-[0.18em] text-ink/60">
-                  {feature.client} · {feature.category}
-                </p>
-                <h3 className="mt-1 font-display text-3xl uppercase md:text-5xl">{feature.title}</h3>
-                <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-ink/75">{feature.summary}</p>
-              </div>
-              <span className="mt-2 grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink transition-colors duration-300 group-hover:bg-sun">
-                <ArrowIcon dir="out" className="h-5 w-5" />
-              </span>
-            </div>
-            <div className="pointer-events-none absolute -left-2 -top-14 hidden items-end gap-1 md:flex" aria-hidden="true">
-              <span className="font-serif text-xl italic text-volt">start here</span>
-              <ScribbleArrow className="h-10 w-16 translate-y-5 text-volt" />
-            </div>
-          </Link>
+        <div className="mt-16 grid gap-10 md:grid-cols-12 md:gap-8">
+          <ol className="border-t-2 border-ink md:col-span-7">
+            {services.map((s) => (
+              <li key={s.number}>
+                <Link href="/marketing#services" className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 border-b border-ink/25 py-4 transition-colors hover:bg-sun/50 md:px-2">
+                  <span className="font-sans text-xs tabular-nums text-ink/50">{s.number}</span>
+                  <span>
+                    <span className="block font-display text-3xl uppercase leading-none md:text-4xl">{s.title}</span>
+                    <span className="mt-1 block font-serif text-lg italic text-ink/70">{s.short}</span>
+                  </span>
+                  <ArrowIcon className="h-5 w-5 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                </Link>
+              </li>
+            ))}
+          </ol>
 
-          {/* Index + reel */}
-          <div className="flex min-w-0 flex-col gap-8 md:col-span-4">
-            <ol className="border-t-2 border-ink">
-              {projects.map((p, i) => (
-                <li key={p.slug} className="border-b border-ink/25">
-                  <Link href={`/marketing/${p.slug}`} className="group flex items-baseline gap-4 py-3.5 transition-colors hover:text-volt">
-                    <span className="font-sans text-xs tabular-nums text-ink/50">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="flex-1 font-sans text-lg font-medium uppercase tracking-wide">{p.title}</span>
-                    <span className="hidden font-serif text-sm italic text-ink/60 lg:inline">{p.category.split("·")[0]}</span>
-                    <ArrowIcon className="h-4 w-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <Link href="/marketing#reels" className="group block bg-sun/40 py-6" aria-label="Watch the short-form reels">
-              <ReelStack items={reels} label="Reels" className="max-w-[340px]" />
-            </Link>
+          <div className="relative md:col-span-5">
+            <div className="grain relative bg-volt p-6 text-chalk md:p-8">
+              <div className="halftone-light absolute inset-0 opacity-40" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p className="font-serif text-xl italic text-sun">Trained in</p>
+                <ul className="mt-4 space-y-5">
+                  {certs.map((c) => (
+                    <li key={c.title} className="grid grid-cols-[1fr_5.5rem] items-center gap-4 border-t border-chalk/25 pt-5">
+                      <div>
+                        <p className="font-display text-2xl uppercase leading-none">{c.title}</p>
+                        <p className="mt-2 font-sans text-xs uppercase tracking-[0.14em] text-chalk/75">
+                          {c.date} · {c.issuer}
+                        </p>
+                      </div>
+                      {c.certificate && (
+                        <div className="rotate-2 bg-chalk p-1 shadow-[4px_5px_0_#141414]">
+                          <MediaFrame item={c.certificate} set={certs.map((x) => x.certificate!)} index={certs.indexOf(c)} minimal zoom={false} sizes="96px" />
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <Sticker className="absolute -right-2 -top-4 bg-blush" rotate={6}>
+              Certified
+            </Sticker>
           </div>
         </div>
       </div>
@@ -156,7 +157,7 @@ export function HomeMarketingPreview() {
 /* ---------------- Theatre preview ---------------- */
 
 export function HomeTheatrePreview() {
-  const [lead, ...others] = productions;
+  const film = screen[0];
   return (
     <section className="grain grain-light relative overflow-hidden bg-velvet text-cream" aria-labelledby="home-thr">
       <div className="valance" aria-hidden="true" />
@@ -167,72 +168,67 @@ export function HomeTheatrePreview() {
       />
       <div className="relative z-[2] mx-auto max-w-[1600px] px-5 pb-24 pt-16 md:px-10 md:pb-32 md:pt-20">
         <div className="grid gap-12 md:grid-cols-12">
-          {/* Poster */}
-          <div className="min-w-0 md:col-span-5 lg:col-span-4">
-            <SectionLabel index="03" className="mb-8 text-gold">From the archive</SectionLabel>
-            <Link href={`/theatre/${lead.slug}`} className="group mx-auto block max-w-[340px] md:max-w-none">
-              <div className="relative border border-gold/50 bg-pit p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:-rotate-1">
-                <MediaFrame static item={lead.poster ?? lead.cover} sizes="(min-width: 768px) 33vw, 100vw" />
-                <div className="mt-3 flex items-end justify-between gap-3 border-t border-gold/40 pt-3">
-                  <div>
-                    <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-gold">Now showing in the archive</p>
-                    <p className="font-serif text-3xl italic leading-none">{lead.title}</p>
+          {/* Film feature */}
+          {film && (
+            <div className="md:col-span-5">
+              <SectionLabel index="03" className="mb-8 text-gold">On stage and screen</SectionLabel>
+              <Link href="/theatre#screen" className="group block">
+                <div className="relative border border-gold/50 bg-pit p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:-rotate-1">
+                  <MediaFrame static item={film.trailer} sizes="(min-width: 768px) 40vw, 100vw" />
+                  <div className="mt-3 border-t border-gold/40 pt-3">
+                    <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-gold">
+                      Feature film · {film.year} · dir. {film.director}
+                    </p>
+                    <p className="mt-1 font-serif text-3xl italic leading-tight">
+                      Fatima in <span className="text-gold">{film.title}</span>
+                    </p>
+                    {film.festivals[0]?.awards?.[0] && (
+                      <p className="mt-2 font-sans text-xs text-cream/75">
+                        {film.festivals[0].awards[0]}, {film.festivals[0].name} {film.festivals[0].year}
+                      </p>
+                    )}
                   </div>
-                  <span className="font-sans text-xs uppercase tracking-[0.18em] text-cream/70">{lead.year}</span>
                 </div>
-              </div>
-            </Link>
-          </div>
+              </Link>
+            </div>
+          )}
 
-          <div className="flex min-w-0 flex-col md:col-span-7 lg:col-span-8">
+          <div className="flex min-w-0 flex-col md:col-span-7">
             <h2 id="home-thr" className="font-serif text-giant italic">
               Tonight,
               <br />
               <span className="text-gold">and other nights.</span>
             </h2>
             <p className="mt-6 max-w-lg font-sans leading-relaxed text-cream/80">
-              Productions I have been part of, onstage and off. Photographs, clips and the small notes I kept, gathered like an old programme you find in a coat pocket.
+              Acting, assistant directing and stage management, on productions that travelled to festivals in Jordan and Egypt.
             </p>
 
-            {screen[0] && (
-              <Link href="/theatre#screen" className="group mt-8 flex items-center gap-4 border border-gold/40 bg-pit/60 p-3 pr-5 transition-colors hover:bg-pit sm:max-w-xl">
-                <span className="relative block w-28 shrink-0 sm:w-36">
-                  <MediaFrame static minimal item={{ ...screen[0].trailer }} sizes="144px" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-sans text-[0.62rem] uppercase tracking-[0.22em] text-gold">On screen · {screen[0].year}</span>
-                  <span className="mt-1 block font-serif text-2xl italic leading-tight">
-                    Fatima in <span className="text-gold">{screen[0].title}</span>
-                  </span>
-                  <span className="mt-1 block font-sans text-xs text-cream/70">
-                    dir. {screen[0].director}
-                    {screen[0].festivals[0]?.awards?.[0] && ` · ${screen[0].festivals[0].awards[0]}, ${screen[0].festivals[0].name} ${screen[0].festivals[0].year ?? ""}`}
-                  </span>
-                </span>
-                <ArrowIcon className="ml-auto h-5 w-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" />
-              </Link>
-            )}
-
-            {/* film strip of productions */}
-            <div className="mt-10 bg-pit py-2.5">
-              <div className="h-3 opacity-80" style={{ backgroundImage: "radial-gradient(circle, #F1E4CB 0 3px, transparent 3.5px)", backgroundSize: "22px 12px", backgroundRepeat: "repeat-x" }} aria-hidden="true" />
-              <ul className="no-scrollbar flex gap-2 overflow-x-auto px-2 py-2">
-                {[lead, ...others].map((p) => (
-                  <li key={p.slug} className="w-[62vw] shrink-0 sm:w-[38vw] md:w-[26%]">
-                    <Link href={`/theatre/${p.slug}`} className="group block">
-                      <div className="overflow-hidden">
-                        <MediaFrame static item={{ ...p.cover, ratio: "4/3" }} sizes="25vw" />
-                      </div>
-                      <p className="mt-2 font-serif text-xl italic leading-none group-hover:text-gold">{p.title}</p>
-                      <p className="mt-1 font-sans text-[0.68rem] uppercase tracking-[0.16em] text-cream/60">
-                        {[p.role, p.year].filter(Boolean).join(" · ")}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="h-3 opacity-80" style={{ backgroundImage: "radial-gradient(circle, #F1E4CB 0 3px, transparent 3.5px)", backgroundSize: "22px 12px", backgroundRepeat: "repeat-x" }} aria-hidden="true" />
-            </div>
+            {/* Productions as ticket stubs */}
+            <ul className="mt-10 space-y-3">
+              {productions.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/theatre/${p.slug}`} className="group flex items-stretch bg-cream text-velvet transition-transform duration-300 hover:-translate-y-0.5">
+                    <span className="flex w-16 shrink-0 items-center justify-center border-r-2 border-dashed border-velvet/30 font-serif text-lg italic text-crimson sm:w-20">
+                      {p.year || "·"}
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
+                      <span className="min-w-0">
+                        <span className="block font-serif text-2xl leading-tight">{p.title}</span>
+                        {p.titleAr && (
+                          <span lang="ar" dir="rtl" className="block text-left font-arabic text-base text-velvet/60">
+                            {p.titleAr}
+                          </span>
+                        )}
+                      </span>
+                      <span className="font-sans text-[0.68rem] uppercase tracking-[0.16em] text-velvet/80">{p.role}</span>
+                    </span>
+                    <span className="flex w-12 shrink-0 items-center justify-center bg-gold/30 transition-colors group-hover:bg-gold">
+                      <ArrowIcon className="h-4 w-4" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Pill href="/theatre" tone="gold" size="lg">
@@ -250,14 +246,25 @@ export function HomeTheatrePreview() {
 /* ---------------- About preview ---------------- */
 
 export function HomeAboutPreview() {
+  const awards = productions.flatMap((p) => p.festivals ?? []).reduce((n, f) => n + (f.awards?.length ?? 0), 0);
+  const stats = [
+    { n: productions.length, label: "Productions", cls: "bg-velvet text-cream" },
+    { n: screen.length, label: screen.length === 1 ? "Feature film" : "Feature films", cls: "bg-volt text-chalk" },
+    { n: awards, label: "Festival awards for the productions", cls: "bg-sun text-ink" },
+    { n: credentials.length, label: "Certificates", cls: "bg-chalk text-ink" },
+  ];
   return (
     <section className="grain relative overflow-hidden bg-paper px-5 py-24 md:px-10 md:py-36" aria-labelledby="home-about">
       <div className="relative z-[2] mx-auto grid max-w-[1400px] items-center gap-14 md:grid-cols-12">
-        <div className="relative mx-auto w-[78%] md:col-span-5 md:w-[86%]">
-          <div className="relative -rotate-2 border-[10px] border-chalk bg-chalk shadow-[14px_16px_0_#141414]">
-            <span className="tape -top-4 left-1/2 -translate-x-1/2 rotate-2" aria-hidden="true" />
-            <MediaFrame item={about.portrait} sizes="(min-width: 768px) 40vw, 80vw" />
-          </div>
+        <div className="relative md:col-span-5">
+          <ul className="grid grid-cols-2 gap-px border-2 border-ink bg-ink shadow-[12px_14px_0_#141414]">
+            {stats.map((s) => (
+              <li key={s.label} className={`flex aspect-square flex-col justify-between p-5 md:p-6 ${s.cls}`}>
+                <span className="font-display text-[clamp(3.4rem,7vw,5.5rem)] leading-none">{String(s.n).padStart(2, "0")}</span>
+                <span className="font-sans text-xs font-medium uppercase leading-snug tracking-[0.14em]">{s.label}</span>
+              </li>
+            ))}
+          </ul>
           <Sticker className="absolute -bottom-5 -right-3 z-10 bg-sun md:-right-6" rotate={-5}>
             Both, actually
           </Sticker>
@@ -273,17 +280,6 @@ export function HomeAboutPreview() {
           <Reveal>
             <p className="mt-8 max-w-xl font-sans text-lg leading-relaxed text-ink/85">{home.aboutTeaser}</p>
           </Reveal>
-          <ul className="mt-8 flex flex-wrap gap-2">
-            {about.interests.slice(0, 6).map((it, i) => (
-              <li
-                key={it}
-                className="border border-ink px-3 py-1.5 font-sans text-xs uppercase tracking-[0.12em]"
-                style={{ transform: `rotate(${[-2, 1.5, -1, 2, -1.5, 1][i]}deg)`, background: ["#FFD34E", "#FBF8F1", "#FF8FC4", "#FBF8F1", "#F1E4CB", "#FBF8F1"][i] }}
-              >
-                {it}
-              </li>
-            ))}
-          </ul>
           <div className="mt-10">
             <Pill href="/about" tone="line-ink">More about me</Pill>
           </div>
@@ -320,6 +316,7 @@ export function HomeContact() {
             <Pill href="/contact" tone="ink" size="lg">
               Open the contact page
             </Pill>
+            {socials.length > 0 && (
             <ul className="flex flex-wrap gap-2 md:justify-end">
               {socials.map((s) => (
                 <li key={s.label}>
@@ -329,6 +326,7 @@ export function HomeContact() {
                 </li>
               ))}
             </ul>
+            )}
           </div>
         </div>
       </div>
