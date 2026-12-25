@@ -250,22 +250,45 @@ function ProductionFeature({ production: p, index }: { production: Production; i
 /* ---------------- Video ---------------- */
 
 export function TheatreVideos() {
-  if (!realMedia(theatreVideos).length) return null;
+  const films = realMedia(theatreVideos).filter((v) => v.embed || v.src);
+  if (!films.length) return null;
   return (
-    <section className="grain grain-light relative bg-velvet px-5 py-24 text-cream md:px-10 md:py-32" aria-labelledby="scenes-title">
-      <div className="relative z-[2] mx-auto max-w-[1500px]">
+    <section className="grain grain-light relative bg-pit px-5 py-24 text-cream md:px-10 md:py-32" aria-labelledby="scenes-title">
+      <div className="relative z-[2] mx-auto max-w-[1300px]">
         <div className="mb-12 grid gap-6 md:grid-cols-12">
           <div className="md:col-span-7">
-            <SectionLabel index="IV" className="mb-6 text-gold">On film</SectionLabel>
+            <SectionLabel index="IV" className="mb-6 text-gold">The film</SectionLabel>
             <h2 id="scenes-title" className="font-serif text-giant italic">
-              Watch <span className="text-gold">the work</span>
+              Watch <span className="text-gold">the film</span>
             </h2>
           </div>
           <p className="max-w-sm font-sans leading-relaxed text-cream/70 md:col-span-4 md:col-start-9 md:self-end">
-            Recordings of my work on stage.
+            Moon (Mond), Kurdwin Ayub&apos;s feature, in which I play Fatima. Press play, or open it full screen.
           </p>
         </div>
-        <MediaGallery items={theatreVideos} variant="pair" captions captionClass="font-serif text-base italic text-cream/70" />
+        <div className="space-y-12">
+          {films.map((f) => (
+            <figure key={f.embed ?? f.src}>
+              <div className="border border-gold/40 bg-black p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] md:p-3">
+                <div className="relative w-full overflow-hidden bg-black" style={{ aspectRatio: (f.ratio ?? "16/9").replace("/", " / ") }}>
+                  {f.embed ? (
+                    <iframe
+                      src={f.embed}
+                      title={f.alt}
+                      className="absolute inset-0 h-full w-full"
+                      allow="autoplay; fullscreen; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                    />
+                  ) : (
+                    <video src={f.src} poster={f.poster} controls preload="metadata" className="absolute inset-0 h-full w-full bg-black object-contain" />
+                  )}
+                </div>
+              </div>
+              {f.caption && <figcaption className="mt-4 font-serif text-lg italic text-cream/75">{f.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );

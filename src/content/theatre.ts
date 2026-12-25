@@ -271,11 +271,11 @@ export const theatreVideos: MediaItem[] = [
   {
     type: "video",
     embed: "https://drive.google.com/file/d/1ZeJOZWXiyKItbCg0KXCeKBj1zSMxNqIZ/preview",
-    alt: "Recording from Celina Antwan's theatre work",
+    alt: "Moon (Mond), feature film by Kurdwin Ayub, with Celina Antwan as Fatima",
     ratio: "16/9",
-    label: "Watch the recording",
+    label: "Moon (Mond)",
     tone: "crimson",
-    caption: "Recording",
+    caption: "Moon (Mond), 2024. Directed by Kurdwin Ayub.",
   },
 ];
 
