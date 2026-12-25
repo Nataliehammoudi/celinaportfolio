@@ -64,30 +64,20 @@ export function MediaGallery({ items, variant = "masonry", className, captions, 
   }
 
   if (variant === "scrapbook") {
-    const tilts = [-2.2, 1.6, -1, 2.4, -1.8, 1.2, -2.6, 1.9];
-    const spans = [
-      "md:col-span-5",
-      "md:col-span-4 md:mt-16",
-      "md:col-span-3 md:mt-6",
-      "md:col-span-3 md:col-start-2",
-      "md:col-span-4 md:mt-10",
-      "md:col-span-4 md:-mt-4",
-      "md:col-span-3 md:mt-12",
-      "md:col-span-5",
-    ];
+    // Taped prints in tidy columns: varied shapes, small tilts, no big gaps.
+    const tilts = [-1.6, 1.2, -0.8, 1.8, -1.2, 0.9, -1.9, 1.4];
     return (
-      <div className={cn("grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-12 md:gap-x-8 md:gap-y-14", className)}>
+      <div className={cn("columns-2 gap-4 md:columns-3 md:gap-7 lg:columns-4", className)}>
         {items.map((item, i) => (
-          <Reveal
-            key={i}
-            delay={(i % 3) * 0.08}
-            className={cn("relative", spans[i % spans.length], i % 3 === 0 && "col-span-2")}
-          >
-            <figure className="relative bg-cream p-2.5 pb-3 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.6)] md:p-3" style={{ transform: `rotate(${tilts[i % tilts.length]}deg)` }}>
-              {i % 2 === 0 && <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-3" aria-hidden="true" />}
-              <MediaFrame item={item} set={items} index={i} sizes="(min-width: 768px) 40vw, 90vw" />
+          <Reveal key={i} delay={(i % 4) * 0.06} className="mb-6 break-inside-avoid md:mb-9">
+            <figure
+              className="relative bg-cream p-2 pb-2.5 shadow-[0_14px_28px_-14px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:rotate-0 md:p-2.5"
+              style={{ transform: `rotate(${tilts[i % tilts.length]}deg)` }}
+            >
+              {i % 3 === 0 && <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-3" aria-hidden="true" />}
+              <MediaFrame item={item} set={items} index={i} minimal sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" />
               {(item.caption || item.label) && (
-                <figcaption className="mt-2 font-serif text-sm italic leading-tight text-velvet md:text-base">{item.caption ?? item.label}</figcaption>
+                <figcaption className="mt-2 font-serif text-sm italic leading-tight text-velvet">{item.caption ?? item.label}</figcaption>
               )}
             </figure>
           </Reveal>
@@ -97,23 +87,29 @@ export function MediaGallery({ items, variant = "masonry", className, captions, 
   }
 
   if (variant === "pair") {
+    // Landscape media stack on the left, portrait media stack on the right, so nothing leaves an empty hole.
+    const isPortrait = (m: MediaItem) => ["9/16", "2/3", "3/4", "4/5"].includes(m.ratio ?? (m.type === "video" ? "16/9" : "4/5"));
+    const indexed = items.map((item, i) => ({ item, i }));
+    const wide = indexed.filter(({ item }) => !isPortrait(item));
+    const tall = indexed.filter(({ item }) => isPortrait(item));
+    const cell = ({ item, i }: { item: MediaItem; i: number }) => (
+      <Reveal key={i} delay={(i % 3) * 0.06}>
+        <MediaFrame item={item} set={items} index={i} sizes="(min-width: 768px) 60vw, 100vw" />
+        {captions && item.caption && <figcaption className={cn("mt-2 font-sans text-xs", captionClass)}>{item.caption}</figcaption>}
+      </Reveal>
+    );
+    if (!wide.length || !tall.length) {
+      const one = wide.length ? wide : tall;
+      return (
+        <div className={cn("grid gap-6 md:gap-8", one === tall ? "grid-cols-2 md:grid-cols-3" : one.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-5xl", className)}>
+          {one.map(cell)}
+        </div>
+      );
+    }
     return (
-      <div className={cn("grid items-end gap-4 md:grid-cols-12 md:gap-6", className)}>
-        {items.map((item, i) => {
-          const portrait = ["9/16", "2/3", "3/4", "4/5"].includes(item.ratio ?? "");
-          return (
-            <Reveal
-              key={i}
-              delay={i * 0.06}
-              className={cn(
-                items.length === 1 ? (portrait ? "md:col-span-4 md:col-start-5" : "md:col-span-10 md:col-start-2") : portrait ? "md:col-span-4" : "md:col-span-8",
-              )}
-            >
-              <MediaFrame item={item} set={items} index={i} />
-              {captions && item.caption && <figcaption className={cn("mt-2 font-sans text-xs", captionClass)}>{item.caption}</figcaption>}
-            </Reveal>
-          );
-        })}
+      <div className={cn("grid gap-6 md:grid-cols-12 md:gap-8", className)}>
+        <div className="flex flex-col gap-6 md:col-span-8 md:gap-8">{wide.map(cell)}</div>
+        <div className="mx-auto flex w-full max-w-[260px] flex-col gap-6 md:col-span-4 md:max-w-none md:gap-8">{tall.map(cell)}</div>
       </div>
     );
   }
