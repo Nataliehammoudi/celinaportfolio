@@ -264,7 +264,7 @@ export function TheatreVideos() {
             </h2>
           </div>
           <p className="max-w-sm font-sans leading-relaxed text-cream/70 md:col-span-4 md:col-start-9 md:self-end">
-            Moon (Mond), Kurdwin Ayub&apos;s feature, in which I play Fatima. Press play to watch. On a phone, the film opens in Google Drive with full playback controls.
+            Moon (Mond), Kurdwin Ayub&apos;s feature, in which I play Fatima. Press play to watch. On a phone, turn it sideways for the full picture.
           </p>
         </div>
         <div className="space-y-12">
