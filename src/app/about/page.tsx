@@ -10,7 +10,7 @@ import { Credentials } from "@/components/theatre/TheatreExtras";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.name}: a marketer who never quite left the rehearsal room.`,
+  description: `About ${site.name}: actor, assistant director and stage manager, with training in marketing strategy and podcast production.`,
 };
 
 export default function AboutPage() {
@@ -20,7 +20,7 @@ export default function AboutPage() {
       <section className="grain relative overflow-hidden bg-paper px-5 pb-20 pt-28 md:px-10 md:pb-28 md:pt-36">
         <div className="relative z-[2] mx-auto grid max-w-[1600px] gap-14 md:grid-cols-12">
           <div className="md:col-span-7">
-            <SectionLabel className="mb-8">About · The person behind both</SectionLabel>
+            <SectionLabel className="mb-8">About</SectionLabel>
             <h1>
               <span className="block font-display text-mega uppercase">Hello.</span>
               <span className="mt-2 block font-serif text-[clamp(2.6rem,6.5vw,6.5rem)] italic leading-[0.95] text-crimson">
@@ -31,10 +31,13 @@ export default function AboutPage() {
               <p className="mt-10 max-w-xl font-sans text-xl leading-relaxed md:text-2xl">{about.intro}</p>
             </Reveal>
           </div>
-          <div className="relative md:col-span-4 md:col-start-9">
+          <div className="flex items-center md:col-span-5 md:col-start-8">
             {/* At a glance: a programme-style card built from the real credits */}
-            <div className="relative mx-auto w-[88%] rotate-[2deg] border-2 border-ink bg-chalk p-6 shadow-[14px_16px_0_#141414] md:w-full md:p-7">
+            <div className="relative mx-auto w-[calc(100%-1.25rem)] max-w-[440px] -rotate-1 md:w-full border-2 border-ink bg-chalk p-6 shadow-[14px_16px_0_#141414] md:p-8">
               <span className="tape -top-4 left-8 -rotate-6" aria-hidden="true" />
+              <Sticker className="absolute -right-3 -top-4 bg-sun md:-right-5" rotate={6}>
+                Marketing
+              </Sticker>
               <p className="border-b-2 border-ink pb-2 font-display text-2xl uppercase">At a glance</p>
               <dl className="mt-4 space-y-3 font-sans text-sm">
                 {[
@@ -44,22 +47,16 @@ export default function AboutPage() {
                   ["Trained at", "Institute of Fine Arts, 2021 to 2022"],
                   ["Marketing", "Strategy, podcast production"],
                 ].map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-ink/15 pb-3 last:border-0">
-                    <dt className="text-[0.68rem] uppercase tracking-[0.16em] text-ink/60">{k}</dt>
+                  <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-ink/15 pb-3 last:border-0 last:pb-0">
+                    <dt className="pt-1 text-[0.68rem] uppercase tracking-[0.16em] text-ink/60">{k}</dt>
                     <dd className="font-serif text-lg italic leading-snug">{v}</dd>
                   </div>
                 ))}
               </dl>
+              <Sticker className="absolute -bottom-4 -left-3 bg-curtain text-cream md:-left-5" rotate={-5}>
+                Theatre
+              </Sticker>
             </div>
-            <Sticker className="absolute -left-2 bottom-16 bg-sun md:-left-10" rotate={-8}>
-              Marketing
-            </Sticker>
-            <Sticker className="absolute -right-1 bottom-6 bg-curtain text-cream md:-right-6" rotate={6}>
-              Theatre
-            </Sticker>
-            <span className="absolute -bottom-12 left-1/2 hidden -translate-x-1/2 whitespace-nowrap font-serif text-2xl italic text-ink md:block" aria-hidden="true">
-              both, actually
-            </span>
           </div>
         </div>
       </section>
@@ -71,7 +68,7 @@ export default function AboutPage() {
           <h2 className="mt-2 font-display text-huge uppercase">The marketing side</h2>
           <p className="mt-8 max-w-lg font-sans text-lg leading-relaxed text-chalk/90">{about.background.marketing}</p>
           <Link href="/marketing" className="group mt-10 inline-flex items-center gap-2 border-b-2 border-sun pb-1 font-sans text-sm font-bold uppercase tracking-[0.14em] text-sun">
-            See the work <ArrowIcon className="transition-transform group-hover:translate-x-1" />
+            View the marketing work <ArrowIcon className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
         <div className="grain grain-light relative bg-velvet px-5 py-20 text-cream md:px-10 md:py-28">
@@ -80,7 +77,7 @@ export default function AboutPage() {
             <h2 className="mt-2 font-serif text-huge italic">The theatre side</h2>
             <p className="mt-8 max-w-lg font-sans text-lg leading-relaxed text-cream/90">{about.background.theatre}</p>
             <Link href="/theatre" className="group mt-10 inline-flex items-center gap-2 border-b border-gold pb-1 font-sans text-sm font-bold uppercase tracking-[0.14em] text-gold">
-              Open the programme <ArrowIcon className="transition-transform group-hover:translate-x-1" />
+              View the theatre work <ArrowIcon className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
@@ -91,15 +88,15 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1600px]">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-6">
-              <SectionLabel index="01" className="mb-6">The overlap</SectionLabel>
+              <SectionLabel index="01" className="mb-6">How they connect</SectionLabel>
               <h2 id="crossover-title" className="font-display text-huge uppercase">
-                What the stage taught
+                What theatre
                 <br />
-                the <span className="relative inline-block">strategist<ScribbleUnderline className="absolute -bottom-3 left-0 h-4 w-full text-volt" /></span>
+                brings to the <span className="relative inline-block">work<ScribbleUnderline className="absolute -bottom-3 left-0 h-4 w-full text-volt" /></span>
               </h2>
             </div>
             <p className="max-w-md font-sans leading-relaxed text-ink/75 md:col-span-4 md:col-start-9 md:self-end">
-              I used to think I had two careers. Now I think I have one habit, practised in two places.
+              The lessons I learned on stage are the ones I return to in every project. These are a few of them.
             </p>
           </div>
 
@@ -107,7 +104,7 @@ export default function AboutPage() {
             <div className="hidden grid-cols-12 border-b border-ink/25 py-3 font-sans text-[0.7rem] uppercase tracking-[0.2em] text-ink/60 md:grid">
               <span className="col-span-1">No.</span>
               <span className="col-span-5">On stage</span>
-              <span className="col-span-6">On the brief</span>
+              <span className="col-span-6">In my marketing work</span>
             </div>
             {about.crossover.map((row, i) => (
               <Reveal key={i} className="grid gap-3 border-b border-ink/25 py-8 md:grid-cols-12 md:items-baseline">
@@ -128,7 +125,7 @@ export default function AboutPage() {
         <div className="relative z-[2] mx-auto max-w-[1600px]">
           <SectionLabel index="02" className="mb-6">What I do</SectionLabel>
           <h2 id="roles-title" className="font-display text-huge uppercase">
-            Many hats, <span className="font-serif font-normal normal-case italic text-crimson">one head.</span>
+            Roles & <span className="font-serif font-normal normal-case italic text-crimson">skills.</span>
           </h2>
           <div className="mt-12 grid gap-10 md:grid-cols-2">
             {([
@@ -162,15 +159,15 @@ export default function AboutPage() {
           <span className="font-sans text-xs uppercase tracking-[0.2em]">For brands & teams</span>
           <span className="flex items-end justify-between gap-6">
             <span className="font-display uppercase leading-[0.96] text-[clamp(3.2rem,7vw,7rem)]">Work
-              <br />with me</span>
+              <br />together</span>
             <ArrowIcon className="h-14 w-14 shrink-0 transition-transform duration-500 group-hover:translate-x-2" />
           </span>
         </Link>
         <Link href="/contact" className="group flex min-h-[46svh] flex-col justify-between bg-curtain px-5 py-14 text-cream transition-colors duration-500 hover:bg-velvet md:px-10 md:py-20">
           <span className="font-sans text-xs uppercase tracking-[0.2em] text-gold">For directors & companies</span>
           <span className="flex items-end justify-between gap-6">
-            <span className="font-serif italic leading-[0.96] text-[clamp(3.2rem,7vw,7rem)]">Cast
-              <br />me</span>
+            <span className="font-serif italic leading-[0.96] text-[clamp(3.2rem,7vw,7rem)]">Get in
+              <br />touch</span>
             <ArrowIcon className="h-14 w-14 shrink-0 text-gold transition-transform duration-500 group-hover:translate-x-2" />
           </span>
         </Link>

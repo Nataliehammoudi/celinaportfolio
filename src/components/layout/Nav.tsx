@@ -159,7 +159,7 @@ export function Nav() {
             transition={{ duration: 0.45, ease: [0.7, 0, 0.2, 1] }}
           >
             <div className="flex items-center justify-between px-4 pt-4">
-              <span className="font-serif text-lg italic text-chalk/70">Where to?</span>
+              <span className="font-serif text-lg italic text-chalk/70">Pages</span>
               <button
                 onClick={() => setMenuOpen(false)}
                 autoFocus

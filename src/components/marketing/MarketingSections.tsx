@@ -21,27 +21,27 @@ export function MarketingHero() {
     <section className="relative overflow-hidden bg-chalk pt-28 md:pt-32">
       <div className="mx-auto grid max-w-[1600px] gap-12 px-5 pb-16 md:grid-cols-12 md:px-10 md:pb-24">
         <div className="relative z-[2] md:col-span-7">
-          <SectionLabel className="mb-8">Marketing · Strategy · Campaigns · Content</SectionLabel>
+          <SectionLabel className="mb-8">Marketing · Strategy · Content · Podcasts</SectionLabel>
           <h1 className="font-display uppercase leading-[0.96] text-[clamp(4rem,10vw,10.5rem)]">
-            Make them
+            Made for
             <br />
-            look{" "}
+            the{" "}
             <span className="relative inline-block">
-              <span className="relative z-[1]">twice.</span>
+              <span className="relative z-[1]">audience.</span>
               <span className="absolute inset-x-[-0.05em] bottom-[0.06em] top-[0.42em] -z-0 -rotate-1 bg-sun" aria-hidden="true" />
             </span>
           </h1>
           <div className="mt-10 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
             <p className="max-w-md font-sans text-lg leading-relaxed text-ink/85">
-              I build marketing that earns a second look: clear strategy, ideas with a spine, and content made for the place it will actually be seen.
+              I help ideas reach the people they are meant for, through thoughtful strategy, clear messaging and content made with care for where it will be seen.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Pill href="#services" tone="ink" arrow="down" size="lg">
-              See what I do
+              Areas of work
             </Pill>
             <Pill href="/contact" tone="line-ink" size="lg">
-              Start a project
+              Get in touch
             </Pill>
           </div>
         </div>
@@ -67,9 +67,9 @@ export function MarketingHero() {
               <Sparkle className="h-3 w-3" /> Certified
             </Sticker>
             <span className="absolute -bottom-6 left-[2%] hidden rotate-[-4deg] font-serif text-3xl italic leading-tight text-ink md:block" aria-hidden="true">
-              strategy first,
+              listen first,
               <br />
-              then the story
+              then speak
             </span>
           </div>
         </div>
@@ -113,7 +113,7 @@ export function MarketingProjects() {
             </h2>
           </div>
           <p className="max-w-xs font-sans text-sm leading-relaxed text-ink/70">
-            Each project opens into a full case study: the problem, the thinking, the making, and the media.
+            Each project opens into a full case study: the challenge, the thinking, the process and the result.
           </p>
         </div>
 
@@ -293,13 +293,13 @@ export function MarketingProcess() {
           <div className="md:col-span-5">
             <SectionLabel index="02" className="mb-6">How I work</SectionLabel>
             <h2 id="process-title" className="font-display text-huge uppercase">
-              From the brief
+              From first idea
               <br />
-              to the <span className="font-serif font-normal normal-case italic text-volt">big night.</span>
+              to <span className="font-serif font-normal normal-case italic text-volt">final result.</span>
             </h2>
           </div>
           <p className="max-w-md font-sans leading-relaxed text-ink/75 md:col-span-5 md:col-start-8 md:self-end">
-            Five stages, climbing. Each one earns the right to the next, and none of them is skipped because a deadline is close.
+            Five stages, each built on the one before. It is a calm, collaborative process that keeps everyone clear on where the work is going.
           </p>
         </div>
 
@@ -339,15 +339,15 @@ export function MarketingCTA() {
   return (
     <section className="grain grain-light relative overflow-hidden bg-volt px-5 py-28 text-chalk md:px-10 md:py-40" aria-labelledby="mkt-cta">
       <div className="relative z-[2] mx-auto max-w-[1600px]">
-        <p className="font-serif text-2xl italic text-sun md:text-3xl">Your turn.</p>
+        <p className="font-serif text-2xl italic text-sun md:text-3xl">Working together</p>
         <h2 id="mkt-cta" className="mt-2 font-display uppercase leading-[0.96] text-[clamp(3.6rem,11vw,12rem)]">
-          Got something
+          Have something
           <br />
-          <span className="text-sun">worth saying?</span>
+          <span className="text-sun">to share?</span>
         </h2>
         <div className="mt-12 grid gap-10 md:grid-cols-12">
           <p className="max-w-md font-sans text-lg leading-relaxed text-chalk/80 md:col-span-6">
-            Tell me what you are launching, who needs to hear it, and when. I will come back with honest questions and, usually, a first idea.
+            Tell me about your project, who it is for and your timeline. I will reply with thoughtful questions and some first ideas on how we could approach it together.
           </p>
           <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end md:self-end">
             <Pill href={`mailto:${site.email}?subject=${encodeURIComponent("New project")}`} tone="sun" size="lg">

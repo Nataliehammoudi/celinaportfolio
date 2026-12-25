@@ -17,12 +17,12 @@ export default function ContactPage() {
         <div className="relative lg:col-span-6">
           <SectionLabel className="mb-8">Contact · {site.availability}</SectionLabel>
           <h1 className="font-display uppercase leading-[0.96] text-[clamp(4rem,10vw,10rem)]">
-            Say the
+            Get in
             <br />
-            <span className="relative inline-block bg-sun px-2">word.</span>
+            <span className="relative inline-block bg-sun px-2">touch.</span>
           </h1>
           <p className="mt-4 font-serif text-[clamp(1.8rem,3.4vw,3rem)] italic leading-tight text-crimson">
-            or the line, or the brief.
+            I would be glad to hear from you.
           </p>
           <p className="mt-8 max-w-md font-sans text-lg leading-relaxed text-ink/85">{contact.intro}</p>
 

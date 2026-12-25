@@ -40,14 +40,14 @@ export function ClosingCurtain() {
           Curtain.
         </h2>
         <p className="mx-auto mt-6 max-w-sm font-sans leading-relaxed text-cream/80">
-          Thank you for coming. If you are casting, collaborating or just want to talk about a show, the stage door is open.
+          Thank you for taking the time to look through my work. If you are casting, building a production or would like to collaborate, I would love to hear from you.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Pill href="/contact" tone="gold" size="lg">
-            Stage door
+            Get in touch
           </Pill>
           <Pill href="/" tone="line-cream" arrow="left" size="lg">
-            Back to the foyer
+            Back to home
           </Pill>
         </div>
         <Link href="/marketing" className="mt-6 inline-block font-serif text-lg italic text-cream/60 underline-offset-4 hover:text-gold hover:underline">

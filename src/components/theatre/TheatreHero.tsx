@@ -72,11 +72,11 @@ export function TheatreHero() {
           <span className="text-gold">please.</span>
         </h1>
         <p className="mx-auto mt-8 max-w-lg font-sans text-base leading-relaxed text-cream/85 md:text-lg">
-          A personal archive of roles, rehearsal rooms and the nights the lights went down. Not a box office. Just the programme, kept.
+          A record of the productions I have been part of, as an actor, assistant director and stage manager, and my first role on film.
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Pill href="#programme" tone="gold" arrow="down" size="lg">
-            Read the programme
+            View the productions
           </Pill>
           <Pill href="/contact" tone="line-cream" size="lg">
             Get in touch

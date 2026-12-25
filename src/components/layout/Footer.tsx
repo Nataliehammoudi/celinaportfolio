@@ -12,12 +12,12 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={cn("grain relative overflow-hidden", theatre ? "bg-pit text-cream" : "bg-ink text-chalk")}>
+    <footer className={cn("grain relative overflow-hidden pb-[env(safe-area-inset-bottom)]", theatre ? "bg-pit text-cream" : "bg-ink text-chalk")}>
       <div className="relative z-[2] mx-auto max-w-[1600px] px-5 pb-8 pt-16 md:px-10 md:pt-24">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
             <p className={cn("font-serif text-2xl italic md:text-3xl", theatre ? "text-gold" : "text-sun")}>
-              Thanks for staying to the end.
+              Thank you for visiting.
             </p>
             <a
               href={`mailto:${site.email}`}
@@ -70,7 +70,7 @@ export function Footer() {
           aria-hidden="true"
           className={cn(
             "mt-16 select-none whitespace-nowrap leading-[0.8] md:mt-24",
-            theatre ? "font-serif text-[19vw] italic text-curtain/70" : "font-display text-[17vw] uppercase text-chalk/10",
+            theatre ? "font-serif text-[19vw] italic text-curtain/70" : "font-display text-[14vw] uppercase text-chalk/10 md:text-[13vw]",
           )}
         >
           {theatre ? "Fin." : site.name}

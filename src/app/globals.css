@@ -11,6 +11,8 @@ html {
   -webkit-text-size-adjust: 100%;
   /* Matches the footer so no light strip shows when the page bounces at the bottom */
   background: #141414;
+  /* No rubber-band bounce past the top or bottom of the page */
+  overscroll-behavior: none;
 }
 
 /* Grid children may shrink, so long content (film strips, rows) never pushes the page wider */
@@ -32,7 +34,9 @@ html {
 }
 
 body {
-  @apply bg-paper font-sans text-ink antialiased;
+  /* Dark body so Safari's toolbar area and any page edge match the footer */
+  @apply bg-ink font-sans text-ink antialiased;
+  overscroll-behavior: none;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
 }

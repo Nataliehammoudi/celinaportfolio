@@ -18,7 +18,7 @@ export const services: Service[] = [
     title: "Strategy",
     short: "Marketing & social strategy",
     description:
-      "Working out who you are talking to, what they already believe, and the shortest honest path to changing their mind.",
+      "Understanding who you want to reach and what matters to them, then building a clear, realistic plan to connect with them.",
     deliverables: ["Marketing plans", "Social strategy", "Channel planning", "Positioning"],
   },
   {
@@ -26,7 +26,7 @@ export const services: Service[] = [
     title: "Campaigns",
     short: "Campaign development",
     description:
-      "One clear idea, built to stretch from a billboard to a fifteen second reel without losing its shape.",
+      "Developing one clear idea and carrying it consistently across every channel it appears on.",
     deliverables: ["Campaign concepts", "Integrated rollouts", "Launch plans"],
   },
   {
@@ -34,7 +34,7 @@ export const services: Service[] = [
     title: "Direction",
     short: "Creative direction",
     description:
-      "Keeping photographers, designers and editors pointed at the same thing, and knowing when to let them surprise me.",
+      "Guiding the look and feel of a project so that every image, video and design works toward the same story.",
     deliverables: ["Art direction", "Shoot direction", "Moodboards", "Briefs"],
   },
   {
@@ -42,7 +42,7 @@ export const services: Service[] = [
     title: "Podcasts",
     short: "Podcast production",
     description:
-      "Shaping a show from idea to episode: the format, the questions, the recording and the edit. Trained in podcast production with Firas Besharah.",
+      "Shaping a show from the first idea to the finished episode: the format, the conversation, the recording and the edit. Trained in podcast production with Firas Besharah.",
     deliverables: ["Show formats", "Episode planning", "Recording", "Editing"],
   },
   {
@@ -50,7 +50,7 @@ export const services: Service[] = [
     title: "Content",
     short: "Content creation",
     description:
-      "Short form, long form, photo and video. Made for the feed it lives on, not adapted to it as an afterthought.",
+      "Photo and video content, short and long form, made with the platform and its audience in mind from the start.",
     deliverables: ["Reels & TikToks", "Photography", "Video series", "Editorial"],
   },
   {
@@ -58,7 +58,7 @@ export const services: Service[] = [
     title: "Words",
     short: "Copywriting",
     description:
-      "Headlines, scripts, captions and the small lines nobody notices until they are wrong.",
+      "Headlines, scripts and captions, written with care for tone, clarity and the voice of the brand.",
     deliverables: ["Headlines", "Scripts", "Captions", "Web copy"],
   },
   {
@@ -66,7 +66,7 @@ export const services: Service[] = [
     title: "Research",
     short: "Audience research",
     description:
-      "Listening before talking. Interviews, social listening and plain observation turned into something a team can act on.",
+      "Listening first: conversations, social listening and observation, turned into insight a team can act on.",
     deliverables: ["Audience insight", "Social listening", "Personas"],
   },
 ];
@@ -75,31 +75,31 @@ export const process: ProcessStep[] = [
   {
     number: "01",
     title: "Understand",
-    note: "ask the annoying questions",
-    description: "The brief, the audience, the business, and the thing nobody has said out loud yet.",
+    note: "listening first",
+    description: "Learning about the brief, the audience and the goals behind the project.",
   },
   {
     number: "02",
     title: "Strategize",
-    note: "pick one fight",
-    description: "Find the insight worth building on and decide what we will not do.",
+    note: "finding the focus",
+    description: "Choosing the insight worth building on, and agreeing on what matters most.",
   },
   {
     number: "03",
     title: "Create",
-    note: "make it, then make it better",
-    description: "Concepts, copy, visuals and content, built together so they speak the same language.",
+    note: "bringing it to life",
+    description: "Developing concepts, copy, visuals and content that work together as one.",
   },
   {
     number: "04",
     title: "Refine",
-    note: "test it on strangers",
-    description: "Rehearse it. Show it to real people, cut what is not earning its place, sharpen the rest.",
+    note: "rehearsing it",
+    description: "Reviewing the work with fresh eyes and real feedback, and refining it until it is clear.",
   },
   {
     number: "05",
     title: "Deliver",
-    note: "opening night",
-    description: "Launch, watch closely, report honestly, and keep what we learned for next time.",
+    note: "sharing it",
+    description: "Launching with care, following the results closely, and carrying the lessons forward.",
   },
 ];

@@ -20,8 +20,8 @@ export function TheatreIntro() {
         {/* Dramatis personae: the parts she has played and the jobs she has done */}
         <div className="relative md:col-span-4">
           <div className="rotate-[-1.5deg] border border-gold/50 bg-velvet p-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.9)] md:p-7">
-            <p className="text-center font-sans text-[0.62rem] uppercase tracking-[0.32em] text-gold">Dramatis personae</p>
-            <p className="mt-1 text-center font-serif text-3xl italic">Parts played</p>
+            <p className="text-center font-sans text-[0.62rem] uppercase tracking-[0.32em] text-gold">Roles</p>
+            <p className="mt-1 text-center font-serif text-3xl italic">On stage and screen</p>
             <ul className="mt-5 space-y-3 border-t border-gold/30 pt-4 font-sans text-sm">
               {[
                 ["Fatima", "Moon (Mond), film"],
@@ -45,20 +45,20 @@ export function TheatreIntro() {
         <Reveal className="md:col-span-7 md:col-start-6">
           <div className="relative bg-cream p-7 text-velvet shadow-[0_40px_60px_-30px_rgba(0,0,0,0.9)] md:p-12">
             <div className="absolute inset-2 border border-velvet/25" aria-hidden="true" />
-            <p className="relative font-sans text-[0.7rem] font-bold uppercase tracking-[0.3em] text-crimson">A note in the programme</p>
+            <p className="relative font-sans text-[0.7rem] font-bold uppercase tracking-[0.3em] text-crimson">An introduction</p>
             <h2 id="note-title" className="relative mt-3 font-serif text-5xl italic leading-none md:text-6xl">
-              Every side of the stage.
+              Every part of the stage.
             </h2>
             {/* EDIT YOUR THEATRE INTRODUCTION HERE */}
             <div className="relative mt-6 space-y-4 font-serif text-xl leading-snug md:text-[1.4rem]">
               <p className="first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-serif first-letter:text-7xl first-letter:not-italic first-letter:leading-[0.8] first-letter:text-crimson">
-                I trained in theatre at the Institute of Fine Arts, and I have worked from every side of the stage since: playing Kristin in Miss Julie and Martha in The Misunderstanding, assisting the director on Me, Torment and Your Love, and running Autumn of Women as stage manager.
+                I trained at the Institute of Fine Arts, and since then I have worked in many parts of a production: playing Kristin in Miss Julie and Martha in The Misunderstanding, assisting the director on Me, Torment and Your Love, and serving as stage manager on Autumn of Women.
               </p>
               <p>
-                Those productions travelled from the University of Jordan to festivals in Amman and Cairo, and in 2024 I played Fatima in Kurdwin Ayub's film Moon. This page keeps it all in one programme.
+                Several of these productions went on from the University of Jordan to festivals in Jordan and Egypt. In 2024 I played Fatima in Kurdwin Ayub's film Moon, my first feature. Each experience has taught me something about the craft and about the people I share it with.
               </p>
             </div>
-            <p className="relative mt-8 font-serif text-2xl italic text-crimson">{site.firstName}, from the wings</p>
+            <p className="relative mt-8 font-serif text-2xl italic text-crimson">{site.firstName}</p>
           </div>
         </Reveal>
       </div>
@@ -74,7 +74,7 @@ export function TheatreProgramme() {
       <div className="mx-auto max-w-[1400px]">
         <div className="border-y-4 border-double border-gold/70 py-6 text-center">
           <p className="font-sans text-[0.7rem] uppercase tracking-[0.35em] text-gold">The programme</p>
-          <h2 id="programme-title" className="mt-2 font-serif text-huge italic">In order of appearance</h2>
+          <h2 id="programme-title" className="mt-2 font-serif text-huge italic">Productions & roles</h2>
         </div>
 
         <ol className="mt-4">
@@ -124,7 +124,7 @@ export function TheatreProgramme() {
             );
           })}
         </ol>
-        <p className="mt-6 text-center font-serif text-lg italic text-cream/60">Running time: still going. No interval.</p>
+        <p className="mt-6 text-center font-serif text-lg italic text-cream/60">2021 to today</p>
       </div>
     </section>
   );
@@ -144,7 +144,7 @@ export function TheatreArchive() {
             </h2>
           </div>
           <p className="max-w-sm font-sans leading-relaxed text-cream/70">
-            Open any production for the full programme: the role, the credits, and the festivals and awards it collected.
+            Open any production to see my role, the full credits, and the festivals and awards it received.
           </p>
         </div>
 
@@ -262,7 +262,7 @@ export function TheatreVideos() {
             </h2>
           </div>
           <p className="max-w-sm font-sans leading-relaxed text-cream/70 md:col-span-4 md:col-start-9 md:self-end">
-            Recorded work. Nothing plays until you press play.
+            Recordings of my work on stage.
           </p>
         </div>
         <MediaGallery items={theatreVideos} variant="pair" captions captionClass="font-serif text-base italic text-cream/70" />
@@ -282,7 +282,7 @@ export function TheatreGallery() {
         <div className="mb-16 text-center">
           <SectionLabel index="V" className="mb-4 justify-center text-gold">The scrapbook</SectionLabel>
           <h2 id="moments-title" className="font-serif text-giant italic">Moments</h2>
-          <p className="mx-auto mt-4 max-w-md font-sans text-cream/75">Pinned, taped and slightly crooked. Click anything to see it properly.</p>
+          <p className="mx-auto mt-4 max-w-md font-sans text-cream/75">Photographs from productions and rehearsals. Select any image to view it in full.</p>
         </div>
         <MediaGallery items={theatreGallery} variant="scrapbook" />
       </div>

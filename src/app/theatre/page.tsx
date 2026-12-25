@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Theatre",
   description: "Theatre and screen work of Celina Antwan: Fatima in Kurdwin Ayub's Moon (Mond), Miss Julie, Me, Torment and Your Love, and more.",
-  openGraph: { title: "Theatre", description: "Roles, productions, rehearsal rooms, scenes and monologues." },
+  openGraph: { title: "Theatre", description: "Productions, roles, film work and training." },
   other: { "theme-color": "#170A0B" },
 };
 

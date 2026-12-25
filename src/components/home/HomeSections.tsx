@@ -34,20 +34,20 @@ export function HomeIntro() {
     <section className="grain relative bg-paper px-5 py-24 md:px-10 md:py-36">
       <div className="relative z-[2] mx-auto grid max-w-[1600px] gap-10 md:grid-cols-12">
         <div className="md:col-span-3">
-          <SectionLabel index="01">The short version</SectionLabel>
+          <SectionLabel index="01">Introduction</SectionLabel>
         </div>
         <div className="md:col-span-9">
           {/* EDIT YOUR HOMEPAGE INTRO HERE. The styled words are just spans; keep or remove them. */}
           <Reveal>
             <p className="text-balance font-sans text-[clamp(1.7rem,3.6vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.02em]">
-              I write <span className="marker">briefs</span> and I learn{" "}
-              <span className="font-serif font-normal italic text-crimson">lines.</span>{" "}
+              I'm Celina. I work in <span className="font-serif font-normal italic text-crimson">theatre</span> and in{" "}
+              <span className="marker">marketing,</span>{" "}
               <span className="relative top-[0.1em] mx-1 inline-block h-[0.95em] w-[0.75em] -rotate-6 overflow-hidden rounded-full border-2 border-ink bg-volt align-baseline" aria-hidden="true">
                 <span className="halftone-light absolute inset-0" />
               </span>{" "}
-              It took me a while to notice they are the same job. Both start with a room full of people who did not ask to be moved, and both end{" "}
+              and the two have more in common than people expect. Both begin with listening, and both depend on whether people{" "}
               <span className="relative inline-block whitespace-nowrap">
-                when they are.
+                feel something real.
                 <ScribbleUnderline className="absolute -bottom-2 left-0 h-3 w-full text-curtain" />
               </span>
             </p>
@@ -55,9 +55,9 @@ export function HomeIntro() {
 
           <div className="mt-16 grid gap-px border-2 border-ink bg-ink sm:grid-cols-3">
             {[
-              { k: "Act I", t: "Marketing", d: "Strategy, campaigns, content and copy for brands that want to be noticed for the right reasons.", href: "/marketing", cls: "bg-chalk hover:bg-sun" },
-              { k: "Act II", t: "Theatre", d: "Acting, assistant directing, stage management and film, kept here like a programme archive.", href: "/theatre", cls: "bg-chalk hover:bg-[#f0d9b8]" },
-              { k: "Interval", t: "The person", d: "Who is behind both, and why the two keep borrowing from each other.", href: "/about", cls: "bg-chalk hover:bg-blush" },
+              { k: "Act I", t: "Marketing", d: "Strategy, content, podcast production and copy, built on a real understanding of the audience.", href: "/marketing", cls: "bg-chalk hover:bg-sun" },
+              { k: "Act II", t: "Theatre", d: "Roles on stage and screen, assistant directing and stage management, with the festivals each production reached.", href: "/theatre", cls: "bg-chalk hover:bg-[#f0d9b8]" },
+              { k: "Interval", t: "The person", d: "My background, my training, and how each discipline shapes the other.", href: "/about", cls: "bg-chalk hover:bg-blush" },
             ].map((c) => (
               <Link key={c.t} href={c.href} className={`group flex flex-col p-6 transition-colors duration-300 md:p-8 ${c.cls}`}>
                 <span className="font-serif text-lg italic leading-none">{c.k}</span>
@@ -86,17 +86,17 @@ export function HomeMarketingPreview() {
           <div>
             <SectionLabel index="02" className="mb-6">The marketing side</SectionLabel>
             <h2 id="home-mkt" className="font-display text-giant uppercase">
-              The brief
+              Strategy
               <br />
               <span className="relative inline-block">
-                desk
+                & story
                 <ScribbleCircle className="absolute -inset-x-6 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+3rem)] text-volt" />
               </span>
             </h2>
           </div>
           <div className="max-w-sm">
             <p className="font-sans text-base leading-relaxed text-ink/80">
-              Strategy, content, podcasts and copy, built on the same question a performer asks before every show: who is in the room, and what do they need to feel?
+              I approach marketing the way I approach a role: by understanding who I am speaking to and what matters to them, before deciding what to say.
             </p>
             <div className="mt-6">
               <Pill href="/marketing" tone="ink">Explore marketing</Pill>
@@ -195,12 +195,12 @@ export function HomeTheatrePreview() {
 
           <div className="flex min-w-0 flex-col md:col-span-7">
             <h2 id="home-thr" className="font-serif text-giant italic">
-              Tonight,
+              On stage,
               <br />
-              <span className="text-gold">and other nights.</span>
+              <span className="text-gold">and behind it.</span>
             </h2>
             <p className="mt-6 max-w-lg font-sans leading-relaxed text-cream/80">
-              Acting, assistant directing and stage management, on productions that travelled to festivals in Jordan and Egypt.
+              Five productions as an actor, assistant director and stage manager, several of them recognised at festivals in Jordan and Egypt, and a lead role in a feature film.
             </p>
 
             {/* Productions as ticket stubs */}
@@ -232,9 +232,9 @@ export function HomeTheatrePreview() {
 
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Pill href="/theatre" tone="gold" size="lg">
-                Step into the theatre
+                View the theatre work
               </Pill>
-              <span className="font-serif text-lg italic text-cream/70">house lights are already dimming</span>
+              <span className="font-serif text-lg italic text-cream/70">2021 to today</span>
             </div>
           </div>
         </div>
@@ -266,16 +266,16 @@ export function HomeAboutPreview() {
             ))}
           </ul>
           <Sticker className="absolute -bottom-5 -right-3 z-10 bg-sun md:-right-6" rotate={-5}>
-            Both, actually
+            Since 2021
           </Sticker>
         </div>
 
         <div className="md:col-span-7 md:pl-8">
           <SectionLabel index="04" className="mb-6">The person</SectionLabel>
           <h2 id="home-about" className="font-display text-huge uppercase">
-            Half strategist.
+            Two disciplines.
             <br />
-            <span className="font-serif font-normal normal-case italic text-crimson">half stage animal.</span>
+            <span className="font-serif font-normal normal-case italic text-crimson">one way of working.</span>
           </h2>
           <Reveal>
             <p className="mt-8 max-w-xl font-sans text-lg leading-relaxed text-ink/85">{home.aboutTeaser}</p>
@@ -295,12 +295,12 @@ export function HomeContact() {
   return (
     <section className="relative overflow-hidden bg-sun px-5 py-24 md:px-10 md:py-32" aria-labelledby="home-contact">
       <div className="mx-auto max-w-[1600px]">
-        <SectionLabel index="05" className="mb-8">Curtain call</SectionLabel>
+        <SectionLabel index="05" className="mb-8">Contact</SectionLabel>
         <h2 id="home-contact" className="font-display text-mega uppercase">
-          Got a brief?
+          Let's talk.
         </h2>
         <p className="mt-2 font-serif text-[clamp(2.4rem,7vw,6.5rem)] italic leading-none text-crimson">
-          Or a script?
+          About a role, a project or an idea.
         </p>
         <div className="mt-12 grid gap-10 border-t-2 border-ink pt-8 md:grid-cols-12">
           <div className="md:col-span-6">

@@ -178,7 +178,7 @@ export default async function ProductionPage({ params }: { params: Promise<Param
           <figure className="mx-auto max-w-3xl text-center">
             <span className="font-serif text-7xl leading-none text-gold" aria-hidden="true">“</span>
             <blockquote className="-mt-6 font-serif text-[clamp(1.6rem,3vw,2.4rem)] italic leading-snug">{p.notes}</blockquote>
-            <figcaption className="mt-4 font-sans text-xs uppercase tracking-[0.25em] text-gold">Notes, kept after closing night</figcaption>
+            <figcaption className="mt-4 font-sans text-xs uppercase tracking-[0.25em] text-gold">Notes</figcaption>
           </figure>
         </section>
       )}

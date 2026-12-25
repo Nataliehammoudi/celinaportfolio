@@ -19,11 +19,11 @@ export function ServicesIndex() {
           <div className="md:col-span-6">
             <SectionLabel index="01" className="mb-6 text-sun">What I do</SectionLabel>
             <h2 id="services-title" className="font-display text-huge uppercase">
-              Seven ways in.
+              Areas of work
             </h2>
           </div>
           <p className="max-w-md font-sans leading-relaxed text-chalk/70 md:col-span-5 md:col-start-8 md:self-end">
-            Most projects use three or four of these. Some need all seven. Pick the ones you need or let me tell you which ones I think you need.
+            Every project is different. These are the areas I work across, and most projects draw on a few of them together.
           </p>
         </div>
 

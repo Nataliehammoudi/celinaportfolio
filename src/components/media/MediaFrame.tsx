@@ -59,7 +59,7 @@ export function MediaFrame({
         )}
       >
         {thumb ? (
-          <Image src={thumb} alt={item.alt} fill sizes={sizes} priority={priority} className={item.fit === "contain" ? "object-contain p-2" : "object-cover"} />
+          <Image src={thumb} alt={item.alt} fill sizes={sizes} priority={priority} quality={90} className={item.fit === "contain" ? "object-contain p-2" : "object-cover"} />
         ) : isVideo && hasSrc ? (
           <video
             src={`${item.src}#t=0.1`}
