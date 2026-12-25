@@ -43,6 +43,14 @@ export interface MediaItem {
   tone?: Tone;
   /** Optional video length shown on the thumbnail, for example "0:42" */
   duration?: string;
+  /**
+   * For videos hosted elsewhere: an embeddable player URL that plays in the lightbox.
+   * Google Drive: https://drive.google.com/file/d/FILE_ID/preview (the file must be shared as "Anyone with the link")
+   * YouTube: https://www.youtube.com/embed/VIDEO_ID   Vimeo: https://player.vimeo.com/video/VIDEO_ID
+   */
+  embed?: string;
+  /** "contain" shows the whole image without cropping (good for certificates and posters). Default "cover". */
+  fit?: "cover" | "contain";
 }
 
 export interface NavItem {
@@ -126,15 +134,29 @@ export interface Credit {
   name: string;
 }
 
+/** A festival a production played at, with any awards it won there */
+export interface Festival {
+  name: string;
+  /** Optional Arabic name */
+  nameAr?: string;
+  year?: string;
+  place?: string;
+  awards?: string[];
+}
+
 export interface Production {
   slug: string;
   title: string;
+  /** Original Arabic title, shown under the English one */
+  titleAr?: string;
   /** Your role, for example "Hedda" or "Assistant Director" */
   role: string;
-  company: string;
+  company?: string;
+  /** Leave empty ("") if you do not want a year shown */
   year: string;
   director: string;
   venue?: string;
+  festivals?: Festival[];
   /** Playwright or source text */
   writer?: string;
   genre: string;
@@ -161,10 +183,47 @@ export interface Production {
 export interface ExperienceEntry {
   year: string;
   production: string;
+  productionAr?: string;
   role: string;
-  company: string;
+  company?: string;
   director: string;
+  /** "stage" (default) or "screen" */
+  medium?: "stage" | "screen";
+  /** A link instead of a production page, for example "#screen" */
+  href?: string;
   /** If this matches a production slug, the row links to that page */
   slug?: string;
   description?: string;
+}
+
+/* ---------------- Screen ---------------- */
+
+export interface ScreenCredit {
+  title: string;
+  originalTitle?: string;
+  year: string;
+  role: string;
+  /** Main or supporting */
+  billing?: string;
+  director: string;
+  production?: string;
+  logline: string;
+  trailer: MediaItem;
+  festivals: Festival[];
+  /** Optional link to the film's official page */
+  link?: { label: string; href: string };
+}
+
+/* ---------------- Training & certificates ---------------- */
+
+export interface Credential {
+  /** Shown in the left column, for example "2021 to 2022" or "Jan 2025" */
+  date: string;
+  title: string;
+  titleAr?: string;
+  issuer: string;
+  detail?: string;
+  /** Which page lists it. About lists everything. */
+  area: "theatre" | "screen" | "marketing";
+  certificate?: MediaItem;
 }

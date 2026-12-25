@@ -9,6 +9,7 @@ import { Pill, ArrowIcon } from "@/components/ui/Pill";
 import { Reveal } from "@/components/ui/Reveal";
 import { Valance } from "@/components/theatre/Curtain";
 import { cn } from "@/lib/cn";
+import { FestivalList } from "@/components/theatre/TheatreExtras";
 
 type Params = { slug: string };
 
@@ -70,8 +71,13 @@ export default async function ProductionPage({ params }: { params: Promise<Param
                 Placeholder production. Edit it in <code className="font-bold">src/content/theatre.ts</code>.
               </p>
             )}
-            <p className="mt-8 font-sans text-[0.72rem] uppercase tracking-[0.35em] text-gold">{p.company} presents</p>
-            <h1 className="mt-3 font-serif italic leading-[0.96] text-[clamp(3.8rem,9vw,8.5rem)]">{p.title}</h1>
+            <p className="mt-8 font-sans text-[0.72rem] uppercase tracking-[0.35em] text-gold">{p.company ? `${p.company} presents` : p.genre}</p>
+            <h1 className="mt-3 font-serif italic leading-[0.96] text-[clamp(3.2rem,8vw,7.5rem)]">{p.title}</h1>
+            {p.titleAr && (
+              <p lang="ar" dir="rtl" className="mt-2 text-left font-arabic text-3xl text-gold">
+                {p.titleAr}
+              </p>
+            )}
             <p className="mt-4 font-serif text-2xl leading-snug text-cream/85">{p.logline}</p>
 
             <dl className="mt-10 space-y-3 border-t border-gold/40 pt-6">
@@ -124,6 +130,18 @@ export default async function ProductionPage({ params }: { params: Promise<Param
               </div>
             </div>
           </Reveal>
+        </section>
+      )}
+
+      {p.festivals && p.festivals.length > 0 && (
+        <section className="px-5 pb-20 md:px-10 md:pb-28">
+          <div className="mx-auto max-w-[1400px]">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+              <h2 className="font-serif text-5xl italic leading-none md:text-7xl">Festivals &amp; awards</h2>
+              <span className="font-sans text-[0.72rem] uppercase tracking-[0.25em] text-gold">Where it played</span>
+            </div>
+            <FestivalList festivals={p.festivals} />
+          </div>
         </section>
       )}
 

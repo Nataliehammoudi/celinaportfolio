@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { home, site, socials, about } from "@/content/site";
 import { projects, reels } from "@/content/marketing";
-import { productions } from "@/content/theatre";
+import { productions, screen } from "@/content/theatre";
 import { MediaFrame } from "../media/MediaFrame";
 import { Pill, ArrowIcon } from "../ui/Pill";
 import { Reveal, WipeReveal } from "../ui/Reveal";
@@ -194,6 +194,25 @@ export function HomeTheatrePreview() {
               Productions I have been part of, onstage and off. Photographs, clips and the small notes I kept, gathered like an old programme you find in a coat pocket.
             </p>
 
+            {screen[0] && (
+              <Link href="/theatre#screen" className="group mt-8 flex items-center gap-4 border border-gold/40 bg-pit/60 p-3 pr-5 transition-colors hover:bg-pit sm:max-w-xl">
+                <span className="relative block w-28 shrink-0 sm:w-36">
+                  <MediaFrame static minimal item={{ ...screen[0].trailer }} sizes="144px" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-sans text-[0.62rem] uppercase tracking-[0.22em] text-gold">On screen · {screen[0].year}</span>
+                  <span className="mt-1 block font-serif text-2xl italic leading-tight">
+                    Fatima in <span className="text-gold">{screen[0].title}</span>
+                  </span>
+                  <span className="mt-1 block font-sans text-xs text-cream/70">
+                    dir. {screen[0].director}
+                    {screen[0].festivals[0]?.awards?.[0] && ` · ${screen[0].festivals[0].awards[0]}, ${screen[0].festivals[0].name} ${screen[0].festivals[0].year ?? ""}`}
+                  </span>
+                </span>
+                <ArrowIcon className="ml-auto h-5 w-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" />
+              </Link>
+            )}
+
             {/* film strip of productions */}
             <div className="mt-10 bg-pit py-2.5">
               <div className="h-3 opacity-80" style={{ backgroundImage: "radial-gradient(circle, #F1E4CB 0 3px, transparent 3.5px)", backgroundSize: "22px 12px", backgroundRepeat: "repeat-x" }} aria-hidden="true" />
@@ -206,7 +225,7 @@ export function HomeTheatrePreview() {
                       </div>
                       <p className="mt-2 font-serif text-xl italic leading-none group-hover:text-gold">{p.title}</p>
                       <p className="mt-1 font-sans text-[0.68rem] uppercase tracking-[0.16em] text-cream/60">
-                        {p.role} · {p.year}
+                        {[p.role, p.year].filter(Boolean).join(" · ")}
                       </p>
                     </Link>
                   </li>

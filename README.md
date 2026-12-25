@@ -153,6 +153,20 @@ The band of words under the homepage hero is static. Edit the list in `src/conte
 
 The fanned stack of vertical videos on the homepage uses the first three items in `reels` in `src/content/marketing.ts`. On a project whose `layout` is `"reel"`, the stack uses the project cover plus any 9:16 items in its `social` list.
 
+## Screen work, training and certificates
+
+All in `src/content/theatre.ts`:
+- `screen`: film credits. Each has a trailer (`/public/videos/theatre/...`), the role, director and a `festivals` list with any `awards`. It appears as the "On screen" section on `/theatre` and as a card on the homepage.
+- `credentials`: training, workshops and courses. Set `area` to `"theatre"`, `"screen"` or `"marketing"`. Theatre and film items show on `/theatre`; everything shows on `/about`. Certificate images live in `/public/images/about/certificates/`.
+- Every production can have `titleAr` (the Arabic title) and `festivals` (with `awards`). These show on the production cards and on each production page.
+
+### Videos hosted on Google Drive, YouTube or Vimeo
+
+Instead of `src`, give a video an `embed` link and it plays inside the site's viewer:
+- Google Drive: `https://drive.google.com/file/d/FILE_ID/preview` (share the file as "Anyone with the link")
+- YouTube: `https://www.youtube.com/embed/VIDEO_ID`
+- Vimeo: `https://player.vimeo.com/video/VIDEO_ID`
+
 ## 6. Change personal information
 
 Open `src/content/site.ts` and replace everything marked `PLACEHOLDER`:

@@ -149,6 +149,19 @@ function Stage({ item }: { item: MediaItem }) {
     aspectRatio: ratio.replace("/", " / "),
   };
 
+  if (item.type === "video" && item.embed && !item.src) {
+    return (
+      <iframe
+        src={item.embed}
+        title={item.alt}
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowFullScreen
+        className="border-0 bg-black"
+        style={style}
+      />
+    );
+  }
+
   if (item.type === "video" && item.src) {
     return (
       <video

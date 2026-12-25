@@ -60,17 +60,28 @@ export function TheatreProgramme() {
 
         <ol className="mt-4">
           {experience.map((e, i) => {
+            const href = e.slug ? `/theatre/${e.slug}` : e.href;
             const row = (
               <div className="grid grid-cols-[3.5rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-6 md:grid-cols-12 md:py-7">
-                <span className="font-serif text-xl italic text-gold md:col-span-1">{e.year}</span>
-                <span className="font-serif text-3xl leading-tight md:col-span-4 md:text-4xl">{e.production}</span>
-                <span className="col-start-2 font-sans text-sm uppercase tracking-[0.14em] text-cream/90 md:col-span-2 md:col-start-auto">{e.role}</span>
-                <span className="col-start-2 font-sans text-sm text-cream/70 md:col-span-2 md:col-start-auto">{e.company}</span>
+                <span className="font-serif text-xl italic text-gold md:col-span-1">{e.year || "·"}</span>
+                <span className="md:col-span-5">
+                  <span className="block font-serif text-3xl leading-tight md:text-4xl">{e.production}</span>
+                  {e.productionAr && (
+                    <span lang="ar" dir="rtl" className="mt-1 block text-left font-arabic text-lg text-cream/60">
+                      {e.productionAr}
+                    </span>
+                  )}
+                </span>
+                <span className="col-start-2 font-sans text-sm uppercase tracking-[0.14em] text-cream/90 md:col-span-3 md:col-start-auto">
+                  {e.role}
+                  {e.medium === "screen" && <span className="ml-2 rounded-full border border-gold/60 px-2 py-0.5 text-[0.6rem] text-gold">Film</span>}
+                </span>
                 <span className="col-start-2 font-sans text-sm text-cream/70 md:col-span-2 md:col-start-auto">
                   <span className="opacity-70">dir.</span> {e.director}
+                  {e.company && <span className="block opacity-80">{e.company}</span>}
                 </span>
                 <span className="col-start-3 row-start-1 justify-self-end md:col-span-1 md:col-start-auto md:row-start-auto">
-                  {e.slug ? (
+                  {href ? (
                     <span className="grid h-10 w-10 place-items-center rounded-full border border-gold/60 text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-pit">
                       <ArrowIcon className="h-4 w-4" />
                     </span>
@@ -83,8 +94,8 @@ export function TheatreProgramme() {
             );
             return (
               <li key={i} className="border-b border-gold/25">
-                {e.slug ? (
-                  <Link href={`/theatre/${e.slug}`} className="group block transition-colors duration-300 hover:bg-crimson/40 md:px-3">
+                {href ? (
+                  <Link href={href} className="group block transition-colors duration-300 hover:bg-crimson/40 md:px-3">
                     {row}
                   </Link>
                 ) : (
@@ -128,10 +139,38 @@ export function TheatreArchive() {
   );
 }
 
+/** Arabic title plus a short festival and awards summary */
+function ProductionExtras({ p }: { p: Production }) {
+  const fests = p.festivals ?? [];
+  const awards = fests.flatMap((f) => f.awards ?? []);
+  return (
+    <>
+      {p.titleAr && (
+        <p lang="ar" dir="rtl" className="mt-2 text-left font-arabic text-2xl text-cream/60">
+          {p.titleAr}
+        </p>
+      )}
+      {fests.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="font-sans text-[0.68rem] uppercase tracking-[0.18em] text-cream/70">
+            {fests.length} {fests.length === 1 ? "stage" : "stages & festivals"}
+            {awards.length > 0 && ` · ${awards.length} ${awards.length === 1 ? "award" : "awards"}`}
+          </span>
+          {awards.slice(0, 2).map((a) => (
+            <span key={a} className="rounded-full border border-gold/60 px-2.5 py-1 font-sans text-[0.62rem] uppercase tracking-[0.12em] text-gold">
+              {a}
+            </span>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 function ProductionMeta({ p }: { p: Production }) {
   return (
     <p className="font-sans text-[0.72rem] uppercase tracking-[0.2em] text-gold">
-      {p.year} · {p.company} · {p.genre}
+      {[p.year, p.company, p.genre].filter(Boolean).join(" · ")}
       {p.isPlaceholder && <span className="ml-2 rounded-full border border-gold/50 px-2 py-0.5 text-[0.6rem]">Placeholder</span>}
     </p>
   );
@@ -157,6 +196,7 @@ function ProductionFeature({ production: p, index }: { production: Production; i
             <div className="mt-8 md:col-span-4 md:mt-0 md:pl-14">
               <ProductionMeta p={p} />
               <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
+              <ProductionExtras p={p} />
               <p className="mt-3 font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
               <p className="mt-4 font-serif text-xl leading-snug text-cream/85">{p.logline}</p>
               <span className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold">
@@ -178,6 +218,7 @@ function ProductionFeature({ production: p, index }: { production: Production; i
             <div>
               <ProductionMeta p={p} />
               <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
+              <ProductionExtras p={p} />
             </div>
             <div className="max-w-sm">
               <p className="font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
@@ -215,11 +256,11 @@ function ProductionFeature({ production: p, index }: { production: Production; i
           <div className={`md:col-span-5 ${flip ? "md:order-2 md:col-start-8" : "md:col-start-2"}`}>
             <div className="mx-auto max-w-[320px] bg-cream p-4 md:max-w-[420px] text-velvet shadow-[0_40px_60px_-30px_rgba(0,0,0,0.95)] transition-transform duration-500 group-hover:-rotate-1 md:p-5">
               <div className="border-4 border-double border-velvet/70 p-3 text-center">
-                <p className="font-sans text-[0.6rem] uppercase tracking-[0.3em]">{p.company} presents</p>
+                <p className="font-sans text-[0.6rem] uppercase tracking-[0.3em]">{p.company ? `${p.company} presents` : p.genre}</p>
                 <p className="my-2 font-serif text-4xl italic leading-none">{p.title}</p>
                 <MediaFrame static minimal item={p.poster ?? p.cover} sizes="30vw" />
                 <div className="mt-3 flex items-center justify-between font-sans text-[0.6rem] uppercase tracking-[0.2em]">
-                  <span>{p.year}</span>
+                  <span>{p.year || p.role}</span>
                   <Sparkle className="h-3 w-3 text-crimson" />
                   <span>dir. {p.director}</span>
                 </div>
@@ -229,6 +270,7 @@ function ProductionFeature({ production: p, index }: { production: Production; i
           <div className={`md:col-span-5 ${flip ? "md:order-1 md:col-start-2" : "md:col-start-8"}`}>
             <ProductionMeta p={p} />
             <h3 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] italic leading-[0.96] transition-colors group-hover:text-gold">{p.title}</h3>
+              <ProductionExtras p={p} />
             <p className="mt-3 font-sans text-sm uppercase tracking-[0.16em] text-cream/80">as {p.role}</p>
             <p className="mt-4 font-serif text-xl leading-snug text-cream/85">{p.logline}</p>
             <span className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold">
@@ -249,7 +291,7 @@ export function TheatreVideos() {
       <div className="relative z-[2] mx-auto max-w-[1500px]">
         <div className="mb-12 grid gap-6 md:grid-cols-12">
           <div className="md:col-span-7">
-            <SectionLabel index="III" className="mb-6 text-gold">On film</SectionLabel>
+            <SectionLabel index="IV" className="mb-6 text-gold">On film</SectionLabel>
             <h2 id="scenes-title" className="font-serif text-giant italic">
               Scenes &amp; <span className="text-gold">monologues</span>
             </h2>
@@ -272,7 +314,7 @@ export function TheatreGallery() {
       <div className="absolute inset-0 opacity-[0.12] mix-blend-overlay" style={{ backgroundImage: "var(--grain)" }} aria-hidden="true" />
       <div className="relative mx-auto max-w-[1400px]">
         <div className="mb-16 text-center">
-          <SectionLabel index="IV" className="mb-4 justify-center text-gold">The scrapbook</SectionLabel>
+          <SectionLabel index="V" className="mb-4 justify-center text-gold">The scrapbook</SectionLabel>
           <h2 id="moments-title" className="font-serif text-giant italic">Moments</h2>
           <p className="mx-auto mt-4 max-w-md font-sans text-cream/75">Pinned, taped and slightly crooked. Click anything to see it properly.</p>
         </div>

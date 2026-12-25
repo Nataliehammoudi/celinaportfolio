@@ -26,6 +26,7 @@ const config: Config = {
         display: ['"Anton"', "Impact", "sans-serif"],
         sans: ['"Space Grotesk"', "system-ui", "sans-serif"],
         serif: ['"Instrument Serif"', "Georgia", "serif"],
+        arabic: ['"Amiri"', "serif"],
       },
       fontSize: {
         mega: ["clamp(3.4rem, 13vw, 13rem)", { lineHeight: "0.92" }],

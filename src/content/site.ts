@@ -10,7 +10,7 @@ export const site = {
   firstName: "Celina", // used in "Hi, I'm ..."
   initials: "CA", // used in the logo
   tagline: "Marketing & Theatre", // shown next to the logo
-  email: "hello@celinaantwan.com", // PLACEHOLDER
+  email: "celinasarhan@icloud.com", // PLACEHOLDER
   location: "Your City", // PLACEHOLDER
   availability: "Open to projects", // short status line
   url: "https://your-site.vercel.app", // PLACEHOLDER, your live domain
@@ -70,7 +70,7 @@ export const about = {
     marketing:
       "PLACEHOLDER. Write two or three sentences about your marketing path: where you started, the kind of brands or teams you have worked with, and what you are known for in a room. Keep it in your own voice.",
     theatre:
-      "PLACEHOLDER. Write two or three sentences about your theatre path: how you got into it, the kind of work you gravitate to, and the companies or people who shaped you.",
+      "I trained in theatre at the Institute of Fine Arts of Jordan's Ministry of Culture (2021 to 2022), and have since worked as an actor, assistant director and stage manager on productions that played festivals in Jordan and Egypt. On screen, I played Fatima in Kurdwin Ayub's feature Moon (Mond), winner of the Special Jury Prize at Locarno in 2024.",
   },
 
   interests: [

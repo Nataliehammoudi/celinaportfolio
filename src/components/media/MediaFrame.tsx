@@ -59,7 +59,7 @@ export function MediaFrame({
         )}
       >
         {thumb ? (
-          <Image src={thumb} alt={item.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+          <Image src={thumb} alt={item.alt} fill sizes={sizes} priority={priority} className={item.fit === "contain" ? "object-contain p-2" : "object-cover"} />
         ) : isVideo && hasSrc ? (
           <video
             src={`${item.src}#t=0.1`}
@@ -69,6 +69,8 @@ export function MediaFrame({
             className="h-full w-full object-cover"
             aria-hidden="true"
           />
+        ) : isVideo && item.embed ? (
+          <EmbedThumb item={item} tone={tone} />
         ) : (
           <Placeholder item={item} tone={tone} ratio={ratio} minimal={minimal} />
         )}
@@ -125,6 +127,22 @@ export function MediaFrame({
     >
       {body}
     </button>
+  );
+}
+
+/** Thumbnail for a video hosted elsewhere (Drive, YouTube, Vimeo): plays in the lightbox. */
+function EmbedThumb({ item, tone }: { item: MediaItem; tone: (typeof toneStyles)[keyof typeof toneStyles] }) {
+  const host = item.embed?.includes("drive.google") ? "Google Drive" : item.embed?.includes("youtube") ? "YouTube" : item.embed?.includes("vimeo") ? "Vimeo" : "Online video";
+  return (
+    <div className={cn("relative h-full w-full", tone.text)} aria-hidden="true">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_50%_0%,rgba(255,236,200,0.3),transparent_70%)]" />
+      <span className="absolute left-5 top-5 font-sans text-[0.62rem] font-medium uppercase tracking-[0.18em] opacity-80">{host} · plays here</span>
+      {item.label && (
+        <span className={cn("absolute inset-x-5 bottom-[22%] text-center leading-none", tone.stage ? "font-serif text-[clamp(1.1rem,2.4vw,2rem)] italic" : "font-display text-[clamp(1rem,2.2vw,1.9rem)] uppercase")}>
+          {item.label}
+        </span>
+      )}
+    </div>
   );
 }
 

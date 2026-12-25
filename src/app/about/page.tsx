@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Sticker } from "@/components/ui/Sticker";
 import { ScribbleArrow, ScribbleUnderline } from "@/components/ui/Scribble";
+import { Credentials } from "@/components/theatre/TheatreExtras";
 
 export const metadata: Metadata = {
   title: "About",
@@ -160,12 +161,14 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Credentials tone="light" index="04" />
+
       {/* Moments */}
       <section className="bg-ink px-5 py-24 text-chalk md:px-10 md:py-32" aria-labelledby="moments-title">
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
-              <SectionLabel index="04" className="mb-6 text-sun">Off the record</SectionLabel>
+              <SectionLabel index="05" className="mb-6 text-sun">Off the record</SectionLabel>
               <h2 id="moments-title" className="font-display text-huge uppercase">
                 Small <span className="font-serif font-normal normal-case italic text-[#f0b9bf]">moments</span>
               </h2>
